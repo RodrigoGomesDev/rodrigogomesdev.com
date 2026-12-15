@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getContent, hasLocale, links, type Job } from "@/content";
+import { getContent, hasLocale, links, type Job, type Project } from "@/content";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -9,6 +9,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   const nav = [
     { id: "experience", label: c.nav.experience },
+    { id: "projects", label: c.nav.projects },
     { id: "skills", label: c.nav.skills },
     { id: "education", label: c.nav.education },
     { id: "contact", label: c.nav.contact },
@@ -66,6 +67,15 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <JobItem key={job.company} job={job} />
             ))}
           </ol>
+        </Section>
+
+        <Section id="projects" title={c.projects.title}>
+          <p className="-mt-4 mb-10 max-w-2xl leading-relaxed text-fg/85">{c.projects.intro}</p>
+          <ul className="grid gap-6 sm:grid-cols-2">
+            {c.projects.items.map((project) => (
+              <ProjectCard key={project.slug} project={project} demo={c.projects.demo} code={c.projects.code} />
+            ))}
+          </ul>
         </Section>
 
         <Section id="skills" title={c.skills.title}>
@@ -196,6 +206,40 @@ function JobItem({ job }: { job: Job }) {
         </ul>
         <div className="mt-4">
           <Tags items={job.stack} />
+        </div>
+      </div>
+    </li>
+  );
+}
+
+function ProjectCard({ project, demo, code }: { project: Project; demo: string; code: string }) {
+  const demoUrl = `https://rodrigogomesdev.github.io/${project.slug}/`;
+  const codeUrl = `${links.github}/${project.slug}`;
+
+  return (
+    <li className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-fg/25">
+      <a href={demoUrl} target="_blank" rel="noreferrer" className="relative block aspect-[16/10] overflow-hidden border-b border-line">
+        <Image
+          src={`/projects/${project.slug}.jpg`}
+          alt={`${project.name} screenshot`}
+          fill
+          sizes="(min-width: 640px) 430px, 100vw"
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+        />
+      </a>
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="font-mono text-lg font-semibold">{project.name}</h3>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-fg/80">{project.description}</p>
+        <div className="mt-4">
+          <Tags items={project.stack} />
+        </div>
+        <div className="mt-5 flex gap-4 text-sm font-medium">
+          <a href={demoUrl} target="_blank" rel="noreferrer" className="text-accent hover:underline">
+            {demo} ↗
+          </a>
+          <a href={codeUrl} target="_blank" rel="noreferrer" className="text-muted hover:text-fg">
+            {code} ↗
+          </a>
         </div>
       </div>
     </li>
