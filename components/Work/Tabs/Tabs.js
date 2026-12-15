@@ -8,7 +8,7 @@ const Tab = ({ index, tab, activeTab, handleOnClick, setIsHovering }) => {
       onMouseDown={() => handleOnClick(index)}
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
-      className="relative px-4 py-1 rounded-full cursor-none"
+      className="relative px-4 py-1 rounded-full cursor-none whitespace-nowrap shrink-0"
       style={{
         transformStyle: "preserve-3d",
       }}
@@ -80,7 +80,7 @@ const Tabs = ({ tabItems }) => {
 
   return (
     <div className="staggered-reveal">
-      <div className="pt-12 flex flex-row justify-center items-center [perspective:1000px] relative overflow-auto sm:overflow-visible no-visible-scrollbar max-w-full w-full">
+      <div className="pt-12 flex flex-row justify-start sm:justify-center items-center [perspective:1000px] relative overflow-auto sm:overflow-visible no-visible-scrollbar max-w-full w-full">
         {tabItems.map((tab, index) => (
           <Tab
             key={tab.title}

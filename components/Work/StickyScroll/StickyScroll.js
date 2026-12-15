@@ -3,7 +3,8 @@ import { useMotionValueEvent, useScroll, motion } from "framer-motion";
 import DotPattern from "../DotPattern/DotPattern";
 import { cn } from "utils/cn";
 
-const StickyScroll = ({ contentItems }) => {
+const StickyScroll = ({ job }) => {
+  const contentItems = job.items;
   const [activeCard, setActiveCard] = useState(0);
   const containerRef = useRef(null);
 
@@ -35,8 +36,6 @@ const StickyScroll = ({ contentItems }) => {
   const backgroundColors = ["#000000"];
   const linearGradients = [
     "linear-gradient(to bottom right, #ef008f, #6ec3f4)",
-    "linear-gradient(to bottom right, #6ec3f4, #7038ff)",
-    "linear-gradient(to bottom right, #7038ff, #c9c9c9)",
   ];
 
   return (
@@ -65,6 +64,12 @@ const StickyScroll = ({ contentItems }) => {
       >
         <div className="flex items-start px-4">
           <div className="max-w-2xl">
+            <div className="mt-8">
+              <p className="text-sm uppercase tracking-widest text-gray-light-1">
+                {job.period}
+              </p>
+              <h3 className="text-3xl font-bold text-white mt-1">{job.role}</h3>
+            </div>
             {contentItems.map((item, index) => (
               <div key={item.title + index} className="my-8">
                 <motion.h2
@@ -94,13 +99,19 @@ const StickyScroll = ({ contentItems }) => {
             <div className="h-40" />
           </div>
         </div>
-        <motion.div
-          animate={{
-            backgroundImage: `url(${contentItems[activeCard].image})`,
-          }}
-          className="hidden lg:block h-60 bg-cover bg-center bg-no-repeat w-80 rounded-md bg-white sticky top-10 overflow-hidden"
-        >
-        </motion.div>
+        {job.image ? (
+          <div
+            style={{ backgroundImage: `url(${job.image})` }}
+            className="hidden lg:block h-60 bg-cover bg-center bg-no-repeat w-80 shrink-0 rounded-md sticky top-10 overflow-hidden"
+          />
+        ) : (
+          <div
+            style={{ background: linearGradients[0] }}
+            className="hidden lg:flex h-60 w-80 shrink-0 rounded-md sticky top-10 items-center justify-center p-6 text-center"
+          >
+            <span className="text-3xl font-bold text-white">{job.company}</span>
+          </div>
+        )}
       </motion.div>
     </div>
   );
