@@ -8,6 +8,7 @@ export const en: Content = {
   },
   nav: {
     experience: "Experience",
+    projects: "Projects",
     skills: "Skills",
     education: "Education",
     contact: "Contact",
@@ -93,6 +94,43 @@ export const en: Content = {
           "Delivered web projects for companies in different industries, adapting to each team's process and deadlines.",
         ],
         stack: [],
+      },
+    ],
+  },
+  projects: {
+    title: "Projects",
+    intro:
+      "Personal projects built from scratch to understand how the tools I use every day work inside. They all run in the browser.",
+    demo: "Live demo",
+    code: "Code",
+    items: [
+      {
+        name: "tinysql",
+        slug: "tinysql",
+        description:
+          "A SQL engine written from scratch: lexer, parser, planner, optimizer (predicate pushdown, hash joins) and executor. Load a CSV and query it with JOINs, GROUP BY and aggregates.",
+        stack: ["TypeScript", "React", "Vitest"],
+      },
+      {
+        name: "kiwi",
+        slug: "kiwi-lang",
+        description:
+          "A small statically typed language that compiles to WebAssembly. The compiler emits the .wasm binary byte by byte, with a type checker and error messages that suggest fixes.",
+        stack: ["TypeScript", "WebAssembly", "CodeMirror"],
+      },
+      {
+        name: "regex-automata",
+        slug: "regex-automata",
+        description:
+          "Compiles regular expressions into a Thompson NFA, a DFA and a minimal DFA, then animates the automaton matching the input step by step.",
+        stack: ["TypeScript", "React", "SVG"],
+      },
+      {
+        name: "json2types",
+        slug: "json2types",
+        description:
+          "Paste JSON and get TypeScript types and Zod schemas, with inference for optional fields, unions and nested objects.",
+        stack: ["TypeScript", "Zod", "React"],
       },
     ],
   },

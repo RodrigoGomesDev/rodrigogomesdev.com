@@ -16,9 +16,16 @@ export type Job = {
   stack: string[];
 };
 
+export type Project = {
+  name: string;
+  slug: string;
+  description: string;
+  stack: string[];
+};
+
 export type Content = {
   meta: { title: string; description: string };
-  nav: { experience: string; skills: string; education: string; contact: string };
+  nav: { experience: string; projects: string; skills: string; education: string; contact: string };
   switchLanguage: { label: string; href: string };
   hero: {
     role: string;
@@ -27,6 +34,7 @@ export type Content = {
     cta: { email: string; linkedin: string; github: string };
   };
   experience: { title: string; jobs: Job[] };
+  projects: { title: string; intro: string; demo: string; code: string; items: Project[] };
   skills: { title: string; groups: { name: string; items: string[] }[] };
   education: {
     title: string;
