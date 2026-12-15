@@ -9,38 +9,12 @@ const Work = ({ isDesktop }) => {
   const sectionRef = useRef(null);
 
   const tabItems = useMemo(
-    () => [
-      {
-        title: "Groundzero",
-        value: "groundzero",
-        content: (
-          <StickyScroll
-            isDesktop={isDesktop}
-            contentItems={WORK_CONTENTS.GROUNDZERO}
-          />
-        ),
-      },
-      {
-        title: "NVGO",
-        value: "nvgo",
-        content: (
-          <StickyScroll
-            isDesktop={isDesktop}
-            contentItems={WORK_CONTENTS.NVGO}
-          />
-        ),
-      },
-      {
-        title: "Hunter – Inteligência Jurídica",
-        value: "hunterjud",
-        content: (
-          <StickyScroll
-            isDesktop={isDesktop}
-            contentItems={WORK_CONTENTS.HUNTER}
-          />
-        ),
-      },
-    ],
+    () =>
+      WORK_CONTENTS.map((job) => ({
+        title: job.company,
+        value: job.value,
+        content: <StickyScroll isDesktop={isDesktop} job={job} />,
+      })),
     [isDesktop]
   );
 
