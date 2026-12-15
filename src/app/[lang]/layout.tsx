@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Inter } from "next/font/google";
+import { getContent, hasLocale, locales, siteUrl } from "@/content";
+import "../globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const { meta } = getContent(lang);
+  return {
+    metadataBase: new URL(siteUrl),
+    title: meta.title,
+    description: meta.description,
+    alternates: { canonical: `/${lang}`, languages: { "pt-BR": "/pt", en: "/en" } },
+    openGraph: {
+      title: meta.title,
+      description: meta.description,
+      url: `/${lang}`,
+      siteName: "Rodrigo Gomes",
+      locale: lang === "pt" ? "pt_BR" : "en_US",
+      type: "website",
+    },
+  };
+}
+
+export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+
+  return (
+    <html lang={lang === "pt" ? "pt-BR" : "en"} className={`${inter.variable} antialiased`}>
+      <body>{children}</body>
+    </html>
+  );
+}
