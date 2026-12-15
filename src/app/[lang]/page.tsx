@@ -71,7 +71,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
         <Section id="projects" title={c.projects.title}>
           <p className="-mt-4 mb-10 max-w-2xl leading-relaxed text-fg/85">{c.projects.intro}</p>
-          <ul className="grid gap-6 sm:grid-cols-2">
+          <ul className={`grid gap-6 ${c.projects.items.length > 1 ? "sm:grid-cols-2" : ""}`}>
             {c.projects.items.map((project) => (
               <ProjectCard key={project.slug} project={project} demo={c.projects.demo} code={c.projects.code} />
             ))}
