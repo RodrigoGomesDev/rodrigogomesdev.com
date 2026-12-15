@@ -8,7 +8,6 @@ export const pt: Content = {
   },
   nav: {
     experience: "Experiência",
-    projects: "Projetos",
     skills: "Tecnologias",
     education: "Formação",
     contact: "Contato",
@@ -94,20 +93,6 @@ export const pt: Content = {
           "Entreguei projetos web para empresas de diferentes setores, adaptando-me à metodologia e aos prazos de cada equipe.",
         ],
         stack: [],
-      },
-    ],
-  },
-  projects: {
-    title: "Projetos",
-    more: "Mais projetos no GitHub",
-    items: [
-      {
-        name: "Museu do Ipiranga",
-        description:
-          "Proposta de site para o Museu do Ipiranga em português, inglês, espanhol e francês. Trabalho de conclusão do curso técnico na ETEC Carlos de Campos.",
-        image: "/projects/museu-ipiranga.webp",
-        stack: ["React", "Material UI", "react-intl"],
-        links: [{ label: "Código", href: "https://github.com/RodrigoGomesDev/TCC-museu-ipiranga" }],
       },
     ],
   },

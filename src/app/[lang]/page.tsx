@@ -9,7 +9,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   const nav = [
     { id: "experience", label: c.nav.experience },
-    { id: "projects", label: c.nav.projects },
     { id: "skills", label: c.nav.skills },
     { id: "education", label: c.nav.education },
     { id: "contact", label: c.nav.contact },
@@ -67,42 +66,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <JobItem key={job.company} job={job} />
             ))}
           </ol>
-        </Section>
-
-        <Section id="projects" title={c.projects.title}>
-          <div className="grid gap-6">
-            {c.projects.items.map((project) => (
-              <article
-                key={project.name}
-                className="grid overflow-hidden rounded-2xl border border-line bg-surface md:grid-cols-2"
-              >
-                <div className="relative aspect-[16/10] md:aspect-auto">
-                  <Image
-                    src={project.image}
-                    alt={project.name}
-                    fill
-                    sizes="(min-width: 768px) 448px, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex flex-col gap-4 p-6">
-                  <h3 className="text-xl font-semibold">{project.name}</h3>
-                  <p className="leading-relaxed text-muted">{project.description}</p>
-                  <Tags items={project.stack} />
-                  <div className="mt-auto flex gap-4 pt-2 text-sm">
-                    {project.links.map((link) => (
-                      <a key={link.href} href={link.href} className="text-accent hover:underline">
-                        {link.label} →
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-          <a href={links.github} className="mt-6 inline-block text-sm text-muted hover:text-fg">
-            {c.projects.more} →
-          </a>
         </Section>
 
         <Section id="skills" title={c.skills.title}>

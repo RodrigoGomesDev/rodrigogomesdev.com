@@ -8,7 +8,6 @@ export const en: Content = {
   },
   nav: {
     experience: "Experience",
-    projects: "Projects",
     skills: "Skills",
     education: "Education",
     contact: "Contact",
@@ -94,20 +93,6 @@ export const en: Content = {
           "Delivered web projects for companies in different industries, adapting to each team's process and deadlines.",
         ],
         stack: [],
-      },
-    ],
-  },
-  projects: {
-    title: "Projects",
-    more: "More projects on GitHub",
-    items: [
-      {
-        name: "Museu do Ipiranga",
-        description:
-          "Website concept for the Museu do Ipiranga in Portuguese, English, Spanish and French. Final project of my technical course at ETEC Carlos de Campos.",
-        image: "/projects/museu-ipiranga.webp",
-        stack: ["React", "Material UI", "react-intl"],
-        links: [{ label: "Code", href: "https://github.com/RodrigoGomesDev/TCC-museu-ipiranga" }],
       },
     ],
   },
