@@ -111,27 +111,6 @@ export const pt: Content = {
           "Um motor de SQL escrito do zero: lexer, parser, planejador, otimizador (predicate pushdown, hash join) e executor. Carregue um CSV e consulte com JOIN, GROUP BY e funções de agregação.",
         stack: ["TypeScript", "React", "Vitest"],
       },
-      {
-        name: "kiwi",
-        slug: "kiwi-lang",
-        description:
-          "Uma linguagem com tipagem estática que compila para WebAssembly. O compilador gera o binário .wasm byte a byte, com type checker e mensagens de erro com sugestões.",
-        stack: ["TypeScript", "WebAssembly", "CodeMirror"],
-      },
-      {
-        name: "regex-automata",
-        slug: "regex-automata",
-        description:
-          "Compila expressões regulares em NFA (Thompson), DFA e DFA mínimo, e anima o autômato reconhecendo a entrada passo a passo.",
-        stack: ["TypeScript", "React", "SVG"],
-      },
-      {
-        name: "json2types",
-        slug: "json2types",
-        description:
-          "Cole um JSON e receba tipos TypeScript e schemas Zod, com inferência de campos opcionais, unions e objetos aninhados.",
-        stack: ["TypeScript", "Zod", "React"],
-      },
     ],
   },
   skills: {
