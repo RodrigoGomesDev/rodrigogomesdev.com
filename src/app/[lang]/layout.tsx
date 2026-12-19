@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { getContent, hasLocale, locales, siteUrl } from "@/content";
+import { DotField } from "@/components/dot-field";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -37,7 +38,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
 
   return (
     <html lang={lang === "pt" ? "pt-BR" : "en"} className={`${inter.variable} ${jetbrains.variable} antialiased`}>
-      <body>{children}</body>
+      <body>
+        <DotField />
+        {children}
+      </body>
     </html>
   );
 }
