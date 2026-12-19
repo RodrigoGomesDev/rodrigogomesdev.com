@@ -44,4 +44,19 @@ export type Content = {
   };
   contact: { title: string; text: string };
   footer: string;
+  palette: {
+    open: string;
+    title: string;
+    placeholder: string;
+    empty: string;
+    groups: { navigate: string; projects: string; actions: string };
+    goTo: string;
+    openProject: string;
+    copyEmail: string;
+    copied: string;
+    openLinkedin: string;
+    openGithub: string;
+    switchLanguage: string;
+    keys: { move: string; run: string; close: string };
+  };
 };

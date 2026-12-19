@@ -1,43 +1,16 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getContent, hasLocale, links, type Job, type Project } from "@/content";
+import { SiteHeader } from "@/components/site-header";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const c = getContent(lang);
 
-  const nav = [
-    { id: "experience", label: c.nav.experience },
-    { id: "projects", label: c.nav.projects },
-    { id: "skills", label: c.nav.skills },
-    { id: "education", label: c.nav.education },
-    { id: "contact", label: c.nav.contact },
-  ];
-
   return (
     <>
-      <header className="sticky top-0 z-10 border-b border-line/60 bg-bg/80 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-6 px-5">
-          <a href="#top" className="font-semibold tracking-tight">
-            Rodrigo Gomes
-          </a>
-          <nav className="hidden gap-6 text-sm text-muted md:flex">
-            {nav.map((item) => (
-              <a key={item.id} href={`#${item.id}`} className="transition-colors hover:text-fg">
-                {item.label}
-              </a>
-            ))}
-          </nav>
-          <a
-            href={c.switchLanguage.href}
-            hrefLang={c.switchLanguage.href.slice(1)}
-            className="rounded-full border border-line px-3 py-1 text-sm text-muted transition-colors hover:border-fg/40 hover:text-fg"
-          >
-            {c.switchLanguage.label}
-          </a>
-        </div>
-      </header>
+      <SiteHeader lang={lang} />
 
       <main id="top" className="mx-auto max-w-4xl px-5">
         <section className="py-20 md:py-28">
@@ -131,7 +104,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} className="border-t border-line py-16">
-      <h2 className="mb-10 font-mono text-xs uppercase tracking-[0.2em] text-muted">
+      <h2 tabIndex={-1} className="mb-10 font-mono outline-none text-xs uppercase tracking-[0.2em] text-muted">
         <span className="text-[#333]">{"//"}</span> {title}
       </h2>
       {children}
