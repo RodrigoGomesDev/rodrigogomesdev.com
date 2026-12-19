@@ -1,0 +1,51 @@
+import { getContent, links, type Locale } from "@/content";
+
+export type CommandGroup = "navigate" | "projects" | "actions";
+
+export type CommandAction =
+  | { type: "section"; id: string }
+  | { type: "link"; href: string; external?: boolean }
+  | { type: "copy"; text: string };
+
+export type Command = {
+  id: string;
+  group: CommandGroup;
+  label: string;
+  /** Extra words the filter matches on but that are not shown. */
+  keywords?: string;
+  action: CommandAction;
+};
+
+/** Every command of the ⌘K palette for one locale. Plain data, so it can cross the server/client boundary. */
+export function getCommands(lang: Locale): Command[] {
+  const c = getContent(lang);
+  const p = c.palette;
+  const sections = ["experience", "projects", "skills", "education", "contact"] as const;
+  const email = links.email.replace(/^mailto:/, "");
+
+  return [
+    ...sections.map((id): Command => ({
+      id: `go-${id}`,
+      group: "navigate",
+      label: `${p.goTo} ${c.nav[id]}`,
+      action: { type: "section", id },
+    })),
+    ...c.projects.items.map((project): Command => ({
+      id: `project-${project.slug}`,
+      group: "projects",
+      label: `${p.openProject} ${project.name}`,
+      keywords: project.stack.join(" "),
+      action: { type: "link", href: `https://rodrigogomesdev.github.io/${project.slug}/`, external: true },
+    })),
+    { id: "copy-email", group: "actions", label: p.copyEmail, keywords: email, action: { type: "copy", text: email } },
+    { id: "linkedin", group: "actions", label: p.openLinkedin, action: { type: "link", href: links.linkedin, external: true } },
+    { id: "github", group: "actions", label: p.openGithub, action: { type: "link", href: links.github, external: true } },
+    {
+      id: "language",
+      group: "actions",
+      label: p.switchLanguage,
+      keywords: "language idioma english português pt en",
+      action: { type: "link", href: c.switchLanguage.href },
+    },
+  ];
+}
