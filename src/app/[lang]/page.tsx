@@ -45,69 +45,80 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
         </section>
 
-        <Section id="experience" title={c.experience.title} to={o.experience.title}>
-          <Timeline>
-            {c.experience.jobs.map((job) => (
-              <JobItem key={job.company} job={job} />
-            ))}
-          </Timeline>
-        </Section>
+        {/* Each Suspense boundary hydrates in its own task, keeping main-thread tasks short. */}
+        <Suspense>
+          <Section id="experience" title={c.experience.title} to={o.experience.title}>
+            <Timeline>
+              {c.experience.jobs.map((job) => (
+                <JobItem key={job.company} job={job} />
+              ))}
+            </Timeline>
+          </Section>
+        </Suspense>
 
-        <Section id="projects" title={c.projects.title} to={o.projects.title}>
-          <p className="-mt-4 mb-10 max-w-2xl leading-relaxed text-soft">{c.projects.intro}</p>
-          <ul className={`grid gap-6 ${c.projects.items.length > 1 ? "sm:grid-cols-2" : ""}`}>
-            {c.projects.items.map((project) => (
-              <ProjectCard key={project.slug} lang={lang} project={project} labels={c.projects} />
-            ))}
-          </ul>
-        </Section>
+        <Suspense>
+          <Section id="projects" title={c.projects.title} to={o.projects.title}>
+            <p className="-mt-4 mb-10 max-w-2xl leading-relaxed text-soft">{c.projects.intro}</p>
+            <ul className={`grid gap-6 ${c.projects.items.length > 1 ? "sm:grid-cols-2" : ""}`}>
+              {c.projects.items.map((project) => (
+                <ProjectCard key={project.slug} lang={lang} project={project} labels={c.projects} />
+              ))}
+            </ul>
+          </Section>
+        </Suspense>
 
         <Suspense>
           <ActivitySection lang={lang} title={c.activity.title} to={o.activity.title} strings={c.activity} />
         </Suspense>
 
-        <Section id="skills" title={c.skills.title} to={o.skills.title}>
-          <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
-            {c.skills.groups.map((group) => (
-              <div key={group.name}>
-                <dt className="text-sm font-medium text-muted">{group.name}</dt>
-                <dd className="mt-1.5 leading-relaxed">{group.items.join(" · ")}</dd>
-              </div>
-            ))}
-          </dl>
-        </Section>
-
-        <Section id="education" title={c.education.title} to={o.education.title}>
-          <ul className="divide-y divide-line">
-            {c.education.items.map((item) => (
-              <li key={item.course} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between">
-                <div>
-                  <p className="font-medium">{item.course}</p>
-                  <p className="text-muted">{item.school}</p>
+        <Suspense>
+          <Section id="skills" title={c.skills.title} to={o.skills.title}>
+            <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+              {c.skills.groups.map((group) => (
+                <div key={group.name}>
+                  <dt className="text-sm font-medium text-muted">{group.name}</dt>
+                  <dd className="mt-1.5 leading-relaxed">{group.items.join(" · ")}</dd>
                 </div>
-                <p className="font-mono text-xs text-muted">{item.period}</p>
-              </li>
-            ))}
-          </ul>
-          <h3 className="mt-10 text-sm font-medium text-muted">{c.education.languagesTitle}</h3>
-          <p className="mt-1.5">{c.education.languages.join(" · ")}</p>
-        </Section>
+              ))}
+            </dl>
+          </Section>
+        </Suspense>
 
-        <Section id="contact" title={c.contact.title} to={o.contact.title}>
-          <p className="max-w-xl text-lg leading-relaxed text-soft">{c.contact.text}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={links.email}
-              className="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
-            >
-              rodrigogomessims@gmail.com
-            </a>
-            <ButtonLink href={links.linkedin}>{c.hero.cta.linkedin}</ButtonLink>
-            <DownloadCv href={cvHref(lang)} fileName={cvFileName(lang)}>
-              {c.cv.download}
-            </DownloadCv>
-          </div>
-        </Section>
+        <Suspense>
+          <Section id="education" title={c.education.title} to={o.education.title}>
+            <ul className="divide-y divide-line">
+              {c.education.items.map((item) => (
+                <li key={item.course} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between">
+                  <div>
+                    <p className="font-medium">{item.course}</p>
+                    <p className="text-muted">{item.school}</p>
+                  </div>
+                  <p className="font-mono text-xs text-muted">{item.period}</p>
+                </li>
+              ))}
+            </ul>
+            <h3 className="mt-10 text-sm font-medium text-muted">{c.education.languagesTitle}</h3>
+            <p className="mt-1.5">{c.education.languages.join(" · ")}</p>
+          </Section>
+        </Suspense>
+
+        <Suspense>
+          <Section id="contact" title={c.contact.title} to={o.contact.title}>
+            <p className="max-w-xl text-lg leading-relaxed text-soft">{c.contact.text}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={links.email}
+                className="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+              >
+                rodrigogomessims@gmail.com
+              </a>
+              <ButtonLink href={links.linkedin}>{c.hero.cta.linkedin}</ButtonLink>
+              <DownloadCv href={cvHref(lang)} fileName={cvFileName(lang)}>
+                {c.cv.download}
+              </DownloadCv>
+            </div>
+          </Section>
+        </Suspense>
       </main>
 
       <footer className="mt-24 border-t border-line">

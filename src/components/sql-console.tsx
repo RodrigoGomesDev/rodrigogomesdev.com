@@ -111,7 +111,7 @@ function Results({ result, strings }: { result: QueryResult; strings: ConsolePro
           <tr>
             {result.columns.map((col, i) => (
               <th key={i} scope="col" className="whitespace-nowrap border-b border-line px-4 py-2 font-medium text-soft">
-                {col.name} <span className="font-normal text-[#555]">{col.type}</span>
+                {col.name} <span className="font-normal text-muted">{col.type}</span>
               </th>
             ))}
           </tr>
@@ -122,7 +122,7 @@ function Results({ result, strings }: { result: QueryResult; strings: ConsolePro
               {row.map((value, c) => (
                 <td
                   key={c}
-                  className={`whitespace-nowrap px-4 py-1.5 ${typeof value === "number" ? "text-right tabular-nums" : ""} ${value === null ? "text-[#555]" : "text-fg"}`}
+                  className={`whitespace-nowrap px-4 py-1.5 ${typeof value === "number" ? "text-right tabular-nums" : ""} ${value === null ? "text-muted" : "text-fg"}`}
                 >
                   {displayValue(value)}
                 </td>

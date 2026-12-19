@@ -11,7 +11,7 @@ export function Section({ id, title, to, children }: { id: string; title: string
   return (
     <section id={id} className="border-t border-line py-16">
       <h2 tabIndex={-1} className="mb-10 font-mono outline-none text-xs uppercase tracking-[0.2em] text-muted">
-        <span className="text-[#333]">{"//"}</span> {to ? <Scramble to={to}>{title}</Scramble> : title}
+        <span aria-hidden className="text-[#3a3a3a]">{"//"}</span> {to ? <Scramble to={to}>{title}</Scramble> : title}
       </h2>
       {children}
     </section>

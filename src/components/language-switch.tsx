@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 const DURATION = 520;
 const GLYPHS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=<>/\\";
@@ -31,15 +31,13 @@ export function LanguageSwitch({ href, lang, children }: { href: string; lang: s
     [],
   );
 
-  useEffect(() => {
-    router.prefetch(href);
-  }, [router, href]);
 
   function onClick(e: React.MouseEvent<HTMLAnchorElement>) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     e.preventDefault();
     if (busy.current) return;
+    router.prefetch(href);
     busy.current = true;
 
     const targets: Target[] = [];
@@ -85,6 +83,9 @@ export function LanguageSwitch({ href, lang, children }: { href: string; lang: s
       hrefLang={lang}
       lang={lang}
       onClick={onClick}
+      // Prefetch on intent rather than on load, so it never competes with hydration.
+      onPointerEnter={() => router.prefetch(href)}
+      onFocus={() => router.prefetch(href)}
       className="rounded-full border border-line px-3 py-1 text-sm text-muted transition-colors hover:border-fg/40 hover:text-fg"
     >
       {children}

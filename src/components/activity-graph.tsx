@@ -54,7 +54,7 @@ export async function ActivityGraph({ lang, strings }: { lang: Locale; strings: 
       <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted">
         <span id={captionId}>
           {summary}{" "}
-          <a href="https://github.com/RodrigoGomesDev" target="_blank" rel="noreferrer" className="text-soft underline-offset-4 hover:text-fg hover:underline">
+          <a href="https://github.com/RodrigoGomesDev" target="_blank" rel="noreferrer" className="text-soft underline underline-offset-4 hover:text-fg">
             {strings.source} ↗
           </a>
         </span>
