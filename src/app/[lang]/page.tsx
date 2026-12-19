@@ -4,6 +4,8 @@ import { cvFileName, cvHref, getContent, hasLocale, links, projectHref, type Job
 import { SiteHeader } from "@/components/site-header";
 import { Scramble } from "@/components/scramble";
 import { Timeline } from "@/components/timeline";
+import { ActivityGraph } from "@/components/activity-graph";
+import { Suspense } from "react";
 import { ButtonLink, DownloadCv, Section, SmartLink, Tags } from "@/components/ui";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -59,6 +61,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             ))}
           </ul>
         </Section>
+
+        <Suspense>
+          <ActivitySection lang={lang} title={c.activity.title} to={o.activity.title} strings={c.activity} />
+        </Suspense>
 
         <Section id="skills" title={c.skills.title} to={o.skills.title}>
           <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
@@ -219,5 +225,25 @@ function ProjectCard({
         </div>
       </div>
     </li>
+  );
+}
+
+async function ActivitySection({
+  lang,
+  title,
+  to,
+  strings,
+}: {
+  lang: Locale;
+  title: string;
+  to: string;
+  strings: Parameters<typeof ActivityGraph>[0]["strings"];
+}) {
+  const graph = await ActivityGraph({ lang, strings });
+  if (!graph) return null;
+  return (
+    <Section id="activity" title={title} to={to}>
+      {graph}
+    </Section>
   );
 }
