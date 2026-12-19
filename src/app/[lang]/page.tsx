@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getContent, hasLocale, links, type Job, type Project } from "@/content";
 import { SiteHeader } from "@/components/site-header";
 import { Scramble } from "@/components/scramble";
+import { Timeline } from "@/components/timeline";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -39,11 +40,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </section>
 
         <Section id="experience" title={c.experience.title} to={o.experience.title}>
-          <ol className="space-y-12">
+          <Timeline>
             {c.experience.jobs.map((job) => (
               <JobItem key={job.company} job={job} />
             ))}
-          </ol>
+          </Timeline>
         </Section>
 
         <Section id="projects" title={c.projects.title} to={o.projects.title}>
@@ -150,12 +151,21 @@ function JobItem({ job }: { job: Job }) {
     .slice(0, 2);
 
   return (
-    <li className="grid gap-4 sm:grid-cols-[3.5rem_1fr] sm:gap-6">
-      <div className="relative size-14 overflow-hidden rounded-xl border border-line bg-surface">
+    <li data-job className="group/job grid grid-cols-[2.5rem_1fr] gap-4 sm:grid-cols-[3.5rem_1fr] sm:gap-6">
+      <div
+        data-node
+        className="relative size-10 overflow-hidden rounded-lg border border-line bg-surface transition-colors duration-500 group-data-active/job:border-[#3a3a3a] sm:size-14 sm:rounded-xl"
+      >
         {job.logo ? (
-          <Image src={job.logo} alt={`${job.company} logo`} fill sizes="56px" className="object-cover" />
+          <Image
+            src={job.logo}
+            alt={`${job.company} logo`}
+            fill
+            sizes="56px"
+            className="object-cover opacity-80 grayscale transition-[filter,opacity] duration-500 group-data-active/job:opacity-100 group-data-active/job:grayscale-0 motion-reduce:transition-none [@media(hover:none)]:opacity-100 [@media(hover:none)]:grayscale-0"
+          />
         ) : (
-          <span className="flex size-full items-center justify-center text-lg font-semibold text-muted">
+          <span className="flex size-full items-center justify-center font-semibold text-muted transition-colors duration-500 group-data-active/job:text-fg sm:text-lg">
             {initials}
           </span>
         )}
