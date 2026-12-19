@@ -21,6 +21,10 @@ export type ProjectPage = {
   /** One-line summary shown under the title. */
   lead: string;
   what: string[];
+  /** Sentence introducing the pipeline diagram. */
+  howIntro: string;
+  /** What enters the pipeline (left terminal) and an accessible description of the diagram. */
+  diagram: { input: string; label: string };
   pipeline: { name: string; file: string; output: string; text: string }[];
   decisions: { title: string; text: string }[];
   testing: { stats: { value: string; label: string }[]; text: string; items: string[] };
@@ -61,8 +65,6 @@ export type Content = {
       back: string;
       what: string;
       how: string;
-      howIntro: string;
-      diagramLabel: string;
       decisions: string;
       testing: string;
       limitations: string;

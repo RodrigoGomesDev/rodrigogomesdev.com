@@ -107,8 +107,8 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         )}
 
         <Section id="how" title={labels.page.how} to={other.page.how}>
-          <p className="-mt-4 mb-8 max-w-2xl leading-relaxed text-soft">{labels.page.howIntro}</p>
-          <PipelineDiagram stages={page.pipeline} label={labels.page.diagramLabel} />
+          <p className="-mt-4 mb-8 max-w-2xl leading-relaxed text-soft">{page.howIntro}</p>
+          <PipelineDiagram input={page.diagram.input} stages={page.pipeline} label={page.diagram.label} />
           <ol className="mt-10 space-y-6">
             {page.pipeline.map((stage, i) => (
               <li key={stage.name} className="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-6">
