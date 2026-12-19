@@ -41,10 +41,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       <main id="top" className="mx-auto max-w-4xl px-5">
         <section className="py-20 md:py-28">
-          <p className="text-sm font-medium text-accent">{c.hero.role}</p>
+          <p className="font-mono text-xs text-muted">{c.hero.role}</p>
           <h1 className="mt-3 text-5xl font-semibold tracking-tight md:text-6xl">Rodrigo Gomes</h1>
           <p className="mt-2 text-muted">{c.hero.location}</p>
-          <div className="mt-8 max-w-2xl space-y-4 text-lg leading-relaxed text-fg/85">
+          <div className="mt-8 max-w-2xl space-y-4 text-lg leading-relaxed text-soft">
             {c.hero.summary.map((p) => (
               <p key={p}>{p}</p>
             ))}
@@ -70,7 +70,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </Section>
 
         <Section id="projects" title={c.projects.title}>
-          <p className="-mt-4 mb-10 max-w-2xl leading-relaxed text-fg/85">{c.projects.intro}</p>
+          <p className="-mt-4 mb-10 max-w-2xl leading-relaxed text-soft">{c.projects.intro}</p>
           <ul className={`grid gap-6 ${c.projects.items.length > 1 ? "sm:grid-cols-2" : ""}`}>
             {c.projects.items.map((project) => (
               <ProjectCard key={project.slug} project={project} demo={c.projects.demo} code={c.projects.code} />
@@ -97,7 +97,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   <p className="font-medium">{item.course}</p>
                   <p className="text-muted">{item.school}</p>
                 </div>
-                <p className="text-sm text-muted tabular-nums">{item.period}</p>
+                <p className="font-mono text-xs text-muted">{item.period}</p>
               </li>
             ))}
           </ul>
@@ -106,7 +106,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </Section>
 
         <Section id="contact" title={c.contact.title}>
-          <p className="max-w-xl text-lg leading-relaxed text-fg/85">{c.contact.text}</p>
+          <p className="max-w-xl text-lg leading-relaxed text-soft">{c.contact.text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={links.email}
@@ -131,7 +131,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} className="border-t border-line py-16">
-      <h2 className="mb-10 text-sm font-semibold uppercase tracking-widest text-muted">{title}</h2>
+      <h2 className="mb-10 font-mono text-xs uppercase tracking-[0.2em] text-muted">
+        <span className="text-[#333]">{"//"}</span> {title}
+      </h2>
       {children}
     </section>
   );
@@ -155,7 +157,7 @@ function Tags({ items }: { items: string[] }) {
   return (
     <ul className="flex flex-wrap gap-2">
       {items.map((item) => (
-        <li key={item} className="rounded-full bg-line/60 px-2.5 py-1 text-xs text-fg/80">
+        <li key={item} className="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-[11px] text-soft">
           {item}
         </li>
       ))}
@@ -187,17 +189,17 @@ function JobItem({ job }: { job: Job }) {
             {job.role}
             <span className="text-muted"> · </span>
             {job.url ? (
-              <a href={job.url} target="_blank" rel="noreferrer" className="hover:text-accent">
+              <a href={job.url} target="_blank" rel="noreferrer" className="transition-colors hover:text-white">
                 {job.company}
               </a>
             ) : (
               job.company
             )}
           </h3>
-          <p className="shrink-0 text-sm text-muted tabular-nums">{job.period}</p>
+          <p className="shrink-0 font-mono text-xs text-muted">{job.period}</p>
         </div>
         <p className="mt-1 text-sm text-muted">{job.about}</p>
-        <ul className="mt-4 space-y-2 leading-relaxed text-fg/85">
+        <ul className="mt-4 space-y-2 leading-relaxed text-soft">
           {job.highlights.map((h) => (
             <li key={h} className="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:size-1 before:rounded-full before:bg-muted">
               {h}
@@ -217,7 +219,7 @@ function ProjectCard({ project, demo, code }: { project: Project; demo: string; 
   const codeUrl = `${links.github}/${project.slug}`;
 
   return (
-    <li className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-fg/25">
+    <li className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface/80 backdrop-blur-sm transition-colors hover:border-[#333]">
       <a href={demoUrl} target="_blank" rel="noreferrer" className="relative block aspect-[16/10] overflow-hidden border-b border-line">
         <Image
           src={`/projects/${project.slug}.jpg`}
@@ -229,12 +231,12 @@ function ProjectCard({ project, demo, code }: { project: Project; demo: string; 
       </a>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-mono text-lg font-semibold">{project.name}</h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-fg/80">{project.description}</p>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-soft">{project.description}</p>
         <div className="mt-4">
           <Tags items={project.stack} />
         </div>
         <div className="mt-5 flex gap-4 text-sm font-medium">
-          <a href={demoUrl} target="_blank" rel="noreferrer" className="text-accent hover:underline">
+          <a href={demoUrl} target="_blank" rel="noreferrer" className="text-fg underline-offset-4 hover:underline">
             {demo} ↗
           </a>
           <a href={codeUrl} target="_blank" rel="noreferrer" className="text-muted hover:text-fg">
