@@ -1,4 +1,4 @@
-// Vendored from https://github.com/RodrigoGomesDev/tinysql (src/core/ast.ts, commit 80037a9). MIT License.
+// Vendored from https://github.com/RodrigoGomesDev/tinysql (src/core/ast.ts, commit 4c3634d). MIT License.
 // Keep in sync with the source repository instead of editing here.
 
 import type { Span, Value } from './types'
@@ -62,8 +62,6 @@ export interface SelectStatement {
 
 export interface ExplainStatement {
   kind: 'explain'
-  /** `EXPLAIN ANALYZE` runs the query and reports the rows each operator produced. */
-  analyze: boolean
   statement: SelectStatement
   span: Span
 }

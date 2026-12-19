@@ -175,8 +175,8 @@ export const pt: Content = {
           ],
           testing: {
             stats: [
-              { value: "237", label: "testes (Vitest)" },
-              { value: "~97%", label: "de cobertura de instruções do motor" },
+              { value: "290", label: "testes (Vitest)" },
+              { value: "~98%", label: "de cobertura de instruções do motor" },
             ],
             text: "Os testes cobrem cada etapa isoladamente e o pipeline completo de ponta a ponta:",
             items: [

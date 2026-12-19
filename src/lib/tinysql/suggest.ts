@@ -1,4 +1,4 @@
-// Vendored from https://github.com/RodrigoGomesDev/tinysql (src/core/suggest.ts, commit 80037a9). MIT License.
+// Vendored from https://github.com/RodrigoGomesDev/tinysql (src/core/suggest.ts, commit 4c3634d). MIT License.
 // Keep in sync with the source repository instead of editing here.
 
 function editDistance(a: string, b: string): number {
@@ -27,9 +27,4 @@ export function closestMatch(input: string, candidates: Iterable<string>): strin
     }
   }
   return best
-}
-
-export function didYouMean(input: string, candidates: Iterable<string>): string {
-  const match = closestMatch(input, candidates)
-  return match ? `. Did you mean '${match}'?` : ''
 }

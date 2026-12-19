@@ -175,8 +175,8 @@ export const en: Content = {
           ],
           testing: {
             stats: [
-              { value: "237", label: "tests (Vitest)" },
-              { value: "~97%", label: "statement coverage of the engine" },
+              { value: "290", label: "tests (Vitest)" },
+              { value: "~98%", label: "statement coverage of the engine" },
             ],
             text: "The tests cover each stage on its own and the whole pipeline end to end:",
             items: [

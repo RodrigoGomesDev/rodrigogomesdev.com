@@ -1,4 +1,4 @@
-// Vendored from https://github.com/RodrigoGomesDev/tinysql (src/core/values.ts, commit 80037a9). MIT License.
+// Vendored from https://github.com/RodrigoGomesDev/tinysql (src/core/values.ts, commit 4c3634d). MIT License.
 // Keep in sync with the source repository instead of editing here.
 
 import type { ColumnType, Value } from './types'

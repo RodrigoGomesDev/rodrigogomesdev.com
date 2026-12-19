@@ -1,10 +1,10 @@
-// Vendored from https://github.com/RodrigoGomesDev/tinysql (src/core/index.ts, commit 80037a9). MIT License.
+// Vendored from https://github.com/RodrigoGomesDev/tinysql (src/core/index.ts, commit 4c3634d). MIT License.
 // Keep in sync with the source repository instead of editing here.
 
 export { Database, isSqlError } from './database'
 export type { QueryOptions, QueryResult, ResultColumn } from './database'
-export { SqlError, positionAt } from './errors'
-export type { ErrorKind, SourcePosition } from './errors'
+export { ERROR_MESSAGES, SqlError, positionAt } from './errors'
+export type { ErrorCode, ErrorKind, ErrorParams, ErrorParamsByCode, FoundToken, SourcePosition } from './errors'
 export { tokenize, KEYWORDS } from './lexer'
 export type { Token, TokenType, TokenizeOptions } from './lexer'
 export { parse } from './parser'
