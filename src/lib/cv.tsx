@@ -125,21 +125,6 @@ function Cv({ lang }: { lang: Locale }) {
           ))}
         </Section>
 
-        <Section title={c.projects.title}>
-          {c.projects.items.map((p) => (
-            <View key={p.slug} style={s.job} wrap={false}>
-              <View style={s.jobHead}>
-                <Text style={s.jobTitle}>{p.name}</Text>
-                <Link style={[s.period, s.link]} src={p.codeUrl}>
-                  {strip(p.codeUrl)}
-                </Link>
-              </View>
-              <Text style={[s.paragraph, { marginTop: 2 }]}>{p.description}</Text>
-              <Text style={s.stack}>{p.stack.join(" · ")}</Text>
-            </View>
-          ))}
-        </Section>
-
         <Section title={c.skills.title}>
           {c.skills.groups.map((g) => (
             <View key={g.name} style={s.row}>
