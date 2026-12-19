@@ -1,11 +1,12 @@
-import { getContent, links, projectHref, type Locale } from "@/content";
+import { cvFileName, cvHref, getContent, links, projectHref, type Locale } from "@/content";
 
 export type CommandGroup = "navigate" | "projects" | "actions";
 
 export type CommandAction =
   | { type: "section"; id: string }
   | { type: "link"; href: string; external?: boolean }
-  | { type: "copy"; text: string };
+  | { type: "copy"; text: string }
+  | { type: "download"; href: string; fileName: string };
 
 export type Command = {
   id: string;
@@ -40,6 +41,13 @@ export function getCommands(lang: Locale): Command[] {
         : { type: "link", href: project.demoUrl, external: true },
     })),
     { id: "copy-email", group: "actions", label: p.copyEmail, keywords: email, action: { type: "copy", text: email } },
+    {
+      id: "cv",
+      group: "actions",
+      label: p.downloadCv,
+      keywords: "cv resume currículo pdf",
+      action: { type: "download", href: cvHref(lang), fileName: cvFileName(lang) },
+    },
     { id: "linkedin", group: "actions", label: p.openLinkedin, action: { type: "link", href: links.linkedin, external: true } },
     { id: "github", group: "actions", label: p.openGithub, action: { type: "link", href: links.github, external: true } },
     {

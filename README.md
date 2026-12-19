@@ -22,3 +22,7 @@ npm run lint
 All text lives in [`src/content`](src/content): `pt.ts` and `en.ts` have the same shape (see `types.ts`), so every string exists in both languages. Company logos are in `public/logos`, project images in `public/projects`.
 
 `/` redirects to `/pt` or `/en` based on the browser language (`src/proxy.ts`).
+
+## CV (PDF)
+
+The CV is generated from the same content files, so it never drifts from the site. `src/app/[lang]/cv.pdf/route.ts` renders `src/lib/cv.tsx` with [`@react-pdf/renderer`](https://react-pdf.org) and is prerendered at build time for each locale: [`/pt/cv.pdf`](https://rodrigogomesdev-com.vercel.app/pt/cv.pdf) and [`/en/cv.pdf`](https://rodrigogomesdev-com.vercel.app/en/cv.pdf). Edit `src/content` and the next deploy updates both PDFs.

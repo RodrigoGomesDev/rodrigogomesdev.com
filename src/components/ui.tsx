@@ -43,3 +43,19 @@ export function Tags({ items }: { items: string[] }) {
     </ul>
   );
 }
+
+export function DownloadCv({ href, fileName, children }: { href: string; fileName: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      download={fileName}
+      type="application/pdf"
+      className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-fg/40"
+    >
+      <svg aria-hidden viewBox="0 0 16 16" className="size-3.5 text-muted">
+        <path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      {children}
+    </a>
+  );
+}

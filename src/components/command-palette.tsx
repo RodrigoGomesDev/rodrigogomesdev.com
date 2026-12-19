@@ -131,6 +131,16 @@ export function CommandPalette({ commands, strings, home }: { commands: Command[
       }
       return;
     }
+    if (action.type === "download") {
+      const a = document.createElement("a");
+      a.href = action.href;
+      a.download = action.fileName;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      hide();
+      return;
+    }
     if (action.type === "section") {
       hide(false);
       // Previous routes stay in the DOM but hidden, so only a rendered element counts.

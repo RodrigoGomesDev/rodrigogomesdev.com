@@ -94,6 +94,12 @@ export type Content = {
   };
   contact: { title: string; text: string };
   footer: string;
+  cv: {
+    download: string;
+    summary: string;
+    portfolio: string;
+    stack: string;
+  };
   palette: {
     open: string;
     title: string;
@@ -107,6 +113,7 @@ export type Content = {
     openLinkedin: string;
     openGithub: string;
     switchLanguage: string;
+    downloadCv: string;
     keys: { move: string; run: string; close: string };
   };
 };

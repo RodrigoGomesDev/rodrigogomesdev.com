@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getContent, hasLocale, links, projectHref, type Job, type Locale, type Project } from "@/content";
+import { cvFileName, cvHref, getContent, hasLocale, links, projectHref, type Job, type Locale, type Project } from "@/content";
 import { SiteHeader } from "@/components/site-header";
 import { Scramble } from "@/components/scramble";
 import { Timeline } from "@/components/timeline";
-import { ButtonLink, Section, SmartLink, Tags } from "@/components/ui";
+import { ButtonLink, DownloadCv, Section, SmartLink, Tags } from "@/components/ui";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -37,6 +37,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </a>
             <ButtonLink href={links.linkedin}>{c.hero.cta.linkedin}</ButtonLink>
             <ButtonLink href={links.github}>{c.hero.cta.github}</ButtonLink>
+            <DownloadCv href={cvHref(lang)} fileName={cvFileName(lang)}>
+              <Scramble to={o.cv.download}>{c.cv.download}</Scramble>
+            </DownloadCv>
           </div>
         </section>
 
@@ -94,6 +97,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               rodrigogomessims@gmail.com
             </a>
             <ButtonLink href={links.linkedin}>{c.hero.cta.linkedin}</ButtonLink>
+            <DownloadCv href={cvHref(lang)} fileName={cvFileName(lang)}>
+              {c.cv.download}
+            </DownloadCv>
           </div>
         </Section>
       </main>
