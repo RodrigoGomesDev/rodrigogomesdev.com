@@ -35,6 +35,11 @@ body::before {
   opacity: 0.6;
 }
 
+/* The canvas dot field replaces the static grid once it is running */
+.has-dot-field body::before {
+  display: none;
+}
+
 /* Fine film grain on top */
 body::after {
   content: "";
