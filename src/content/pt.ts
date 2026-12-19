@@ -100,7 +100,7 @@ export const pt: Content = {
   projects: {
     title: "Projetos",
     intro:
-      "Projetos pessoais feitos do zero para entender como as ferramentas que uso todo dia funcionam por dentro. Todos rodam no navegador.",
+      "Projetos pessoais feitos do zero para entender como as ferramentas que uso todo dia funcionam por dentro. Cada um tem uma demo ao vivo que você pode abrir agora.",
     demo: "Abrir demo",
     code: "Código",
     details: "Detalhes",

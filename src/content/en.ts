@@ -100,7 +100,7 @@ export const en: Content = {
   projects: {
     title: "Projects",
     intro:
-      "Personal projects built from scratch to understand how the tools I use every day work inside. They all run in the browser.",
+      "Personal projects built from scratch to understand how the tools I use every day work inside. Each one has a live demo you can open right now.",
     demo: "Live demo",
     code: "Code",
     details: "Details",
