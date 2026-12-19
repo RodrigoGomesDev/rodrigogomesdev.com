@@ -103,6 +103,7 @@ export const pt: Content = {
       "Projetos pessoais feitos do zero para entender como as ferramentas que uso todo dia funcionam por dentro. Todos rodam no navegador.",
     demo: "Abrir demo",
     code: "Código",
+    details: "Detalhes",
     items: [
       {
         name: "tinysql",
@@ -110,8 +111,102 @@ export const pt: Content = {
         description:
           "Um motor de SQL escrito do zero: lexer, parser, planejador, otimizador (predicate pushdown, hash join) e executor. Carregue um CSV e consulte com JOIN, GROUP BY e funções de agregação.",
         stack: ["TypeScript", "React", "Vitest"],
+        demoUrl: "https://rodrigogomesdev.github.io/tinysql/",
+        codeUrl: "https://github.com/RodrigoGomesDev/tinysql",
+        page: {
+          lead: "Um motor SQL escrito do zero em TypeScript que roda inteiro no navegador.",
+          what: [
+            "O tinysql recebe uma consulta SQL, planeja, otimiza e executa sobre tabelas em memória, sem banco de dados, parser ou biblioteca de SQL por baixo. Todas as etapas, do lexer ao executor, foram escritas à mão.",
+            "Na demo você pode soltar um CSV (ou usar os conjuntos de dados de filmes, avaliações e países que vêm junto), consultar com JOINs, GROUP BY, HAVING e agregações, e ver o plano que o motor realmente executou, com quantas linhas cada operador produziu. Nada sai do navegador.",
+          ],
+          pipeline: [
+            {
+              name: "Lexer",
+              file: "lexer.ts",
+              output: "tokens",
+              text: "Transforma a consulta em palavras-chave, identificadores, literais e operadores, guardando a posição de cada token no texto. Um modo tolerante nunca lança erro; é ele que o editor usa para o realce de sintaxe.",
+            },
+            {
+              name: "Parser",
+              file: "parser.ts",
+              output: "AST",
+              text: "Descida recursiva com uma função por nível de precedência (OR → AND → NOT → predicados → + - || → * / % → unário → primário). Gera uma AST tipada.",
+            },
+            {
+              name: "Planner",
+              file: "planner.ts",
+              output: "plano lógico",
+              text: "Resolve cada nome no catálogo, valida onde agregações podem aparecer e as regras de GROUP BY, infere os tipos do resultado e monta uma árvore de operadores lógicos.",
+            },
+            {
+              name: "Otimizador",
+              file: "optimizer.ts",
+              output: "plano otimizado",
+              text: "Baseado em regras: constant folding, predicate pushdown (até dentro da leitura da tabela, sem passar para o lado direito de um LEFT JOIN) e poda de colunas. Um cross join com igualdade no WHERE vira hash join.",
+            },
+            {
+              name: "Executor",
+              file: "executor.ts",
+              output: "linhas",
+              text: "Modelo Volcano: cada operador é um generator que puxa linhas dos filhos sob demanda, então o LIMIT interrompe o trabalho cedo. Joins por igualdade usam hash join; GROUP BY e DISTINCT usam tabelas hash.",
+            },
+          ],
+          decisions: [
+            {
+              title: "Ids estáveis para colunas",
+              text: "Cada coluna que passa pelo plano tem um id em vez de uma posição, então o otimizador pode mover filtros e projeções sem renumerar nada.",
+            },
+            {
+              title: "Execução sob demanda com generators",
+              text: "Os generators do JavaScript deixam o modelo Volcano quase trivial de escrever e dão o encerramento antecipado do LIMIT sem código extra.",
+            },
+            {
+              title: "Expressões compiladas uma vez",
+              text: "As expressões viram closures com as posições das colunas já resolvidas, então o trabalho por linha é só chamar funções.",
+            },
+            {
+              title: "Erros que apontam o problema",
+              text: "Erros de sintaxe, semânticos e de execução trazem linha e coluna, um trecho da consulta com um acento circunflexo (^) sob o token e sugestões \"você quis dizer…?\" por distância de edição.",
+            },
+            {
+              title: "Núcleo sem framework",
+              text: "src/core não importa nada de DOM nem de React (uma regra do ESLint garante isso), então o mesmo motor roda na demo, nos testes e embutido neste site.",
+            },
+          ],
+          testing: {
+            stats: [
+              { value: "237", label: "testes (Vitest)" },
+              { value: "~97%", label: "de cobertura de instruções do motor" },
+            ],
+            text: "Os testes cobrem cada etapa isoladamente e o pipeline completo de ponta a ponta:",
+            items: [
+              "lexer e parser, incluindo precedência de operadores e todos os caminhos de erro de sintaxe, com checagem de linha e coluna;",
+              "semântica de expressões: lógica de três valores com NULL, LIKE, IN e todas as funções escalares;",
+              "ordenação, DISTINCT, LIMIT/OFFSET, casos de borda de agregação e joins inner, left, cross, self e de três tabelas;",
+              "cada regra do otimizador, além de uma checagem de que planos otimizados e não otimizados retornam o mesmo resultado;",
+              "consultas de ponta a ponta nos conjuntos de dados da demo, comparadas com cálculos feitos em JavaScript puro.",
+            ],
+          },
+          limitations: [
+            "Só SELECT: sem INSERT/UPDATE, subconsultas, CTEs, funções de janela, UNION ou joins RIGHT/FULL.",
+            "Sem CAST e sem um tipo de data de verdade; datas são strings ISO, o que basta para comparações e SUBSTR.",
+            "O otimizador é baseado em regras, não em custo: a ordem dos joins segue a consulta e a tabela hash é sempre montada com a entrada da direita.",
+            "Tudo roda na thread principal e em memória; arquivos muito grandes precisariam de um Web Worker e armazenamento colunar.",
+          ],
+        },
       },
     ],
+    page: {
+      back: "Todos os projetos",
+      what: "O que é",
+      how: "Como funciona",
+      howIntro: "Uma consulta passa por cinco etapas. Cada uma é um módulo separado em src/core.",
+      diagramLabel: "Pipeline: o texto SQL passa pelo lexer, parser, planner, otimizador e executor, que devolve as linhas.",
+      decisions: "Decisões técnicas",
+      testing: "Testes",
+      limitations: "Limitações",
+      links: "Links",
+    },
   },
   skills: {
     title: "Tecnologias",

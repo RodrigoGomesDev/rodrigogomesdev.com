@@ -42,7 +42,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!hasLocale(lang)) notFound();
 
   return (
-    <html lang={lang === "pt" ? "pt-BR" : "en"} className={`${inter.variable} ${jetbrains.variable} antialiased`}>
+    <html lang={lang === "pt" ? "pt-BR" : "en"} data-scroll-behavior="smooth" className={`${inter.variable} ${jetbrains.variable} antialiased`}>
       <body>
         <DotField />
         {children}

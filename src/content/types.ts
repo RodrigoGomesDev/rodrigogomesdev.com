@@ -16,11 +16,25 @@ export type Job = {
   stack: string[];
 };
 
+/** Long-form content for a project's own page (/[lang]/projects/[slug]). */
+export type ProjectPage = {
+  /** One-line summary shown under the title. */
+  lead: string;
+  what: string[];
+  pipeline: { name: string; file: string; output: string; text: string }[];
+  decisions: { title: string; text: string }[];
+  testing: { stats: { value: string; label: string }[]; text: string; items: string[] };
+  limitations: string[];
+};
+
 export type Project = {
   name: string;
   slug: string;
   description: string;
   stack: string[];
+  demoUrl: string;
+  codeUrl: string;
+  page?: ProjectPage;
 };
 
 export type Content = {
@@ -34,7 +48,25 @@ export type Content = {
     cta: { email: string; linkedin: string; github: string };
   };
   experience: { title: string; jobs: Job[] };
-  projects: { title: string; intro: string; demo: string; code: string; items: Project[] };
+  projects: {
+    title: string;
+    intro: string;
+    demo: string;
+    code: string;
+    details: string;
+    items: Project[];
+    page: {
+      back: string;
+      what: string;
+      how: string;
+      howIntro: string;
+      diagramLabel: string;
+      decisions: string;
+      testing: string;
+      limitations: string;
+      links: string;
+    };
+  };
   skills: { title: string; groups: { name: string; items: string[] }[] };
   education: {
     title: string;

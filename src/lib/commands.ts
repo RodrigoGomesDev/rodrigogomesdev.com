@@ -1,4 +1,4 @@
-import { getContent, links, type Locale } from "@/content";
+import { getContent, links, projectHref, type Locale } from "@/content";
 
 export type CommandGroup = "navigate" | "projects" | "actions";
 
@@ -35,7 +35,9 @@ export function getCommands(lang: Locale): Command[] {
       group: "projects",
       label: `${p.openProject} ${project.name}`,
       keywords: project.stack.join(" "),
-      action: { type: "link", href: `https://rodrigogomesdev.github.io/${project.slug}/`, external: true },
+      action: project.page
+        ? { type: "link", href: projectHref(lang, project.slug) }
+        : { type: "link", href: project.demoUrl, external: true },
     })),
     { id: "copy-email", group: "actions", label: p.copyEmail, keywords: email, action: { type: "copy", text: email } },
     { id: "linkedin", group: "actions", label: p.openLinkedin, action: { type: "link", href: links.linkedin, external: true } },

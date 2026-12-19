@@ -1,0 +1,180 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getContent, hasLocale, locales, projectHref, projectsWithPages, type Locale } from "@/content";
+import { SiteHeader } from "@/components/site-header";
+import { PipelineDiagram } from "@/components/pipeline-diagram";
+import { Scramble } from "@/components/scramble";
+import { Section, Tags } from "@/components/ui";
+
+export function generateStaticParams() {
+  // Every locale lists the same released projects, so the slugs come from one of them.
+  return locales.flatMap((lang) => projectsWithPages(lang).map((p) => ({ lang, slug: p.slug })));
+}
+
+function find(lang: string, slug: string) {
+  if (!hasLocale(lang)) return null;
+  const project = projectsWithPages(lang).find((p) => p.slug === slug);
+  return project?.page ? { lang, project, page: project.page } : null;
+}
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/projects/[slug]">): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const found = find(lang, slug);
+  if (!found) return {};
+  const title = `${found.project.name} · Rodrigo Gomes`;
+  const description = `${found.page.lead} ${found.project.description}`;
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: projectHref(found.lang, slug),
+      languages: { "pt-BR": projectHref("pt", slug), en: projectHref("en", slug) },
+    },
+    openGraph: { title, description, url: projectHref(found.lang, slug), type: "article" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export default async function ProjectPage({ params }: PageProps<"/[lang]/projects/[slug]">) {
+  const { lang, slug } = await params;
+  const found = find(lang, slug);
+  if (!found) notFound();
+  const { project, page } = found;
+  const otherLang: Locale = found.lang === "pt" ? "en" : "pt";
+  const labels = getContent(found.lang).projects;
+  const other = getContent(otherLang).projects;
+
+  return (
+    <>
+      <SiteHeader lang={found.lang} home={false} switchHref={projectHref(otherLang, slug)} />
+
+      <main className="mx-auto max-w-4xl px-5">
+        <section className="py-16 md:py-20">
+          <Link href={`/${found.lang}#projects`} className="font-mono text-xs text-muted transition-colors hover:text-fg">
+            ← <Scramble to={other.page.back}>{labels.page.back}</Scramble>
+          </Link>
+          <h1 className="mt-6 font-mono text-5xl font-semibold tracking-tight md:text-6xl">{project.name}</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-soft">{page.lead}</p>
+          <div className="mt-6">
+            <Tags items={project.stack} />
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+            >
+              {labels.demo} ↗
+            </a>
+            <a
+              href={project.codeUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-fg/40"
+            >
+              {labels.code} ↗
+            </a>
+          </div>
+          <div className="relative mt-12 aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-surface">
+            <Image
+              src={`/projects/${project.slug}.jpg`}
+              alt={`${project.name}: ${project.description}`}
+              fill
+              priority
+              sizes="(min-width: 896px) 856px, 100vw"
+              className="object-cover object-top"
+            />
+          </div>
+        </section>
+
+        <Section id="what" title={labels.page.what} to={other.page.what}>
+          <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-soft">
+            {page.what.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="how" title={labels.page.how} to={other.page.how}>
+          <p className="-mt-4 mb-8 max-w-2xl leading-relaxed text-soft">{labels.page.howIntro}</p>
+          <PipelineDiagram stages={page.pipeline} label={labels.page.diagramLabel} />
+          <ol className="mt-10 space-y-6">
+            {page.pipeline.map((stage, i) => (
+              <li key={stage.name} className="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                <p className="font-mono text-sm">
+                  <span className="text-muted">{String(i + 1).padStart(2, "0")} </span>
+                  {stage.name}
+                  <span className="block text-[11px] text-muted">{stage.file}</span>
+                </p>
+                <p className="leading-relaxed text-soft">{stage.text}</p>
+              </li>
+            ))}
+          </ol>
+        </Section>
+
+        <Section id="decisions" title={labels.page.decisions} to={other.page.decisions}>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {page.decisions.map((d) => (
+              <li key={d.title} className="rounded-xl border border-line bg-surface/80 p-5 backdrop-blur-sm">
+                <h3 className="font-medium">{d.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-soft">{d.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="testing" title={labels.page.testing} to={other.page.testing}>
+          <dl className="flex flex-wrap gap-x-12 gap-y-6">
+            {page.testing.stats.map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="font-mono text-4xl font-semibold tracking-tight">{s.value}</dd>
+                <dd className="mt-1 font-mono text-xs text-muted">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-10 leading-relaxed text-soft">{page.testing.text}</p>
+          <ul className="mt-4 space-y-2 leading-relaxed text-soft">
+            {page.testing.items.map((item) => (
+              <li key={item} className="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:size-1 before:rounded-full before:bg-muted">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="limitations" title={labels.page.limitations} to={other.page.limitations}>
+          <ul className="space-y-2 leading-relaxed text-soft">
+            {page.limitations.map((item) => (
+              <li key={item} className="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:size-1 before:rounded-full before:bg-muted">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="links" title={labels.page.links} to={other.page.links}>
+          <ul className="space-y-2 font-mono text-sm">
+            <li>
+              <a href={project.demoUrl} target="_blank" rel="noreferrer" className="text-fg underline-offset-4 hover:underline">
+                {project.demoUrl.replace(/^https:\/\//, "")} ↗
+              </a>
+            </li>
+            <li>
+              <a href={project.codeUrl} target="_blank" rel="noreferrer" className="text-soft underline-offset-4 hover:text-fg hover:underline">
+                {project.codeUrl.replace(/^https:\/\//, "")} ↗
+              </a>
+            </li>
+          </ul>
+        </Section>
+      </main>
+
+      <footer className="mt-24 border-t border-line">
+        <div className="mx-auto max-w-4xl px-5 py-8 text-sm text-muted">{getContent(found.lang).footer}</div>
+      </footer>
+    </>
+  );
+}

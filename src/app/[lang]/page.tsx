@@ -1,9 +1,10 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getContent, hasLocale, links, type Job, type Project } from "@/content";
+import { getContent, hasLocale, links, projectHref, type Job, type Locale, type Project } from "@/content";
 import { SiteHeader } from "@/components/site-header";
 import { Scramble } from "@/components/scramble";
 import { Timeline } from "@/components/timeline";
+import { ButtonLink, Section, SmartLink, Tags } from "@/components/ui";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -51,7 +52,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <p className="-mt-4 mb-10 max-w-2xl leading-relaxed text-soft">{c.projects.intro}</p>
           <ul className={`grid gap-6 ${c.projects.items.length > 1 ? "sm:grid-cols-2" : ""}`}>
             {c.projects.items.map((project) => (
-              <ProjectCard key={project.slug} project={project} demo={c.projects.demo} code={c.projects.code} />
+              <ProjectCard key={project.slug} lang={lang} project={project} labels={c.projects} />
             ))}
           </ul>
         </Section>
@@ -103,43 +104,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </footer>
     </>
-  );
-}
-
-function Section({ id, title, to, children }: { id: string; title: string; to: string; children: React.ReactNode }) {
-  return (
-    <section id={id} className="border-t border-line py-16">
-      <h2 tabIndex={-1} className="mb-10 font-mono outline-none text-xs uppercase tracking-[0.2em] text-muted">
-        <span className="text-[#333]">{"//"}</span> <Scramble to={to}>{title}</Scramble>
-      </h2>
-      {children}
-    </section>
-  );
-}
-
-function ButtonLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className="rounded-full border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-fg/40"
-    >
-      {children}
-    </a>
-  );
-}
-
-function Tags({ items }: { items: string[] }) {
-  if (items.length === 0) return null;
-  return (
-    <ul className="flex flex-wrap gap-2">
-      {items.map((item) => (
-        <li key={item} className="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-[11px] text-soft">
-          {item}
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -201,33 +165,50 @@ function JobItem({ job }: { job: Job }) {
   );
 }
 
-function ProjectCard({ project, demo, code }: { project: Project; demo: string; code: string }) {
-  const demoUrl = `https://rodrigogomesdev.github.io/${project.slug}/`;
-  const codeUrl = `${links.github}/${project.slug}`;
+function ProjectCard({
+  lang,
+  project,
+  labels,
+}: {
+  lang: Locale;
+  project: Project;
+  labels: { demo: string; code: string; details: string };
+}) {
+  const page = project.page ? projectHref(lang, project.slug) : null;
+  const main = page ?? project.demoUrl;
 
   return (
     <li className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface/80 backdrop-blur-sm transition-colors hover:border-[#333]">
-      <a href={demoUrl} target="_blank" rel="noreferrer" className="relative block aspect-[16/10] overflow-hidden border-b border-line">
+      <SmartLink href={main} tabIndex={-1} aria-hidden className="relative block aspect-[16/10] overflow-hidden border-b border-line">
         <Image
           src={`/projects/${project.slug}.jpg`}
-          alt={`${project.name} screenshot`}
+          alt=""
           fill
           sizes="(min-width: 640px) 430px, 100vw"
-          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
         />
-      </a>
+      </SmartLink>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-mono text-lg font-semibold">{project.name}</h3>
+        <h3 className="font-mono text-lg font-semibold">
+          <SmartLink href={main} className="hover:underline hover:underline-offset-4">
+            {project.name}
+          </SmartLink>
+        </h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-soft">{project.description}</p>
         <div className="mt-4">
           <Tags items={project.stack} />
         </div>
-        <div className="mt-5 flex gap-4 text-sm font-medium">
-          <a href={demoUrl} target="_blank" rel="noreferrer" className="text-fg underline-offset-4 hover:underline">
-            {demo} ↗
+        <div className="mt-5 flex flex-wrap gap-4 text-sm font-medium">
+          {page && (
+            <SmartLink href={page} className="text-fg underline-offset-4 hover:underline">
+              {labels.details} →
+            </SmartLink>
+          )}
+          <a href={project.demoUrl} target="_blank" rel="noreferrer" className={page ? "text-muted hover:text-fg" : "text-fg underline-offset-4 hover:underline"}>
+            {labels.demo} ↗
           </a>
-          <a href={codeUrl} target="_blank" rel="noreferrer" className="text-muted hover:text-fg">
-            {code} ↗
+          <a href={project.codeUrl} target="_blank" rel="noreferrer" className="text-muted hover:text-fg">
+            {labels.code} ↗
           </a>
         </div>
       </div>
