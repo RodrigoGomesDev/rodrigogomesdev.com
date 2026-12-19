@@ -94,6 +94,16 @@ export type Content = {
   };
   contact: { title: string; text: string };
   footer: string;
+  activity: {
+    title: string;
+    summary: string;
+    none: string;
+    one: string;
+    many: string;
+    less: string;
+    more: string;
+    source: string;
+  };
   cv: {
     download: string;
     summary: string;
