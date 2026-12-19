@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { PipelineDiagram } from "@/components/pipeline-diagram";
 import { Scramble } from "@/components/scramble";
 import { Section, Tags } from "@/components/ui";
+import { SqlConsoleLazy } from "@/components/sql-console-lazy";
 
 export function generateStaticParams() {
   // Every locale lists the same released projects, so the slugs come from one of them.
@@ -97,6 +98,13 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
             ))}
           </div>
         </Section>
+
+        {page.examples && (
+          <Section id="try" title={labels.page.console.title} to={other.page.console.title}>
+            <p className="-mt-4 mb-8 max-w-2xl leading-relaxed text-soft">{labels.page.console.intro}</p>
+            <SqlConsoleLazy strings={labels.page.console} examples={page.examples} />
+          </Section>
+        )}
 
         <Section id="how" title={labels.page.how} to={other.page.how}>
           <p className="-mt-4 mb-8 max-w-2xl leading-relaxed text-soft">{labels.page.howIntro}</p>

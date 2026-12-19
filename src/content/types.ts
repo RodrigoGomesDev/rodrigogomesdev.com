@@ -25,6 +25,8 @@ export type ProjectPage = {
   decisions: { title: string; text: string }[];
   testing: { stats: { value: string; label: string }[]; text: string; items: string[] };
   limitations: string[];
+  /** Example queries for the embedded console (tinysql only). */
+  examples?: { title: string; sql: string }[];
 };
 
 export type Project = {
@@ -65,6 +67,22 @@ export type Content = {
       testing: string;
       limitations: string;
       links: string;
+      console: {
+        title: string;
+        intro: string;
+        editorLabel: string;
+        run: string;
+        running: string;
+        load: string;
+        loading: string;
+        tables: string;
+        row: string;
+        rows: string;
+        truncated: string;
+        errors: { syntax: string; semantic: string; runtime: string; csv: string };
+        at: string;
+        empty: string;
+      };
     };
   };
   skills: { title: string; groups: { name: string; items: string[] }[] };
