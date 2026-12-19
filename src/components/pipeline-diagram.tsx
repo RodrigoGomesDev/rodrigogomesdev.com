@@ -1,11 +1,19 @@
 import type { ProjectPage } from "@/content";
 
 /** Stage boxes joined by labeled arrows: horizontal on wide screens, vertical on phones. */
-export function PipelineDiagram({ stages, label }: { stages: ProjectPage["pipeline"]; label: string }) {
+export function PipelineDiagram({
+  input,
+  stages,
+  label,
+}: {
+  input: string;
+  stages: ProjectPage["pipeline"];
+  label: string;
+}) {
   return (
     <figure role="img" aria-label={label} className="rounded-2xl border border-line bg-surface/80 p-5 backdrop-blur-sm lg:px-4">
       <div aria-hidden className="flex flex-col items-stretch lg:flex-row lg:items-center">
-        <Terminal>SQL</Terminal>
+        <Terminal>{input}</Terminal>
         <Arrow short />
         {stages.map((stage, i) => (
           <div key={stage.name} className="flex flex-col items-stretch lg:flex-1 lg:flex-row lg:items-center">

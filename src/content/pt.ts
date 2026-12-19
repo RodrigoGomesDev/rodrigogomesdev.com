@@ -119,6 +119,11 @@ export const pt: Content = {
             "O tinysql recebe uma consulta SQL, planeja, otimiza e executa sobre tabelas em memória, sem banco de dados, parser ou biblioteca de SQL por baixo. Todas as etapas, do lexer ao executor, foram escritas à mão.",
             "Na demo você pode soltar um CSV (ou usar os conjuntos de dados de filmes, avaliações e países que vêm junto), consultar com JOINs, GROUP BY, HAVING e agregações, e ver o plano que o motor realmente executou, com quantas linhas cada operador produziu. Nada sai do navegador.",
           ],
+          howIntro: "Uma consulta passa por cinco etapas. Cada uma é um módulo separado em src/core.",
+          diagram: {
+            input: "SQL",
+            label: "Pipeline: o texto SQL passa pelo lexer, parser, planner, otimizador e executor, que devolve as linhas.",
+          },
           pipeline: [
             {
               name: "Lexer",
@@ -226,13 +231,305 @@ WHERE genre = 'Drama';`,
           ],
         },
       },
+      {
+        name: "kiwi",
+        slug: "kiwi-lang",
+        description:
+          "Uma linguagem com tipagem estática que compila para WebAssembly. O compilador gera o binário .wasm byte a byte, com type checker e mensagens de erro com sugestões.",
+        stack: ["TypeScript", "WebAssembly", "CodeMirror"],
+        demoUrl: "https://rodrigogomesdev.github.io/kiwi-lang/",
+        codeUrl: "https://github.com/RodrigoGomesDev/kiwi-lang",
+        page: {
+          lead: "Uma pequena linguagem com tipagem estática cujo compilador, escrito do zero em TypeScript, gera os bytes de WebAssembly diretamente.",
+          what: [
+            "Kiwi tem int, float e bool, let imutável e var mutável, inferência de tipos para variáveis locais, recursão, if como expressão, laços while e for sobre intervalos, e && e || com curto-circuito. O compilador transforma o programa em um módulo WebAssembly 1.0 padrão sem wabt, binaryen ou LLVM: ele mesmo escreve os inteiros LEB128, as seções e os opcodes, e o navegador executa o resultado.",
+            "O playground tem um editor CodeMirror com os erros sublinhados no próprio código e abas para a saída do programa, os tokens, a AST tipada, o texto WAT e uma visão hexadecimal seção por seção. O tempo de compilação e o tamanho do módulo atualizam enquanto você digita, e os programas rodam em um Web Worker com limite de 5 segundos, então um laço infinito não trava a página.",
+          ],
+          howIntro:
+            "Um programa passa por quatro etapas de compilação e depois roda no próprio motor de WebAssembly do navegador. Cada etapa é um módulo separado em src/core.",
+          diagram: {
+            input: "código",
+            label: "Pipeline: o código Kiwi passa pelo lexer, parser, type checker e gerador de código, que escreve os bytes .wasm que o runtime executa para produzir a saída do programa.",
+          },
+          pipeline: [
+            {
+              name: "Lexer",
+              file: "lexer.ts",
+              output: "tokens",
+              text: "Reconhece a pontuação de forma gulosa; literais de caractere como 'a' viram int. Um caractere inválido é reportado e a análise continua.",
+            },
+            {
+              name: "Parser",
+              file: "parser.ts",
+              output: "AST",
+              text: "Descida recursiva para os comandos e precedence climbing no estilo Pratt para as expressões. Depois de um erro de sintaxe, a recuperação em modo pânico pula para o próximo comando, então um erro de digitação não esconde o resto do arquivo.",
+            },
+            {
+              name: "Checker",
+              file: "checker.ts",
+              output: "AST tipada",
+              text: "Duas passadas: primeiro coleta a assinatura de todas as funções, então a ordem de declaração não importa e a recursão mútua funciona; depois verifica os corpos e anota a AST com tipos e posições das variáveis locais.",
+            },
+            {
+              name: "Codegen",
+              file: "codegen.ts",
+              output: ".wasm",
+              text: "Percorre a AST tipada e escreve as instruções, depois monta as seções type, import, function, export, code e name com um pequeno escritor de bytes LEB128 (wasm/encoding.ts).",
+            },
+            {
+              name: "Runtime",
+              file: "runtime.ts",
+              output: "saída",
+              text: "Instancia o módulo com WebAssembly.instantiate, fornece as funções do host (print_int, print_float, print_bool, putc), chama main e transforma traps, como divisão por zero, em mensagens legíveis.",
+            },
+          ],
+          decisions: [
+            {
+              title: "Sem montador por baixo",
+              text: "O compilador gera o formato binário diretamente, em vez de imprimir WAT e passar para outra ferramenta. A aba WAT vem de um disassembler escrito para o projeto, que decodifica os bytes recém-gerados e pega os nomes da seção name do módulo.",
+            },
+            {
+              title: "Laços como block, loop, block",
+              text: "Todo laço vira um block externo, um loop e um block interno, então break e continue são instruções br simples para rótulos fixos.",
+            },
+            {
+              title: "Tradução que preserva a semântica",
+              text: "a && b vira um if, então b só roda quando precisa; um for avalia o limite superior uma vez só, numa variável local escondida; int(x) usa i32.trunc_sat_f64_s, então NaN e valores fora do intervalo são saturados em vez de gerar trap.",
+            },
+            {
+              title: "Tipos para código que não termina ou tem erro",
+              text: "O checker usa um tipo never para código que não termina (um if em que todos os ramos fazem return) e um tipo error que impede um erro de gerar uma cascata de outros. Depois de uma expressão never o compilador emite unreachable, para o módulo continuar válido.",
+            },
+            {
+              title: "Erros que sugerem a correção",
+              text: "Todo diagnóstico tem linha, coluna e um acento circunflexo (^) sob o problema, muitos trazem uma dica como \"did you mean `count`?\" ou \"convert with `float(...)`\", e o checker continua depois de um erro de tipo, então vários problemas aparecem de uma vez.",
+            },
+            {
+              title: "Núcleo sem framework",
+              text: "src/core não importa nada de DOM nem de React (uma regra do ESLint garante isso), então o compilador roda do mesmo jeito no Node, num worker e no navegador.",
+            },
+          ],
+          testing: {
+            stats: [{ value: "125", label: "testes (Vitest)" }],
+            text: "Os testes cobrem cada parte do compilador e depois executam programas de verdade:",
+            items: [
+              "lexer e parser, incluindo precedência e a recuperação que reporta vários erros de sintaxe de uma vez;",
+              "erros de tipo, incluindo as sugestões \"did you mean …?\" para nomes desconhecidos;",
+              "codificação LEB128 e o disassembler;",
+              "execuções de ponta a ponta que compilam programas, instanciam com WebAssembly.instantiate e conferem o que eles imprimem, incluindo recursão, recursão mútua e erros de execução como divisão por zero e estouro de pilha;",
+              "todos os programas de exemplo do playground.",
+            ],
+          },
+          limitations: [
+            "Sem strings, arrays ou structs: a saída de texto passa por putc. Memória linear, arrays de tamanho fixo e literais de string num segmento de dados seriam o próximo passo.",
+            "Sem variáveis globais nem constantes no nível do arquivo; tudo fica dentro de funções.",
+            "Sem passadas de otimização: o constant folding só cobre literais negativos.",
+            "while e for são só comandos: não produzem valor, e não existe loop com break valor.",
+            "Um intervalo inclusivo que termina em 2147483647 nunca para, porque o contador dá a volta.",
+            "No playground, os programas são interrompidos depois de 5 segundos.",
+          ],
+        },
+      },
+      {
+        name: "regex-automata",
+        slug: "regex-automata",
+        description:
+          "Compila expressões regulares em NFA (Thompson), DFA e DFA mínimo, e anima o autômato reconhecendo a entrada passo a passo.",
+        stack: ["TypeScript", "React", "SVG"],
+        demoUrl: "https://rodrigogomesdev.github.io/regex-automata/",
+        codeUrl: "https://github.com/RodrigoGomesDev/regex-automata",
+        page: {
+          lead: "Um compilador de expressões regulares que monta um NFA, um DFA e um DFA mínimo, desenha os três e anima o reconhecimento.",
+          what: [
+            "O regex-automata recebe um padrão como (a|b)*abb e o compila do jeito que os livros descrevem: construção de Thompson para o NFA, construção de subconjuntos para o DFA e o algoritmo de Moore para o DFA mínimo. O lexer, o parser e todas as construções foram escritos à mão, e o RegExp do JavaScript nunca é usado para reconhecer nada, só como referência nos testes.",
+            "A demo mostra a AST e os três autômatos lado a lado, com a quantidade de estados de cada etapa (NFA 14 → DFA 5 → mínimo 4 para esse padrão). Dá para rodar o reconhecimento passo a passo, com os estados ativos, a transição que acabou de ser usada e o caractere atual destacados, e ver todas as ocorrências num texto de teste. O padrão e a entrada ficam na URL, então um link reproduz a mesma tela.",
+          ],
+          howIntro: "Um padrão passa por cinco etapas, do texto até o DFA mínimo. Cada uma é um módulo separado em src/core.",
+          diagram: {
+            input: "padrão",
+            label: "Pipeline: o padrão passa pelo lexer, pelo parser, pela construção de Thompson, pela construção de subconjuntos e pela minimização de Moore, que produz o DFA mínimo.",
+          },
+          pipeline: [
+            {
+              name: "Lexer",
+              file: "lexer.ts",
+              output: "tokens",
+              text: "Transforma o padrão em tokens. Classes de caracteres, escapes e o . já viram CharSets aqui: intervalos ordenados e disjuntos de unidades de código UTF-16.",
+            },
+            {
+              name: "Parser",
+              file: "parser.ts",
+              output: "AST",
+              text: "Descida recursiva em alternância → concatenação → repetição → átomo. A AST guarda a posição de cada nó no texto, então erros de sintaxe apontam o lugar exato (\"Nothing to repeat at position 2\").",
+            },
+            {
+              name: "Thompson",
+              file: "nfa.ts",
+              output: "ε-NFA",
+              text: "Monta um ε-NFA com um estado inicial e um de aceitação. ^ e $ viram arestas de asserção de largura zero, que o fecho-ε só segue quando a condição vale.",
+            },
+            {
+              name: "Subconjuntos",
+              file: "dfa.ts",
+              output: "DFA",
+              text: "Primeiro o alfabeto é dividido em classes de símbolos disjuntas (alphabet.ts), então [a-z] é uma transição em vez de 26. Depois cada conjunto de estados do NFA vira um estado do DFA, marcado como de aceitação ou de aceitação só no fim da entrada, que é como o $ funciona.",
+            },
+            {
+              name: "Moore",
+              file: "dfa.ts",
+              output: "DFA mínimo",
+              text: "Refina a partição dos estados, incluindo um estado morto explícito, até ela parar de mudar. Estados que nunca aceitam somem e os demais são renumerados em ordem de busca em largura.",
+            },
+          ],
+          decisions: [
+            {
+              title: "Ocorrência mais à esquerda e mais longa",
+              text: "O findAll busca a ocorrência mais à esquerda e mais longa, que é a semântica POSIX e o que um DFA entrega naturalmente. Um reconhecimento completo é uma única passada pelo DFA mínimo.",
+            },
+            {
+              title: "O NFA conduz a animação",
+              text: "O simulateNfa registra o conjunto de estados ativos em cada posição da entrada, então a animação mostra como o autômato chega à resposta, não só a resposta.",
+            },
+            {
+              title: "Classes de símbolos em vez de caracteres",
+              text: "Dividir o espaço de unidades de código em cada limite de intervalo mantém o DFA pequeno e os desenhos legíveis, mesmo com classes como \\w ou conjuntos negados.",
+            },
+            {
+              title: "Construção limitada",
+              text: "A construção de subconjuntos pode crescer exponencialmente, então ela para em 5.000 estados de DFA e avisa do limite em vez de travar a aba.",
+            },
+            {
+              title: "Núcleo sem framework",
+              text: "src/core expõe uma API pequena (new Regex(p).matches, findAll, compile com estatísticas), e o ESLint impede que ele importe a interface ou mexa no DOM.",
+            },
+          ],
+          testing: {
+            stats: [
+              { value: "139", label: "testes (Vitest)" },
+              { value: "~99%", label: "de cobertura de linhas de src/core" },
+            ],
+            text: "A maioria dos testes foca numa etapa: char sets, lexer, parser e posições de erro, NFA, partição do alfabeto, DFA, minimização, reconhecimento e rastros. Uma suíte baseada em propriedades, com semente fixa, também gera padrões e entradas aleatórios e verifica que:",
+            items: [
+              "o resultado do reconhecimento completo bate com new RegExp('^(?:p)$');",
+              "a existência de alguma ocorrência bate com RegExp.prototype.test;",
+              "a primeira ocorrência começa no mesmo índice que a do RegExp.exec, nunca é mais curta e é ela mesma uma ocorrência válida;",
+              "a simulação do NFA, o DFA e o DFA mínimo aceitam exatamente as mesmas strings;",
+              "a minimização nunca acrescenta estados e é idempotente.",
+            ],
+          },
+          limitations: [
+            "Sem grupos de captura, retrorreferências, lookaround, quantificadores preguiçosos ou limites de palavra; eles exigem mais do que um DFA simples. Quantificadores preguiçosos e lookaround são rejeitados com um erro claro.",
+            "Ocorrência mais longa em vez da primeira alternativa: a|ab em \"ab\" reconhece \"ab\" aqui e \"a\" no JavaScript. Se existe ocorrência e onde ela começa é sempre igual.",
+            "Sem flags (i, m, s, u), e o reconhecimento trabalha com unidades de código UTF-16, como um RegExp sem flags.",
+            "A construção de subconjuntos pode explodir exponencialmente, por exemplo com (a|b)*a(a|b){12}; ela para em 5.000 estados de DFA. Um DFA preguiçoso seria o próximo passo.",
+            "O findAll recomeça o DFA em cada posição, então é O(n²) no pior caso.",
+            "NFAs grandes, com centenas de estados, são desenhados corretamente, mas ficam carregados.",
+          ],
+        },
+      },
+      {
+        name: "json2types",
+        slug: "json2types",
+        description:
+          "Cole amostras de JSON e receba tipos TypeScript, schemas Zod e JSON Schema. As amostras são combinadas, então campos ausentes viram opcionais e tipos conflitantes viram unions ou enums.",
+        stack: ["TypeScript", "Zod", "React"],
+        demoUrl: "https://rodrigogomesdev.github.io/json2types/",
+        codeUrl: "https://github.com/RodrigoGomesDev/json2types",
+        page: {
+          lead: "Transforma uma ou mais amostras de JSON em tipos TypeScript, schemas Zod e JSON Schema, ao vivo, no navegador.",
+          what: [
+            "A maioria das ferramentas de JSON para tipos olha um documento só e tipa exatamente o que vê. O json2types combina todas as amostras que você passa: campos que faltam em algumas viram opcionais, null vira | null, tipos conflitantes viram unions, um conjunto pequeno de códigos repetidos vira enum, e objetos idênticos compartilham um único tipo com nome.",
+            "A entrada pode ser um objeto, um array de objetos, NDJSON ou vários documentos concatenados. Datas, e-mails, UUIDs e URLs viram validadores do Zod e formatos do JSON Schema, e uma aba de validação monta um schema Zod de verdade a partir do modelo inferido e confere todas as amostras com ele. JSON inválido é reportado com linha, coluna e um acento circunflexo (^) sob o caractere.",
+          ],
+          howIntro:
+            "A entrada passa por cinco etapas, do texto bruto ao código gerado. O modelo no meio é só dados, e cada formato de saída é um emissor separado em src/core.",
+          diagram: {
+            input: "JSON",
+            label: "Pipeline: o texto JSON é lido em amostras, combinado num formato único, transformado num tipo preliminar, nomeado num modelo e emitido como TypeScript, Zod e JSON Schema.",
+          },
+          pipeline: [
+            {
+              name: "Leitura",
+              file: "parse.ts",
+              output: "amostras",
+              text: "Um pequeno scanner encontra onde cada documento começa e termina e reporta erros de sintaxe com precisão; cada documento é então decodificado com JSON.parse.",
+            },
+            {
+              name: "Shape",
+              file: "shape.ts",
+              output: "Shape",
+              text: "Cada valor vira um Shape: contadores para null, boolean, inteiro e float, mais espaços para strings (valores distintos, formatos detectados), arrays e objetos (um shape por chave e em quantos objetos ela apareceu). O join combina dois shapes espaço por espaço.",
+            },
+            {
+              name: "Decisão",
+              file: "infer.ts",
+              output: "rascunho",
+              text: "Um campo é opcional quando apareceu em menos objetos que o pai, anulável quando apareceu null, e vira union quando mais de um espaço foi preenchido. Uma string vira formato, enum ou string simples.",
+            },
+            {
+              name: "Nomes",
+              file: "infer.ts",
+              output: "Model",
+              text: "Cada objeto recebe uma assinatura estrutural que ignora a ordem das chaves. Assinaturas iguais compartilham um tipo, com o nome da chave onde ele aparece primeiro (shipping_address → ShippingAddress, items → Item) e o nome do pai acrescentado em caso de colisão (CartItem).",
+            },
+            {
+              name: "Emissão",
+              file: "emit-*.ts",
+              output: "código",
+              text: "Gera o modelo como TypeScript, Zod ou JSON Schema (draft 2020-12). As definições saem de baixo para cima, então cada tipo é declarado depois dos tipos que ele usa, como o Zod exige.",
+            },
+          ],
+          decisions: [
+            {
+              title: "Combinação como reticulado",
+              text: "O join é associativo e comutativo (a menos da ordem das chaves), então o resultado não depende da ordem ou do agrupamento das amostras.",
+            },
+            {
+              title: "Formatos que batem com os validadores",
+              text: "A detecção de data-hora, data, e-mail, UUID e URL usa os mesmos padrões do Zod, então todo valor detectado como formato passa no validador gerado.",
+            },
+            {
+              title: "Um modelo, vários emissores",
+              text: "O Model é uma descrição simples e serializável, e os emissores de TypeScript, Zod e JSON Schema o renderizam de forma independente, sem mexer na inferência.",
+            },
+            {
+              title: "Validação sem eval",
+              text: "A aba de validação monta um schema Zod a partir do modelo em tempo de execução, em vez de avaliar o código gerado.",
+            },
+            {
+              title: "Saída do jeito do projeto",
+              text: "interface ou type, a?: T ou a?: T | undefined para exactOptionalPropertyTypes, readonly, export e o limite de enum são opções, salvas no localStorage.",
+            },
+            {
+              title: "Núcleo sem framework",
+              text: "src/core não depende de DOM nem de React, então as mesmas funções de inferência e emissão rodam na demo e nos testes.",
+            },
+          ],
+          testing: {
+            stats: [{ value: "150", label: "testes (Vitest)" }],
+            text: "Além de testes unitários do parser, da detecção de formatos, dos nomes, do reticulado de shapes, das regras de inferência e da saída exata de cada emissor, a suíte verifica o código gerado de ponta a ponta:",
+            items: [
+              "o TypeScript gerado é compilado com a API do compilador TypeScript junto com todas as amostras, em cada estilo de declaração (incluindo exactOptionalPropertyTypes), e não pode gerar nenhum diagnóstico; uma amostra contraditória tem que falhar;",
+              "o código Zod gerado é checado contra o pacote zod de verdade, os tipos inferidos têm que ser atribuíveis nos dois sentidos com a saída TypeScript, e o código é executado para validar as amostras;",
+              "o JSON Schema gerado é compilado com Ajv (draft 2020-12, modo estrito, formatos) e tem que validar as amostras;",
+              "todos os exemplos da demo passam pelas mesmas checagens.",
+            ],
+          },
+          limitations: [
+            "A detecção de enums é heurística: um campo cujas amostras repetem alguns códigos curtos pode virar enum. Dá para aumentar o limite ou desligar a detecção.",
+            "Objetos na mesma posição sempre viram um tipo só; unions discriminadas (eventos cujo formato depende de um campo event) ainda não são detectadas.",
+            "Objetos com chaves dinâmicas, como IDs, são tipados com chaves fixas em vez de Record<string, T>.",
+            "Formatos numéricos (int32, int64, intervalos) e padrões de string não são inferidos.",
+            "Estruturas recursivas não são detectadas; cada nível de aninhamento ganha seu próprio tipo.",
+            "A inferência roda na thread principal, então entradas de vários megabytes deixam a digitação menos fluida.",
+          ],
+        },
+      },
     ],
     page: {
       back: "Todos os projetos",
       what: "O que é",
       how: "Como funciona",
-      howIntro: "Uma consulta passa por cinco etapas. Cada uma é um módulo separado em src/core.",
-      diagramLabel: "Pipeline: o texto SQL passa pelo lexer, parser, planner, otimizador e executor, que devolve as linhas.",
       decisions: "Decisões técnicas",
       testing: "Testes",
       limitations: "Limitações",
