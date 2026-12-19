@@ -51,13 +51,31 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
     <>
       <SiteHeader lang={found.lang} home={false} switchHref={projectHref(otherLang, slug)} />
 
-      <main className="mx-auto max-w-4xl px-5">
+      <main
+        className="mx-auto max-w-4xl px-5"
+        style={project.accent ? ({ "--project-accent": project.accent } as React.CSSProperties) : undefined}
+      >
         <section className="py-16 md:py-20">
           <Link href={`/${found.lang}#projects`} className="font-mono text-xs text-muted transition-colors hover:text-fg">
             ← <Scramble to={other.page.back}>{labels.page.back}</Scramble>
           </Link>
-          <h1 className="mt-6 font-mono text-5xl font-semibold tracking-tight md:text-6xl">{project.name}</h1>
+          {project.kicker && (
+            <p className="mt-6 font-mono text-xs uppercase tracking-[0.2em] text-(--project-accent,var(--color-muted))">{project.kicker}</p>
+          )}
+          <h1 className={`font-mono text-5xl font-semibold tracking-tight md:text-6xl ${project.kicker ? "mt-2" : "mt-6"}`}>
+            {project.name}
+          </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-soft">{page.lead}</p>
+          {page.facts && (
+            <dl className="mt-8 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-5 border-y border-line py-5 sm:grid-cols-4">
+              {page.facts.map((f) => (
+                <div key={f.label} className="flex flex-col-reverse">
+                  <dt className="mt-1 text-xs leading-snug text-muted">{f.label}</dt>
+                  <dd className="font-mono text-2xl font-semibold tracking-tight text-(--project-accent,var(--color-fg))">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
           <div className="mt-6">
             <Tags items={project.stack} />
           </div>
@@ -108,7 +126,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
 
         <Section id="how" title={labels.page.how} to={other.page.how}>
           <p className="-mt-4 mb-8 max-w-2xl leading-relaxed text-soft">{page.howIntro}</p>
-          <PipelineDiagram input={page.diagram.input} stages={page.pipeline} label={page.diagram.label} />
+          <PipelineDiagram input={page.diagram.input} stages={page.pipeline} label={page.diagram.label} frame={page.diagram.frame} />
           <ol className="mt-10 space-y-6">
             {page.pipeline.map((stage, i) => (
               <li key={stage.name} className="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-6">
@@ -121,6 +139,15 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
               </li>
             ))}
           </ol>
+          {page.layout && (
+            <div className="mt-12">
+              <h3 className="font-medium">{page.layout.title}</h3>
+              <p className="mt-2 leading-relaxed text-soft">{page.layout.text}</p>
+              <pre tabIndex={0} className="mt-5 overflow-x-auto rounded-xl border border-line bg-bg p-5 font-mono text-xs leading-relaxed text-soft [font-variant-ligatures:none]">
+                {page.layout.tree}
+              </pre>
+            </div>
+          )}
         </Section>
 
         <Section id="decisions" title={labels.page.decisions} to={other.page.decisions}>
@@ -163,6 +190,21 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
             ))}
           </ul>
         </Section>
+
+        {page.attribution && (
+          <Section id="source" title={labels.page.source} to={other.page.source}>
+            <p className="max-w-2xl leading-relaxed text-soft">{page.attribution.text}</p>
+            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
+              {page.attribution.links.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} target="_blank" rel="noreferrer" className="text-soft underline underline-offset-4 hover:text-fg">
+                    {l.label} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
 
         <Section id="links" title={labels.page.links} to={other.page.links}>
           <ul className="space-y-2 font-mono text-sm">

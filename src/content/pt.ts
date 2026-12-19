@@ -106,6 +106,139 @@ export const pt: Content = {
     details: "Detalhes",
     items: [
       {
+        name: "clima-capitais",
+        slug: "clima-capitais",
+        kicker: "Engenharia de dados",
+        accent: "#6cb4e4",
+        featured: true,
+        description:
+          "Um pipeline de dados diário em TypeScript: clima e qualidade do ar das 27 capitais brasileiras vindos do Open-Meteo, validados com contratos zod e 18 checagens de qualidade e carregados de forma idempotente em Parquet particionado no estilo Hive com DuckDB. O dashboard consulta os arquivos com DuckDB-WASM, direto no navegador.",
+        stack: ["TypeScript", "DuckDB", "Parquet", "Zod", "GitHub Actions"],
+        demoUrl: "https://rodrigogomesdev.github.io/clima-capitais/",
+        codeUrl: "https://github.com/RodrigoGomesDev/clima-capitais",
+        page: {
+          lead: "Um pipeline de dados pequeno e completo, que roda toda manhã e publica um dashboard sem backend.",
+          facts: [
+            { value: "27", label: "capitais" },
+            { value: "2", label: "APIs do Open-Meteo" },
+            { value: "18", label: "checagens de qualidade por dia" },
+            { value: "06:17", label: "execução diária, horário de Brasília" },
+          ],
+          what: [
+            "O clima-capitais coleta o clima e a qualidade do ar do dia anterior nas 27 capitais do Brasil. Uma execução agendada no GitHub Actions busca os dados no Open-Meteo, confere tudo contra contratos de dados e regras de qualidade, grava num data lake em Parquet particionado por dia com DuckDB, recalcula alguns modelos SQL (médias de 7 dias, anomalias, rankings) e faz commit do snapshot no repositório.",
+            "O dashboard não tem servidor: ele roda DuckDB-WASM no navegador e consulta esses arquivos Parquet diretamente. Cada painel mostra o SQL por trás dele e quanto tempo levou, e um console no fim da página aceita qualquer consulta DuckDB sobre as views daily, hourly, rolling_7d, anomalies e rankings.",
+          ],
+          howIntro:
+            "Toda manhã um workflow roda quatro etapas e faz commit do resultado; um segundo publica o dashboard de novo. Um dia é o dia local de cada capital, então máximas e mínimas diárias significam o que você espera.",
+          diagram: {
+            input: "Open-Meteo",
+            label: "Pipeline: os dados do Open-Meteo são extraídos, validados, carregados em Parquet, transformados por modelos SQL e publicados num dashboard que roda no navegador, tudo dentro de uma execução diária do GitHub Actions.",
+            frame: "GitHub Actions · todo dia às 06:17 (horário de Brasília)",
+          },
+          pipeline: [
+            {
+              name: "Extrair",
+              file: "src/extract",
+              output: "JSON",
+              text: "Uma requisição por capital e por API para a janela inteira (um dia ou um intervalo de backfill), no máximo 4 em paralelo. Erros de rede, timeouts, 429 e 5xx são repetidos com backoff exponencial e jitter, respeitando o Retry-After; qualquer outro 4xx falha na hora.",
+            },
+            {
+              name: "Validar",
+              file: "src/validate",
+              output: "linhas",
+              text: "Contratos zod para as respostas brutas e para as linhas que serão gravadas, depois 18 checagens por dia: contrato, completude, faixas físicas, unicidade, consistência entre diário e horário, e atualidade. Um dia reprovado não é carregado, o relatório dele é gravado mesmo assim e a execução termina com erro.",
+            },
+            {
+              name: "Carregar",
+              file: "src/load",
+              output: "Parquet",
+              text: "As linhas validadas passam pelo appender do DuckDB e viram Parquet com zstd, um arquivo por dia e por conjunto de dados em date=AAAA-MM-DD/. Cada arquivo é escrito num caminho temporário e só substitui o antigo se o SHA-256 mudou.",
+            },
+            {
+              name: "Transformar",
+              file: "sql/*.sql",
+              output: "marts",
+              text: "SQL puro do DuckDB, executado na ordem dos arquivos: médias móveis de 7 dias de calendário, um z-score de cinco métricas contra os 30 dias anteriores da mesma capital e rankings diários com desempate determinístico. Os resultados são exportados como marts em Parquet e um JSON pequeno para o cabeçalho da página.",
+            },
+            {
+              name: "Publicar",
+              file: "pages.yml",
+              output: "navegador",
+              text: "Se os dados mudaram, o workflow faz commit com a mensagem \"data: snapshot DATA (N rows, M checks passed)\" e o workflow do Pages recompila o dashboard, que vai junto com o data lake. Se nada mudou, não há commit.",
+            },
+          ],
+          layout: {
+            title: "O data lake",
+            text: "Tudo fica no repositório, então cada snapshot é um commit que dá para comparar.",
+            tree: `data/
+├── hourly/date=2026-12-17/part.parquet   648 linhas (27 × 24 h)
+├── daily/date=2026-12-17/part.parquet     27 linhas
+├── quality/2026-12-17.json                relatório das checagens do dia
+├── marts/rolling_7d.parquet               médias móveis de 7 dias
+├── marts/anomalies.parquet                z-scores contra 30 dias
+├── marts/rankings.parquet                 rankings diários
+└── manifest.json                          partições, linhas, SHA-256`,
+          },
+          decisions: [
+            {
+              title: "Idempotente por construção",
+              text: "Uma partição é sempre substituída inteira, nunca recebe linhas a mais. As linhas são ordenadas pela chave, o DuckDB roda com uma thread e opções fixas de Parquet, e nada que dependa do horário entra nos dados, então a mesma entrada gera os mesmos bytes. Se o SHA-256 bate, o arquivo antigo fica: rodar um dia de novo deixa o git status limpo.",
+            },
+            {
+              title: "Contratos nas duas pontas",
+              text: "Contratos de origem checam cada resposta da API (todas as variáveis presentes, timestamps bem formados, todas as séries do tamanho de time); uma capital que quebra o contrato é descartada e reportada, nunca carregada pela metade. Os contratos do data lake são objetos estritos presos à schema_version atual, então chaves desconhecidas são rejeitadas.",
+            },
+            {
+              title: "Partições por dia local",
+              text: "Partições no estilo Hive, date=AAAA-MM-DD, com um arquivo por dia, fazem de reprocessar ou preencher um dia uma operação num arquivo só. O dia é o local de cada capital (Rio Branco é UTC-5), e a execução espera até 06:17 em São Paulo, quando esse dia já acabou em todo o Brasil.",
+            },
+            {
+              title: "DuckDB no navegador",
+              text: "O DuckDB-WASM registra cada arquivo Parquet com o caminho dele no data lake, então o dashboard usa as mesmas views e o mesmo layout Hive do pipeline. Os arquivos têm dezenas de KB, então cada um vem num GET simples, e as partições horárias são baixadas em paralelo na primeira consulta que precisa delas.",
+            },
+            {
+              title: "Falhas fáceis de ler",
+              text: "As checagens reprovadas listam os valores problemáticos (AC 2026-12-05T03:00 temperature_c=57.2) no resumo do job, então dá para entender uma execução vermelha sem baixar nada. Os relatórios não têm timestamps, então só mudam quando os dados mudam.",
+            },
+            {
+              title: "Um plano para mudanças de schema",
+              text: "Toda linha leva schema_version e toda leitura usa union_by_name, então uma coluna nova não mexe nas partições antigas. Mudanças incompatíveis sobem a versão e reescrevem o histórico com um backfill ou uma migração em SQL, uma partição por vez.",
+            },
+          ],
+          testing: {
+            stats: [
+              { value: "49", label: "testes (Vitest)" },
+              { value: "0", label: "chamadas HTTP reais: as APIs são simuladas" },
+            ],
+            text: "Os testes cobrem todas as camadas, incluindo as garantias de idempotência:",
+            items: [
+              "o cliente HTTP: novas tentativas com backoff e jitter, Retry-After, nenhuma nova tentativa para outros 4xx, requisições travadas viram timeout, e o limite de concorrência;",
+              "contratos: respostas malformadas rejeitadas, uma capital quebrada descartada com o motivo, um dia local recortado de uma resposta de vários dias;",
+              "cada checagem de qualidade reprovando dados ruins e apontando o valor problemático, com o mesmo relatório para a mesma entrada;",
+              "o data lake: arquivos idênticos byte a byte ao rodar de novo, a ordem da entrada sem mudar os bytes, uma partição substituída quando a origem muda;",
+              "o pipeline: um backfill seguido de uma nova execução não muda nada, e um dia reprovado não é carregado mas ganha o relatório dele;",
+              "os modelos SQL: janelas móveis sobre dias de calendário, uma anomalia detectada sem falsos positivos, rankings determinísticos e uma segunda execução idempotente.",
+            ],
+          },
+          limitations: [
+            "Dados de modelo, não medições: o clima vem dos modelos de previsão do Open-Meteo para dias passados e a qualidade do ar das previsões globais do CAMS, com resolução de cerca de 40 km. Servem para comparar capitais e ver tendências, não substituem estações de monitoramento locais.",
+            "Uma coordenada por capital, não uma média sobre a área da cidade.",
+            "O Open-Meteo pode revisar dias passados recentes, então rodar de novo um dia antigo pode atualizar a partição dele; o histórico não é congelado.",
+            "Esses endpoints guardam cerca de 92 dias passados, então um backfill não vai mais longe que isso.",
+            "O navegador baixa o motor do DuckDB (cerca de 8 MB comprimidos) na primeira visita.",
+            "Os primeiros 14 dias do data lake não têm z-score, porque ainda não há histórico suficiente.",
+          ],
+          attribution: {
+            text: "Dados de clima de Open-Meteo.com, sob a licença CC BY 4.0. Dados de qualidade do ar da Air Quality API do Open-Meteo, baseados no Copernicus Atmosphere Monitoring Service (CAMS). Os dados do repositório são derivados dessas fontes e compartilhados nos mesmos termos da CC BY 4.0.",
+            links: [
+              { label: "open-meteo.com", href: "https://open-meteo.com/" },
+              { label: "Air Quality API", href: "https://open-meteo.com/en/docs/air-quality-api" },
+              { label: "CC BY 4.0", href: "https://creativecommons.org/licenses/by/4.0/" },
+            ],
+          },
+        },
+      },
+      {
         name: "tinysql",
         slug: "tinysql",
         description:
@@ -533,6 +666,7 @@ WHERE genre = 'Drama';`,
       decisions: "Decisões técnicas",
       testing: "Testes",
       limitations: "Limitações",
+      source: "Fonte dos dados",
       links: "Links",
       console: {
         title: "Experimente",
