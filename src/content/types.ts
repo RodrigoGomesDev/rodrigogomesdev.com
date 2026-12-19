@@ -20,15 +20,26 @@ export type Job = {
 export type ProjectPage = {
   /** One-line summary shown under the title. */
   lead: string;
+  /** Optional headline figures shown under the lead. */
+  facts?: { value: string; label: string }[];
   what: string[];
   /** Sentence introducing the pipeline diagram. */
   howIntro: string;
   /** What enters the pipeline (left terminal) and an accessible description of the diagram. */
-  diagram: { input: string; label: string };
+  diagram: {
+    input: string;
+    label: string;
+    /** When set, the stages are drawn inside a dashed frame with this caption (e.g. a scheduled job). */
+    frame?: string;
+  };
   pipeline: { name: string; file: string; output: string; text: string }[];
+  /** Optional file tree shown after the stages (e.g. the layout of a data lake). */
+  layout?: { title: string; text: string; tree: string };
   decisions: { title: string; text: string }[];
   testing: { stats: { value: string; label: string }[]; text: string; items: string[] };
   limitations: string[];
+  /** Credit for third-party data, shown in its own section. */
+  attribution?: { text: string; links: { label: string; href: string }[] };
   /** Example queries for the embedded console (tinysql only). */
   examples?: { title: string; sql: string }[];
 };
@@ -40,6 +51,12 @@ export type Project = {
   stack: string[];
   demoUrl: string;
   codeUrl: string;
+  /** Short category label shown above the name on the card and the project page. */
+  kicker?: string;
+  /** Accent color for the kicker and project-page highlights; must keep 4.5:1 contrast on the dark background. */
+  accent?: string;
+  /** Drawn as a wide card spanning the whole Projects grid. */
+  featured?: boolean;
   page?: ProjectPage;
 };
 
@@ -68,6 +85,7 @@ export type Content = {
       decisions: string;
       testing: string;
       limitations: string;
+      source: string;
       links: string;
       console: {
         title: string;

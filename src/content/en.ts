@@ -106,6 +106,139 @@ export const en: Content = {
     details: "Details",
     items: [
       {
+        name: "clima-capitais",
+        slug: "clima-capitais",
+        kicker: "Data engineering",
+        accent: "#6cb4e4",
+        featured: true,
+        description:
+          "A daily data pipeline in TypeScript: weather and air quality for Brazil's 27 state capitals from Open-Meteo, checked against zod contracts and 18 quality checks, then loaded idempotently into Hive-partitioned Parquet with DuckDB. The dashboard queries the files with DuckDB-WASM, right in the browser.",
+        stack: ["TypeScript", "DuckDB", "Parquet", "Zod", "GitHub Actions"],
+        demoUrl: "https://rodrigogomesdev.github.io/clima-capitais/",
+        codeUrl: "https://github.com/RodrigoGomesDev/clima-capitais",
+        page: {
+          lead: "A small, complete data pipeline that runs every morning and publishes a dashboard with no backend.",
+          facts: [
+            { value: "27", label: "state capitals" },
+            { value: "2", label: "Open-Meteo APIs" },
+            { value: "18", label: "quality checks per day" },
+            { value: "06:17", label: "daily run, São Paulo time" },
+          ],
+          what: [
+            "clima-capitais collects the previous day's weather and air quality for Brazil's 27 state capitals. A scheduled GitHub Actions run fetches the data from Open-Meteo, checks it against data contracts and quality rules, writes it into a Parquet lake partitioned by day with DuckDB, rebuilds a few SQL models (7-day averages, anomalies, rankings) and commits the snapshot to the repository.",
+            "The dashboard has no server: it runs DuckDB-WASM in the browser and queries those Parquet files directly. Every panel shows the SQL behind it and how long it took, and a console at the bottom accepts any DuckDB query over the daily, hourly, rolling_7d, anomalies and rankings views.",
+          ],
+          howIntro:
+            "Every morning one workflow runs four steps and commits the result; a second one republishes the dashboard. A day is each capital's own local calendar day, so daily highs and lows mean what you expect.",
+          diagram: {
+            input: "Open-Meteo",
+            label: "Pipeline: data from Open-Meteo is extracted, validated, loaded into Parquet, transformed by SQL models and published to a dashboard that runs in the browser, all inside a daily GitHub Actions run.",
+            frame: "GitHub Actions · every day at 06:17 (São Paulo)",
+          },
+          pipeline: [
+            {
+              name: "Extract",
+              file: "src/extract",
+              output: "JSON",
+              text: "One request per capital and API for the whole window (a day or a backfill range), at most 4 in flight. Network errors, timeouts, 429 and 5xx are retried with exponential backoff and jitter, honoring Retry-After; any other 4xx fails at once.",
+            },
+            {
+              name: "Validate",
+              file: "src/validate",
+              output: "rows",
+              text: "zod contracts for the raw payloads and for the rows that will be written, then 18 checks per day: contract, completeness, physical ranges, uniqueness, daily-vs-hourly consistency and freshness. A failing day is not loaded, its report is still written and the run exits non-zero.",
+            },
+            {
+              name: "Load",
+              file: "src/load",
+              output: "Parquet",
+              text: "Validated rows go through the DuckDB appender into zstd Parquet, one file per day and dataset under date=YYYY-MM-DD/. Each file is written to a temp path and renamed over the old one only if its SHA-256 changed.",
+            },
+            {
+              name: "Transform",
+              file: "sql/*.sql",
+              output: "marts",
+              text: "Plain DuckDB SQL, run in file order: 7-day rolling means over calendar days, a z-score for five metrics against each capital's previous 30 days, and daily rankings with deterministic tie-breaking. The results are exported as Parquet marts plus a small JSON for the page header.",
+            },
+            {
+              name: "Publish",
+              file: "pages.yml",
+              output: "browser",
+              text: "If the data changed, the workflow commits it as \"data: snapshot DATE (N rows, M checks passed)\" and the Pages workflow rebuilds the dashboard, which ships the lake next to the app. If nothing changed, there is no commit.",
+            },
+          ],
+          layout: {
+            title: "The lake",
+            text: "Everything lives in the repository, so every snapshot is a commit you can diff.",
+            tree: `data/
+├── hourly/date=2026-12-17/part.parquet   648 rows (27 × 24 h)
+├── daily/date=2026-12-17/part.parquet     27 rows
+├── quality/2026-12-17.json                the day's check report
+├── marts/rolling_7d.parquet               7-day rolling averages
+├── marts/anomalies.parquet                z-scores vs 30 days
+├── marts/rankings.parquet                 daily rankings
+└── manifest.json                          partitions, rows, SHA-256`,
+          },
+          decisions: [
+            {
+              title: "Idempotent by construction",
+              text: "A partition is always replaced as a whole, never appended to. Rows are sorted by key, DuckDB runs single-threaded with fixed Parquet options and nothing time-dependent goes into the data, so the same input gives the same bytes. If the SHA-256 matches, the old file stays: re-running a day leaves git status clean.",
+            },
+            {
+              title: "Contracts at both edges",
+              text: "Source contracts check every API payload (all variables present, well-formed timestamps, every series as long as time); a capital that breaks them is dropped and reported, never half-loaded. Lake contracts are strict objects pinned to the current schema_version, so unknown keys are rejected.",
+            },
+            {
+              title: "Partitioned by local day",
+              text: "Hive-style date=YYYY-MM-DD partitions, one file per day, make re-running or backfilling a day a single-file operation. The day is each capital's local one (Rio Branco is UTC-5), and the run waits until 06:17 in São Paulo, when that day has ended everywhere in Brazil.",
+            },
+            {
+              title: "DuckDB in the browser",
+              text: "DuckDB-WASM registers each Parquet file under its lake path, so the dashboard uses the same views and Hive layout as the pipeline. The files are tens of KB, so each is fetched with one plain GET, and the hourly partitions are downloaded in parallel the first time a query needs them.",
+            },
+            {
+              title: "Failures you can read",
+              text: "Failing checks list the offending values (AC 2026-12-05T03:00 temperature_c=57.2) in the job summary, so a red run is debuggable without downloading anything. Reports carry no timestamps, so they only change when the data does.",
+            },
+            {
+              title: "A plan for schema changes",
+              text: "Every row carries schema_version and every reader uses union_by_name, so an additive column leaves old partitions alone. Breaking changes bump the version and rewrite history with a backfill or a SQL migration, one partition at a time.",
+            },
+          ],
+          testing: {
+            stats: [
+              { value: "49", label: "tests (Vitest)" },
+              { value: "0", label: "real HTTP calls: the APIs are mocked" },
+            ],
+            text: "The tests cover every layer, including the idempotency guarantees:",
+            items: [
+              "the HTTP client: retries with backoff and jitter, Retry-After, no retry on other 4xx, hung requests turned into timeouts, and the concurrency limit;",
+              "contracts: malformed payloads rejected, a broken capital dropped with the reason, one local day sliced out of a multi-day response;",
+              "each quality check failing on bad data and naming the offending value, with the same report for the same input;",
+              "the lake: byte-identical files on a re-run, input order not changing the bytes, a partition replaced when the source changes;",
+              "the pipeline: a backfill followed by a re-run changes nothing, and a day that fails its checks is not loaded but still gets its report;",
+              "the SQL models: rolling windows over calendar days, an anomaly flagged without false positives, deterministic rankings and an idempotent second run.",
+            ],
+          },
+          limitations: [
+            "Model data, not measurements: weather comes from Open-Meteo's forecast models for past days and air quality from CAMS global forecasts at about 40 km resolution. Good for comparing capitals and spotting trends, not a substitute for local monitoring stations.",
+            "One coordinate per capital, not an average over the city's area.",
+            "Open-Meteo may revise recent past days, so re-running an older day can update its partition; history is not frozen.",
+            "These endpoints keep about 92 past days, so a backfill cannot go further back.",
+            "The browser downloads the DuckDB engine (about 8 MB compressed) on the first visit.",
+            "The first 14 days of the lake have no anomaly scores, because there is not enough baseline yet.",
+          ],
+          attribution: {
+            text: "Weather data by Open-Meteo.com, licensed under CC BY 4.0. Air-quality data from the Open-Meteo Air Quality API, based on the Copernicus Atmosphere Monitoring Service (CAMS). The data in the repository is derived from these sources and shared under the same CC BY 4.0 terms.",
+            links: [
+              { label: "open-meteo.com", href: "https://open-meteo.com/" },
+              { label: "Air Quality API", href: "https://open-meteo.com/en/docs/air-quality-api" },
+              { label: "CC BY 4.0", href: "https://creativecommons.org/licenses/by/4.0/" },
+            ],
+          },
+        },
+      },
+      {
         name: "tinysql",
         slug: "tinysql",
         description:
@@ -533,6 +666,7 @@ WHERE genre = 'Drama';`,
       decisions: "Key technical decisions",
       testing: "Testing",
       limitations: "Limitations",
+      source: "Data source",
       links: "Links",
       console: {
         title: "Try it",

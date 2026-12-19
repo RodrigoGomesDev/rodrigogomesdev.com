@@ -201,17 +201,34 @@ function ProjectCard({
   const main = page ?? project.demoUrl;
 
   return (
-    <li className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface/80 backdrop-blur-sm transition-colors hover:border-[#333]">
-      <SmartLink href={main} tabIndex={-1} aria-hidden className="relative block aspect-[16/10] overflow-hidden border-b border-line">
+    <li
+      className={`group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface/80 backdrop-blur-sm transition-colors hover:border-[#333] ${
+        project.featured ? "sm:col-span-2 md:flex-row" : ""
+      }`}
+      style={project.accent ? ({ "--project-accent": project.accent } as React.CSSProperties) : undefined}
+    >
+      <SmartLink
+        href={main}
+        tabIndex={-1}
+        aria-hidden
+        className={`relative block aspect-[16/10] overflow-hidden border-b border-line ${
+          project.featured ? "md:aspect-auto md:min-h-80 md:w-[55%] md:shrink-0 md:border-r md:border-b-0" : ""
+        }`}
+      >
         <Image
           src={`/projects/${project.slug}.jpg`}
           alt=""
           fill
-          sizes="(min-width: 640px) 430px, 100vw"
-          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
+          sizes={project.featured ? "(min-width: 768px) 475px, (min-width: 640px) 860px, 100vw" : "(min-width: 640px) 430px, 100vw"}
+          className={`object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none ${
+            project.featured ? "object-left-top" : "object-top"
+          }`}
         />
       </SmartLink>
-      <div className="flex flex-1 flex-col p-5">
+      <div className={`flex flex-1 flex-col p-5 ${project.featured ? "md:p-7" : ""}`}>
+        {project.kicker && (
+          <p className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-(--project-accent,var(--color-muted))">{project.kicker}</p>
+        )}
         <h3 className="font-mono text-lg font-semibold">
           <SmartLink href={main} className="hover:underline hover:underline-offset-4">
             {project.name}
