@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Content, ProjectPage } from "@/content";
+import type { Content, Locale, ProjectPage } from "@/content";
 
 export type ConsoleProps = {
+  lang: Locale;
   strings: Content["projects"]["page"]["console"];
   examples: NonNullable<ProjectPage["examples"]>;
 };

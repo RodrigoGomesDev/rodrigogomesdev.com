@@ -1,4 +1,4 @@
-// Vendored from https://github.com/RodrigoGomesDev/tinysql (src/core/explain.ts, commit 80037a9). MIT License.
+// Vendored from https://github.com/RodrigoGomesDev/tinysql (src/core/explain.ts, commit 4c3634d). MIT License.
 // Keep in sync with the source repository instead of editing here.
 
 import type { ExecutionStats } from './executor'
@@ -98,7 +98,7 @@ function describe(node: PlanNode): Omit<ExplainNode, 'children' | 'rows'> {
   }
 }
 
-/** Indented text rendering, used by `EXPLAIN [ANALYZE] SELECT ...` and handy in tests. */
+/** Indented text rendering, used by `EXPLAIN SELECT ...` and handy in tests. */
 export function formatPlan(node: ExplainNode, indent = ''): string {
   const rows = node.rows !== undefined ? `  (rows=${node.rows})` : ''
   const lines = [`${indent}${node.operator} ${node.title}`.trimEnd() + rows]

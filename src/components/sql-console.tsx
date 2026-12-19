@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Database, displayValue, isSqlError, type QueryResult } from "@/lib/tinysql";
+import { Database, displayValue, isSqlError, type ErrorCode, type ErrorParams, type QueryResult } from "@/lib/tinysql";
+import { errorMessage } from "@/lib/tinysql-messages";
 import { countriesCsv, moviesCsv, ratingsCsv } from "@/lib/tinysql/sample-data";
 import type { ConsoleProps } from "./sql-console-lazy";
 
@@ -20,21 +21,39 @@ function getDatabase() {
 
 type Outcome =
   | { ok: true; result: QueryResult }
-  | { ok: false; kind: "syntax" | "semantic" | "runtime" | "csv"; message: string; line?: number; column?: number; excerpt?: string };
+  | {
+      ok: false;
+      kind: "syntax" | "semantic" | "runtime" | "csv";
+      code?: ErrorCode;
+      params: ErrorParams;
+      message: string;
+      line?: number;
+      column?: number;
+      excerpt?: string;
+    };
 
 function run(sql: string): Outcome {
   try {
     return { ok: true, result: getDatabase().query(sql) };
   } catch (error) {
     if (isSqlError(error)) {
-      return { ok: false, kind: error.kind, message: error.message, line: error.line, column: error.column, excerpt: error.excerpt };
+      return {
+        ok: false,
+        kind: error.kind,
+        code: error.code,
+        params: error.params,
+        message: error.message,
+        line: error.line,
+        column: error.column,
+        excerpt: error.excerpt,
+      };
     }
-    return { ok: false, kind: "runtime", message: error instanceof Error ? error.message : String(error) };
+    return { ok: false, kind: "runtime", params: {}, message: error instanceof Error ? error.message : String(error) };
   }
 }
 
 /** The tinysql engine with a mono editor, example queries and a results table. Loaded on demand. */
-export default function SqlConsole({ strings, examples }: ConsoleProps) {
+export default function SqlConsole({ lang, strings, examples }: ConsoleProps) {
   const [sql, setSql] = useState(examples[0]?.sql ?? "");
   const [outcome, setOutcome] = useState<Outcome>(() => run(examples[0]?.sql ?? ""));
   const editorRef = useRef<HTMLTextAreaElement>(null);
@@ -96,7 +115,7 @@ export default function SqlConsole({ strings, examples }: ConsoleProps) {
         </div>
       </div>
 
-      {outcome.ok ? <Results result={outcome.result} strings={strings} /> : <ErrorView outcome={outcome} strings={strings} />}
+      {outcome.ok ? <Results result={outcome.result} strings={strings} /> : <ErrorView lang={lang} outcome={outcome} strings={strings} />}
     </div>
   );
 }
@@ -140,7 +159,16 @@ function Results({ result, strings }: { result: QueryResult; strings: ConsolePro
   );
 }
 
-function ErrorView({ outcome, strings }: { outcome: Extract<Outcome, { ok: false }>; strings: ConsoleProps["strings"] }) {
+function ErrorView({
+  lang,
+  outcome,
+  strings,
+}: {
+  lang: ConsoleProps["lang"];
+  outcome: Extract<Outcome, { ok: false }>;
+  strings: ConsoleProps["strings"];
+}) {
+  const message = errorMessage(lang, outcome.code, outcome.params, outcome.message);
   const where =
     outcome.line !== undefined && outcome.column !== undefined
       ? strings.at.replace("{line}", String(outcome.line)).replace("{column}", String(outcome.column))
@@ -151,12 +179,12 @@ function ErrorView({ outcome, strings }: { outcome: Extract<Outcome, { ok: false
         <span className="text-fg">{strings.errors[outcome.kind]}</span>
         {where && <span className="text-muted"> · {where}</span>}
       </p>
-      {/* Engine messages come from the library and are in English. */}
-      <p lang="en" className="text-fg">
-        {outcome.message}
+      {/* Untranslated codes fall back to the engine's English message. */}
+      <p lang={message.translated ? undefined : "en"} className="text-fg">
+        {message.text}
       </p>
       {outcome.excerpt && (
-        <pre lang="en" className="overflow-x-auto rounded-md border border-line bg-bg px-3 py-2 leading-relaxed text-soft">
+        <pre className="overflow-x-auto rounded-md border border-line bg-bg px-3 py-2 leading-relaxed text-soft">
           {outcome.excerpt}
         </pre>
       )}

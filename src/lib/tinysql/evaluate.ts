@@ -1,7 +1,7 @@
-// Vendored from https://github.com/RodrigoGomesDev/tinysql (src/core/evaluate.ts, commit 80037a9). MIT License.
+// Vendored from https://github.com/RodrigoGomesDev/tinysql (src/core/evaluate.ts, commit 4c3634d). MIT License.
 // Keep in sync with the source repository instead of editing here.
 
-import { SqlError } from './errors'
+import { sqlError, type ErrorParamsByCode } from './errors'
 import { callScalar, SCALAR_FUNCTIONS } from './functions'
 import type { BoundExpr, Column } from './plan'
 import type { Row, Span, Value } from './types'
@@ -9,13 +9,19 @@ import { compareValues, displayValue, toNumber } from './values'
 
 export type Evaluator = (row: Row) => Value
 
+type RuntimeFail = <C extends 'negate_non_numeric' | 'operator_not_numeric'>(
+  code: C,
+  params: ErrorParamsByCode[C],
+  span?: Span,
+) => never
+
 /**
  * Compiles a bound expression into a closure over a fixed input schema. Column ids are
  * resolved to positional indexes once, so per-row evaluation does no lookups.
  */
 export function compileExpr(expr: BoundExpr, schema: readonly Column[], source?: string): Evaluator {
-  const fail = (message: string, span?: Span): never => {
-    throw new SqlError('runtime', message, span, source)
+  const fail: RuntimeFail = (code, params, span) => {
+    throw sqlError('runtime', code, params, span, source)
   }
   const compile = (e: BoundExpr): Evaluator => {
     switch (e.kind) {
@@ -40,7 +46,7 @@ export function compileExpr(expr: BoundExpr, schema: readonly Column[], source?:
           const v = operand(row)
           if (v === null) return null
           const n = toNumber(v)
-          if (n === undefined) return fail(`Cannot negate non-numeric value '${displayValue(v)}'`, e.span)
+          if (n === undefined) return fail('negate_non_numeric', { value: displayValue(v) }, e.span)
           return -n
         }
       }
@@ -143,7 +149,7 @@ function compileBinary(
   e: Extract<BoundExpr, { kind: 'binary' }>,
   left: Evaluator,
   right: Evaluator,
-  fail: (message: string, span?: Span) => never,
+  fail: RuntimeFail,
 ): Evaluator {
   switch (e.op) {
     case 'AND':
@@ -197,7 +203,7 @@ function compileBinary(
         const y = toNumber(r)
         if (x === undefined || y === undefined) {
           const bad = x === undefined ? l : r
-          return fail(`Operator '${op}' expects numbers but got '${displayValue(bad)}'`, e.span)
+          return fail('operator_not_numeric', { operator: op, value: displayValue(bad) }, e.span)
         }
         switch (op) {
           case '+':

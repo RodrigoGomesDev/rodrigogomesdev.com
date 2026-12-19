@@ -102,7 +102,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         {page.examples && (
           <Section id="try" title={labels.page.console.title} to={other.page.console.title}>
             <p className="-mt-4 mb-8 max-w-2xl leading-relaxed text-soft">{labels.page.console.intro}</p>
-            <SqlConsoleLazy strings={labels.page.console} examples={page.examples} />
+            <SqlConsoleLazy lang={found.lang} strings={labels.page.console} examples={page.examples} />
           </Section>
         )}
 
