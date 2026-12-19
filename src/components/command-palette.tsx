@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
 import type { Content } from "@/content";
 import type { Command, CommandGroup } from "@/lib/commands";
@@ -99,6 +99,17 @@ export function CommandPalette({ commands, strings, home }: { commands: Command[
 
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
+  // Before a client-side navigation, unmount the dialog right away: Next keeps the old
+  // page mounted but hidden, and a deferred close would leave its portal behind.
+  function navigate(href: string) {
+    window.clearTimeout(closeTimer.current);
+    flushSync(() => {
+      setShown(false);
+      setOpen(false);
+    });
+    router.push(href);
+  }
+
   // Keep the active option in view.
   useEffect(() => {
     const cmd = results[active]?.cmd;
@@ -122,8 +133,9 @@ export function CommandPalette({ commands, strings, home }: { commands: Command[
     }
     if (action.type === "section") {
       hide(false);
+      // Previous routes stay in the DOM but hidden, so only a rendered element counts.
       const target = document.getElementById(action.id);
-      if (target) {
+      if (target && target.getClientRects().length > 0) {
         window.setTimeout(() => {
           history.pushState(null, "", `#${action.id}`);
           const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -131,7 +143,7 @@ export function CommandPalette({ commands, strings, home }: { commands: Command[
           target.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
         }, CLOSE_MS);
       } else {
-        router.push(`${home}#${action.id}`);
+        navigate(`${home}#${action.id}`);
       }
       return;
     }
@@ -139,8 +151,7 @@ export function CommandPalette({ commands, strings, home }: { commands: Command[
       window.open(action.href, "_blank", "noopener,noreferrer");
       hide();
     } else {
-      hide(false);
-      router.push(action.href);
+      navigate(action.href);
     }
   }
 

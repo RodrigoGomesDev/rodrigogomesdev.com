@@ -17,3 +17,12 @@ export const links = {
 };
 
 export const siteUrl = "https://rodrigogomesdev-com.vercel.app";
+
+export function projectHref(lang: Locale, slug: string): string {
+  return `/${lang}/projects/${slug}`;
+}
+
+/** Released projects that have their own page. */
+export function projectsWithPages(lang: Locale) {
+  return getContent(lang).projects.items.filter((p) => p.page);
+}
