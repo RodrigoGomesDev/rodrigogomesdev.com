@@ -193,6 +193,37 @@ export const en: Content = {
             "The optimizer is rule-based, not cost-based: join order follows the query and the hash table is always built on the right input.",
             "Everything runs on the main thread and in memory; very large files would need a Web Worker and columnar storage.",
           ],
+          examples: [
+            {
+              title: "Top rated movies",
+              sql: `SELECT m.title,
+       ROUND(AVG(r.score), 2) AS avg_score,
+       COUNT(*) AS votes
+FROM movies m
+JOIN ratings r ON r.movie_id = m.id
+WHERE m.year >= 2000
+GROUP BY m.title
+HAVING COUNT(*) >= 3
+ORDER BY avg_score DESC
+LIMIT 10;`,
+            },
+            {
+              title: "Movies by continent",
+              sql: `SELECT c.continent,
+       COUNT(DISTINCT m.id) AS movies,
+       ROUND(AVG(m.runtime_min)) AS avg_runtime
+FROM movies m
+JOIN countries c ON c.code = m.country_code
+GROUP BY c.continent
+ORDER BY movies DESC;`,
+            },
+            {
+              title: "Error with a hint",
+              sql: `SELECT titel, year
+FROM movies
+WHERE genre = 'Drama';`,
+            },
+          ],
         },
       },
     ],
@@ -206,6 +237,22 @@ export const en: Content = {
       testing: "Testing",
       limitations: "Limitations",
       links: "Links",
+      console: {
+        title: "Try it",
+        intro: "The engine itself, running in this page. Query the sample tables movies, ratings and countries.",
+        editorLabel: "SQL query",
+        run: "Run",
+        running: "Running…",
+        load: "Load the console",
+        loading: "Loading the engine…",
+        tables: "Tables",
+        row: "row",
+        rows: "rows",
+        truncated: "showing the first",
+        errors: { syntax: "Syntax error", semantic: "Error", runtime: "Runtime error", csv: "CSV error" },
+        at: "line {line}, column {column}",
+        empty: "The query returned no rows.",
+      },
     },
   },
   skills: {

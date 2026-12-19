@@ -193,6 +193,37 @@ export const pt: Content = {
             "O otimizador é baseado em regras, não em custo: a ordem dos joins segue a consulta e a tabela hash é sempre montada com a entrada da direita.",
             "Tudo roda na thread principal e em memória; arquivos muito grandes precisariam de um Web Worker e armazenamento colunar.",
           ],
+          examples: [
+            {
+              title: "Filmes mais bem avaliados",
+              sql: `SELECT m.title,
+       ROUND(AVG(r.score), 2) AS avg_score,
+       COUNT(*) AS votes
+FROM movies m
+JOIN ratings r ON r.movie_id = m.id
+WHERE m.year >= 2000
+GROUP BY m.title
+HAVING COUNT(*) >= 3
+ORDER BY avg_score DESC
+LIMIT 10;`,
+            },
+            {
+              title: "Filmes por continente",
+              sql: `SELECT c.continent,
+       COUNT(DISTINCT m.id) AS movies,
+       ROUND(AVG(m.runtime_min)) AS avg_runtime
+FROM movies m
+JOIN countries c ON c.code = m.country_code
+GROUP BY c.continent
+ORDER BY movies DESC;`,
+            },
+            {
+              title: "Erro com sugestão",
+              sql: `SELECT titel, year
+FROM movies
+WHERE genre = 'Drama';`,
+            },
+          ],
         },
       },
     ],
@@ -206,6 +237,22 @@ export const pt: Content = {
       testing: "Testes",
       limitations: "Limitações",
       links: "Links",
+      console: {
+        title: "Experimente",
+        intro: "O próprio motor, rodando nesta página. Consulte as tabelas de exemplo movies, ratings e countries.",
+        editorLabel: "Consulta SQL",
+        run: "Executar",
+        running: "Executando…",
+        load: "Carregar o console",
+        loading: "Carregando o motor…",
+        tables: "Tabelas",
+        row: "linha",
+        rows: "linhas",
+        truncated: "mostrando as primeiras",
+        errors: { syntax: "Erro de sintaxe", semantic: "Erro", runtime: "Erro de execução", csv: "Erro no CSV" },
+        at: "linha {line}, coluna {column}",
+        empty: "A consulta não retornou linhas.",
+      },
     },
   },
   skills: {
