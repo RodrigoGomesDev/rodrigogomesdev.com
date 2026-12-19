@@ -2,11 +2,13 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getContent, hasLocale, links, type Job, type Project } from "@/content";
 import { SiteHeader } from "@/components/site-header";
+import { Scramble } from "@/components/scramble";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const c = getContent(lang);
+  const o = getContent(lang === "pt" ? "en" : "pt");
 
   return (
     <>
@@ -14,12 +16,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       <main id="top" className="mx-auto max-w-4xl px-5">
         <section className="py-20 md:py-28">
-          <p className="font-mono text-xs text-muted">{c.hero.role}</p>
+          <p className="font-mono text-xs text-muted"><Scramble to={o.hero.role}>{c.hero.role}</Scramble></p>
           <h1 className="mt-3 text-5xl font-semibold tracking-tight md:text-6xl">Rodrigo Gomes</h1>
-          <p className="mt-2 text-muted">{c.hero.location}</p>
+          <p className="mt-2 text-muted"><Scramble to={o.hero.location}>{c.hero.location}</Scramble></p>
           <div className="mt-8 max-w-2xl space-y-4 text-lg leading-relaxed text-soft">
-            {c.hero.summary.map((p) => (
-              <p key={p}>{p}</p>
+            {c.hero.summary.map((p, i) => (
+              <p key={p}>
+                <Scramble to={o.hero.summary[i] ?? ""}>{p}</Scramble>
+              </p>
             ))}
           </div>
           <div className="mt-10 flex flex-wrap gap-3">
@@ -27,14 +31,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               href={links.email}
               className="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
             >
-              {c.hero.cta.email}
+              <Scramble to={o.hero.cta.email}>{c.hero.cta.email}</Scramble>
             </a>
             <ButtonLink href={links.linkedin}>{c.hero.cta.linkedin}</ButtonLink>
             <ButtonLink href={links.github}>{c.hero.cta.github}</ButtonLink>
           </div>
         </section>
 
-        <Section id="experience" title={c.experience.title}>
+        <Section id="experience" title={c.experience.title} to={o.experience.title}>
           <ol className="space-y-12">
             {c.experience.jobs.map((job) => (
               <JobItem key={job.company} job={job} />
@@ -42,7 +46,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </ol>
         </Section>
 
-        <Section id="projects" title={c.projects.title}>
+        <Section id="projects" title={c.projects.title} to={o.projects.title}>
           <p className="-mt-4 mb-10 max-w-2xl leading-relaxed text-soft">{c.projects.intro}</p>
           <ul className={`grid gap-6 ${c.projects.items.length > 1 ? "sm:grid-cols-2" : ""}`}>
             {c.projects.items.map((project) => (
@@ -51,7 +55,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </ul>
         </Section>
 
-        <Section id="skills" title={c.skills.title}>
+        <Section id="skills" title={c.skills.title} to={o.skills.title}>
           <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
             {c.skills.groups.map((group) => (
               <div key={group.name}>
@@ -62,7 +66,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </dl>
         </Section>
 
-        <Section id="education" title={c.education.title}>
+        <Section id="education" title={c.education.title} to={o.education.title}>
           <ul className="divide-y divide-line">
             {c.education.items.map((item) => (
               <li key={item.course} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between">
@@ -78,7 +82,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <p className="mt-1.5">{c.education.languages.join(" · ")}</p>
         </Section>
 
-        <Section id="contact" title={c.contact.title}>
+        <Section id="contact" title={c.contact.title} to={o.contact.title}>
           <p className="max-w-xl text-lg leading-relaxed text-soft">{c.contact.text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -101,11 +105,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   );
 }
 
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+function Section({ id, title, to, children }: { id: string; title: string; to: string; children: React.ReactNode }) {
   return (
     <section id={id} className="border-t border-line py-16">
       <h2 tabIndex={-1} className="mb-10 font-mono outline-none text-xs uppercase tracking-[0.2em] text-muted">
-        <span className="text-[#333]">{"//"}</span> {title}
+        <span className="text-[#333]">{"//"}</span> <Scramble to={to}>{title}</Scramble>
       </h2>
       {children}
     </section>
