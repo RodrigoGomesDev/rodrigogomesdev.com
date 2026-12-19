@@ -26,3 +26,11 @@ export function projectHref(lang: Locale, slug: string): string {
 export function projectsWithPages(lang: Locale) {
   return getContent(lang).projects.items.filter((p) => p.page);
 }
+
+export function cvHref(lang: Locale): string {
+  return `/${lang}/cv.pdf`;
+}
+
+export function cvFileName(lang: Locale): string {
+  return `Rodrigo-Gomes-CV-${lang}.pdf`;
+}
