@@ -204,7 +204,6 @@ export function CommandPalette({ commands, strings, home }: { commands: Command[
         onClick={show}
         aria-haspopup="dialog"
         aria-keyshortcuts="Meta+K Control+K"
-        aria-label={strings.open}
         className="flex items-center gap-2 rounded-full border border-line px-2.5 py-1 font-mono text-xs text-muted transition-colors hover:border-fg/40 hover:text-fg"
       >
         <span aria-hidden className="text-soft">
@@ -213,6 +212,7 @@ export function CommandPalette({ commands, strings, home }: { commands: Command[
         <kbd aria-hidden className="hidden font-mono sm:inline">
           {isMac ? "⌘K" : "Ctrl K"}
         </kbd>
+        <span className="sr-only">{strings.open}</span>
       </button>
 
       {open &&
@@ -273,7 +273,7 @@ export function CommandPalette({ commands, strings, home }: { commands: Command[
                   return (
                     <li key={cmd.id} role="presentation">
                       {header && (
-                        <div role="presentation" className="px-4 pb-1 pt-3 text-[10px] uppercase tracking-[0.2em] text-[#555] first:pt-1">
+                        <div role="presentation" className="px-4 pb-1 pt-3 text-[10px] uppercase tracking-[0.2em] text-muted first:pt-1">
                           {"// "}
                           {strings.groups[header]}
                         </div>
