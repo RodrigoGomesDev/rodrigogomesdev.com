@@ -26,14 +26,17 @@ export function KovMark({ className, title }: { className?: string; title?: stri
   );
 }
 
+// Extra room between the mark and the letters, beyond the source file's spacing.
+const GAP = 48;
+
 /** Mark plus the KOV letters. The mark takes --kov-mark (default violet); the letters take currentColor. */
 export function KovLogo({ className, title = "Kov" }: { className?: string; title?: string }) {
   return (
-    <svg viewBox="0 0 743 207" className={className} role="img" aria-label={title}>
+    <svg viewBox={`0 0 ${743 + GAP} 207`} className={className} role="img" aria-label={title}>
       {MARK.map((d, i) => (
         <path key={i} d={d} fill="var(--kov-mark, #8650F7)" />
       ))}
-      <path d={WORD} fill="currentColor" />
+      <path d={WORD} fill="currentColor" transform={`translate(${GAP} 0)`} />
     </svg>
   );
 }
