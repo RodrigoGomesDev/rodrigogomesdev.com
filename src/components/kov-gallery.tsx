@@ -20,12 +20,12 @@ export function KovGallery({ shots }: { shots: Shot[] }) {
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[#7E36B8]/30 bg-[#07060f] shadow-[0_30px_80px_-30px_rgb(126_54_184/0.55)]">
-      <div className="flex items-center gap-4 border-b border-[#7E36B8]/20 px-4 py-2.5">
+    <div className="overflow-hidden rounded-2xl border border-line bg-surface/80 backdrop-blur-sm">
+      <div className="flex items-center gap-4 border-b border-line px-4 py-2.5">
         <div aria-hidden className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-[#DCD5F6]/20" />
-          <span className="size-2.5 rounded-full bg-[#DCD5F6]/20" />
-          <span className="size-2.5 rounded-full bg-[#DCD5F6]/20" />
+          <span className="size-2.5 rounded-full bg-[#333]" />
+          <span className="size-2.5 rounded-full bg-[#333]" />
+          <span className="size-2.5 rounded-full bg-[#333]" />
         </div>
         <div role="tablist" aria-label="Kov" onKeyDown={onKeyDown} className="flex gap-1 overflow-x-auto">
           {shots.map((shot, i) => (
@@ -39,7 +39,7 @@ export function KovGallery({ shots }: { shots: Shot[] }) {
               tabIndex={i === active ? 0 : -1}
               onClick={() => setActive(i)}
               className={`shrink-0 rounded-md px-2.5 py-1 font-mono text-[11px] transition-colors ${
-                i === active ? "bg-[#7E36B8]/25 text-[#F3EEFF]" : "text-[#DCD5F6]/60 hover:text-[#DCD5F6]"
+                i === active ? "bg-fg/10 text-fg" : "text-muted hover:text-fg"
               }`}
             >
               {shot.label}

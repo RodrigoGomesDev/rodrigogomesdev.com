@@ -23,12 +23,6 @@ export const en: Content = {
       "My background is data engineering and full-stack development with TypeScript, Python, Node.js, React and PostgreSQL. Today I'm a Data Engineer, where I added LLMs and web search to company matching.",
     ],
     cta: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
-    cube: {
-      label: "3D Rubik's cube with a pixel-art drawing on each face. Drag to rotate it; the U, D, L, R, F and B keys turn the layers, and Shift reverses them.",
-      scramble: "scramble",
-      solve: "solve",
-      hint: "drag to rotate · keys U D L R F B",
-    },
   },
   experience: {
     title: "Experience",
@@ -693,43 +687,65 @@ WHERE genre = 'Drama';`,
       },
     },
   },
+  cube: {
+    title: "Rubik's cube",
+    text: "I like Rubik's cubes, so I made one in ASCII. Every frame is drawn as text by a small TypeScript rasterizer, with no 3D library: the pieces are projected, each sticker becomes two triangles, and a depth buffer decides what shows. Drag to rotate it, use the U D L R F B keys (Shift reverses them), or scramble and solve it.",
+    label: "Rubik's cube drawn in ASCII characters, slowly spinning and scrambling and solving itself. Drag to rotate it; the U, D, L, R, F and B keys turn the layers, and Shift reverses them.",
+    scramble: "scramble",
+    solve: "solve",
+    hint: "drag to rotate · keys U D L R F B",
+  },
   kov: {
     title: "Kov",
     kicker: "My IDE",
-    lead: "Kov is the IDE I use every day to code with AI agents. Several conversations run side by side, each in its own project, with the code, the terminal, the database and the APIs next to the chat.",
-    origin: "It started as a fork of T3 Code, which is open source, and I have been building what my workflow was missing, from the interface to the visual identity.",
-    shots: [
-      { id: "kov-thread", label: "Chat", alt: "Kov with the project list on the left and a conversation with an agent editing code." },
-      { id: "kov-database", label: "Database", alt: "Kov's database panel with a SQL query and its result grid." },
-      { id: "kov-http", label: "HTTP", alt: "Kov's HTTP client with a request and its JSON response." },
-      { id: "kov-overview", label: "Agents", alt: "Kov with several agents working in parallel." },
-    ],
-    builtTitle: "What I built",
-    features: [
-      {
-        title: "Database with AI",
-        text: "A Postgres panel per project: tables, a SQL editor with suggestions from the schema, AI that writes and fixes queries, history and Excel export.",
-      },
-      {
-        title: "Agents that read the data",
-        text: "Its own MCP server lets agents query the project's databases, APIs and logs, read-only by default.",
-      },
-      {
-        title: "HTTP client",
-        text: "Requests in the panel next to the chat, saved per project and sent through the server.",
-      },
-      {
-        title: "Accounts and themes",
-        text: "Switch Claude accounts mid-conversation without losing context, usage shown after every reply, and themes in Kov's palette.",
-      },
-    ],
-    identity: {
-      title: "Visual identity",
-      text: "A pixel-art pterodactyl, chamfered letters and a palette of violet, lavender and pink over near-black. The app lets you pick one of four versions of the icon.",
-      icons: "Icon versions",
-      palette: "Palette",
-    },
+    description:
+      "The IDE I use every day to code with AI agents: several conversations side by side, each in its own project, with the code, terminal, database and APIs next to them. I built the AI database panel, the MCP server that gives agents access to the data, the HTTP client and the visual identity.",
+    stack: ["TypeScript", "React", "Effect", "Electron", "PostgreSQL", "MCP"],
+    accent: "#A98BF5",
+    details: "Details",
     code: "Code",
+    page: {
+      back: "Back",
+      lead: "Kov is the IDE I use every day to code with AI agents. Several conversations run side by side, each in its own project, with the code, the terminal, the database and the APIs next to the chat.",
+      origin: "It started as a fork of T3 Code, which is open source, and I have been building what my workflow was missing, from the interface to the visual identity.",
+      shotsTitle: "Inside",
+      shots: [
+        { id: "kov-thread", label: "Chat", alt: "Kov with the project list on the left and a conversation with an agent editing code." },
+        { id: "kov-database", label: "Database", alt: "Kov's database panel with a SQL query and its result grid." },
+        { id: "kov-http", label: "HTTP", alt: "Kov's HTTP client with a request and its JSON response." },
+        { id: "kov-overview", label: "Agents", alt: "Kov with several agents working in parallel." },
+      ],
+      builtTitle: "What I built",
+      features: [
+        {
+          title: "Database with AI",
+          text: "A Postgres panel per project: tables, a SQL editor with suggestions from the schema, AI that writes and fixes queries, history and Excel export.",
+        },
+        {
+          title: "Agents that read the data",
+          text: "Its own MCP server lets agents query the project's databases, APIs and logs, read-only by default.",
+        },
+        {
+          title: "HTTP client",
+          text: "Requests in the panel next to the chat, saved per project and sent through the server.",
+        },
+        {
+          title: "Accounts and themes",
+          text: "Switch Claude accounts mid-conversation without losing context, usage shown after every reply, and themes in Kov's palette.",
+        },
+      ],
+      identity: {
+        title: "Visual identity",
+        text: "A pixel-art pterodactyl, chamfered letters and a palette of violet, lavender and pink over near-black. The app lets you pick one of four versions of the icon.",
+        icons: "Icon versions",
+        palette: "Palette",
+        alt: {
+          browser: "The Kov logo in a browser window, next to three versions of the icon.",
+          phone: "The Kov icon on an iPhone home screen.",
+          keys: "Floating purple keycaps, each with Kov's pterodactyl.",
+        },
+      },
+    },
   },
   skills: {
     title: "Skills",

@@ -69,8 +69,6 @@ export type Content = {
     location: string;
     summary: string[];
     cta: { email: string; linkedin: string; github: string };
-    /** The Rubik's cube beside the hero. */
-    cube: { label: string; scramble: string; solve: string; hint: string };
   };
   experience: { title: string; jobs: Job[] };
   projects: {
@@ -107,17 +105,29 @@ export type Content = {
       };
     };
   };
+  /** The ASCII Rubik's cube section. */
+  cube: { title: string; text: string; label: string; scramble: string; solve: string; hint: string };
   kov: {
     title: string;
     kicker: string;
-    lead: string;
-    origin: string;
-    /** Screenshots in public/kov/<id>.jpg, shown as tabs. */
-    shots: { id: string; label: string; alt: string }[];
-    builtTitle: string;
-    features: { title: string; text: string }[];
-    identity: { title: string; text: string; icons: string; palette: string };
+    /** Short text for the card on the home page. */
+    description: string;
+    stack: string[];
+    /** Accent color; keeps 4.5:1 contrast on the dark background. */
+    accent: string;
+    details: string;
     code: string;
+    page: {
+      back: string;
+      lead: string;
+      origin: string;
+      shotsTitle: string;
+      /** Screenshots in public/kov/<id>.jpg, shown as tabs. */
+      shots: { id: string; label: string; alt: string }[];
+      builtTitle: string;
+      features: { title: string; text: string }[];
+      identity: { title: string; text: string; icons: string; palette: string; alt: { browser: string; phone: string; keys: string } };
+    };
   };
   skills: { title: string; groups: { name: string; items: string[] }[] };
   education: {
