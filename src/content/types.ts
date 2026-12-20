@@ -122,11 +122,16 @@ export type Content = {
       lead: string;
       origin: string;
       shotsTitle: string;
-      /** Screenshots in public/kov/<id>.jpg, shown as tabs. */
+      /** Alt text of the hero image, public/kov/overview.jpg. */
+      heroAlt: string;
+      /** Screens in public/kov/screens/<id>.png, shown as tabs. */
       shots: { id: string; label: string; alt: string }[];
       builtTitle: string;
       features: { title: string; text: string }[];
-      identity: { title: string; text: string; icons: string; palette: string; alt: { browser: string; phone: string; keys: string } };
+      /** Boards of the identity guide, in public/kov/guide/<id>.jpg. */
+      identity: { title: string; text: string; open: string; boards: { id: string; label: string; alt: string }[] };
+      /** Brand mockups, in public/kov/mockups/<id>.jpg. */
+      mockups: { title: string; text: string; items: { id: string; alt: string }[] };
     };
   };
   skills: { title: string; groups: { name: string; items: string[] }[] };

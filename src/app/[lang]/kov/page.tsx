@@ -10,9 +10,38 @@ import { KovGallery } from "@/components/kov-gallery";
 import { KovLogo } from "@/components/kov-logo";
 import { kovHref, kovRepo } from "@/components/kov-section";
 
-// Kov's palette, from its identity board.
-const PALETTE = ["#7E36B8", "#0B0917", "#DCD5F6", "#F36AFF"];
-const ICONS = ["padrao", "escuro", "roxo", "claro"];
+// Pixel sizes of the boards exported from Kov's identity guide (public/kov/guide, public/kov/mockups).
+const SIZE: Record<string, [number, number]> = {
+  capa: [1800, 1125],
+  cores: [1800, 1125],
+  tipografia: [1800, 1550],
+  logo: [1800, 1550],
+  construcao: [1800, 1400],
+  ui: [1832, 2800],
+  prints: [1800, 1450],
+  aplicacoes: [1800, 1575],
+  "dia-a-dia": [1800, 1575],
+  compartilhar: [1800, 1575],
+};
+
+/** One board of the guide: the image, linking to its full size, and its name under it. */
+function Board({ src, id, alt, label, open, sizes }: { src: string; id: string; alt: string; label?: string; open: string; sizes: string }) {
+  const [width, height] = SIZE[id];
+  return (
+    <figure className="break-inside-avoid">
+      <a
+        href={src}
+        target="_blank"
+        rel="noreferrer"
+        title={open}
+        className="block overflow-hidden rounded-xl border border-line transition-colors hover:border-fg/30"
+      >
+        <Image src={src} alt={alt} width={width} height={height} sizes={sizes} className="h-auto w-full" />
+      </a>
+      {label && <figcaption className="mt-2.5 font-mono text-[11px] text-muted">{label}</figcaption>}
+    </figure>
+  );
+}
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/kov">): Promise<Metadata> {
   const { lang } = await params;
@@ -64,8 +93,8 @@ export default async function KovPage({ params }: PageProps<"/[lang]/kov">) {
               {k.code} ↗
             </a>
           </div>
-          <div className="relative mt-12 aspect-[1334/635] overflow-hidden rounded-2xl border border-line bg-surface">
-            <Image src="/kov/browser.jpg" alt={p.identity.alt.browser} fill priority sizes="(min-width: 896px) 856px, 100vw" className="object-cover" />
+          <div className="relative mt-12 aspect-[1800/1075] overflow-hidden rounded-2xl border border-line bg-[#0B0917]">
+            <Image src="/kov/overview.jpg" alt={p.heroAlt} fill priority sizes="(min-width: 896px) 856px, 100vw" className="object-cover" />
           </div>
         </section>
 
@@ -86,37 +115,25 @@ export default async function KovPage({ params }: PageProps<"/[lang]/kov">) {
 
         <Section id="identity" title={p.identity.title} to={o.page.identity.title}>
           <p className="-mt-4 mb-10 max-w-2xl leading-relaxed text-soft">{p.identity.text}</p>
-
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div className="rounded-xl border border-line bg-surface/80 p-5 backdrop-blur-sm">
-              <h3 className="text-sm font-medium text-muted">{p.identity.icons}</h3>
-              <ul className="mt-4 flex flex-wrap gap-3">
-                {ICONS.map((name) => (
-                  <li key={name}>
-                    <Image src={`/kov/icons/${name}.png`} alt="" width={72} height={72} className="size-16" />
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-xl border border-line bg-surface/80 p-5 backdrop-blur-sm">
-              <h3 className="text-sm font-medium text-muted">{p.identity.palette}</h3>
-              <ul className="mt-4 grid grid-cols-4 overflow-hidden rounded-lg border border-line">
-                {PALETTE.map((hex) => (
-                  <li key={hex} className="flex h-16 items-end p-2" style={{ background: hex }}>
-                    <span className={`font-mono text-[10px] ${hex === "#0B0917" || hex === "#7E36B8" ? "text-white/85" : "text-black/75"}`}>{hex}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <Board
+            src={`/kov/guide/${p.identity.boards[0].id}.jpg`}
+            {...p.identity.boards[0]}
+            open={p.identity.open}
+            sizes="(min-width: 896px) 856px, 100vw"
+          />
+          <div className="mt-6 gap-6 space-y-6 sm:columns-2">
+            {p.identity.boards.slice(1).map((b) => (
+              <Board key={b.id} src={`/kov/guide/${b.id}.jpg`} {...b} open={p.identity.open} sizes="(min-width: 896px) 416px, (min-width: 640px) 50vw, 100vw" />
+            ))}
           </div>
+        </Section>
 
-          <div className="mt-6 grid gap-6 sm:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">
-            <div className="relative aspect-[933/700] overflow-hidden rounded-2xl border border-line bg-surface">
-              <Image src="/kov/iphone.jpg" alt={p.identity.alt.phone} fill sizes="(min-width: 640px) 380px, 100vw" className="object-cover" />
-            </div>
-            <div className="relative aspect-[933/700] overflow-hidden rounded-2xl border border-line bg-surface sm:aspect-auto">
-              <Image src="/kov/keys.jpg" alt={p.identity.alt.keys} fill sizes="(min-width: 640px) 476px, 100vw" className="object-cover" />
-            </div>
+        <Section id="mockups" title={p.mockups.title} to={o.page.mockups.title}>
+          <p className="-mt-4 mb-10 max-w-2xl leading-relaxed text-soft">{p.mockups.text}</p>
+          <div className="space-y-6">
+            {p.mockups.items.map((m) => (
+              <Board key={m.id} src={`/kov/mockups/${m.id}.jpg`} {...m} open={p.identity.open} sizes="(min-width: 896px) 856px, 100vw" />
+            ))}
           </div>
         </Section>
       </main>
