@@ -51,6 +51,15 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         {/* Each Suspense boundary hydrates in its own task, keeping main-thread tasks short. */}
         <Suspense>
           <Section id="experience" title={c.experience.title} to={o.experience.title}>
+            {c.experience.engagement && (
+              <div className="-mt-4 mb-10 max-w-2xl">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <p className="font-semibold">{c.experience.engagement.role}</p>
+                  <p className="shrink-0 font-mono text-xs text-muted">{c.experience.engagement.period}</p>
+                </div>
+                <p className="mt-2 leading-relaxed text-soft">{c.experience.engagement.text}</p>
+              </div>
+            )}
             <Timeline>
               {c.experience.jobs.map((job) => (
                 <JobItem key={job.company} job={job} />

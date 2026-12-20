@@ -70,7 +70,12 @@ export type Content = {
     summary: string[];
     cta: { email: string; linkedin: string; github: string };
   };
-  experience: { title: string; jobs: Job[] };
+  experience: {
+    title: string;
+    /** Umbrella engagement shown above the timeline (e.g. contract work for several clients at once). */
+    engagement?: { role: string; period: string; text: string };
+    jobs: Job[];
+  };
   projects: {
     title: string;
     intro: string;

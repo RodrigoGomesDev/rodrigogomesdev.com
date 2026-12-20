@@ -20,12 +20,17 @@ export const en: Content = {
     location: "São Paulo, Brazil",
     summary: [
       "I apply AI to data: getting structured data out of messy sources, answering questions about a database in plain language, and measuring the quality and cost of LLM pipelines.",
-      "My background is data engineering and full-stack development with TypeScript, Python, Node.js, React and PostgreSQL. Today I'm a Data Engineer, where I added LLMs and web search to company matching.",
+      "My background is data engineering and full-stack development with TypeScript, Python, Node.js, React and PostgreSQL. On one of my contracts, as a Data Engineer, I added LLMs and web search to company matching.",
     ],
     cta: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
   },
   experience: {
     title: "Experience",
+    engagement: {
+      role: "Software and Data Engineer · Contractor",
+      period: "May 2023 – Present",
+      text: "Since 2023 I have worked as an independent contractor, sometimes on more than one contract at a time. Below, each client with the length of the contract.",
+    },
     jobs: [
       {
         company: "Nsights",
@@ -33,9 +38,9 @@ export const en: Content = {
         logo: "/logos/nsights.webp",
         about: "Decision intelligence for high-stakes decisions.",
         role: "Data Engineer",
-        period: "Nov 2025 – Present",
+        period: "Nov 2025 – Nov 2026",
         highlights: [
-          "Build and operate the company's data platform: 133 public data sources integrated and 982 million records.",
+          "Built and operated the company's data platform: 133 public data sources integrated and 982 million records.",
           "Automated collection with 141 GitHub Actions workflows and Slack alerts that point to the cause of each failure; 17 CAPTCHA-protected sources are now collected with Browserbase.",
           "Added web search and OpenAI LLMs to company matching, raising brand-to-CNPJ identification from 47% to 80%.",
           "Built ETL pipelines in C# (.NET 9) and TypeScript for Brazil's federal company registry: 69 million companies with autocomplete search.",
@@ -49,7 +54,7 @@ export const en: Content = {
         logo: "/logos/permaneo.svg",
         about: "Education, marketing and technology group.",
         role: "Software Developer",
-        period: "Apr 2025 – May 2026",
+        period: "Apr 2025 – Present",
         highlights: [
           "Built and maintained the payment pipeline integrated with Hotmart, including Single Sign-On across several platforms.",
           "Set up the infrastructure on Docker and AWS App Runner, using ECR, S3, Cognito, Lambda, API Gateway and SQS.",
@@ -77,7 +82,7 @@ export const en: Content = {
         logo: "/logos/groundzero.webp",
         about: "Decision engineering for business owners and executives.",
         role: "Full Stack Developer",
-        period: "Jan 2023 – Dec 2024",
+        period: "Sep 2023 – Present",
         highlights: [
           "Led the development of a multi-tenant SaaS platform with OAuth 2.0 and JWT authentication.",
           "Integrated Stripe and Mercado Pago with automated subscription management.",
@@ -87,10 +92,23 @@ export const en: Content = {
         stack: ["React", "TypeScript", "Stripe", "Mercado Pago", "Datadog", "Storybook", "Firebase", "AWS"],
       },
       {
+        company: "NVGO",
+        url: "https://www.nvgo.com.br",
+        logo: "/logos/nvgo.webp",
+        about: "Digital agency building custom websites, apps and systems.",
+        role: "Back-end Developer",
+        period: "May 2023 – Jan 2024",
+        highlights: [
+          "Looked after the back end of the main news portals the agency serves.",
+          "Built RESTful APIs and microservices in PHP (Laravel) and Node.js (Express).",
+        ],
+        stack: ["PHP", "Laravel", "Node.js", "Express", "REST"],
+      },
+      {
         company: "RR Solutions",
         about: "Web development on demand.",
         role: "Freelance Developer",
-        period: "Jun 2020 – Dec 2023",
+        period: "2020 – 2023",
         highlights: [
           "Delivered web projects for companies in different industries, adapting to each team's process and deadlines.",
         ],
