@@ -62,7 +62,7 @@ export type Project = {
 
 export type Content = {
   meta: { title: string; description: string };
-  nav: { experience: string; projects: string; skills: string; education: string; contact: string };
+  nav: { experience: string; projects: string; kov: string; skills: string; education: string; contact: string };
   switchLanguage: { label: string; href: string };
   hero: {
     role: string;
@@ -105,6 +105,30 @@ export type Content = {
       };
     };
   };
+  /** Screen reader text for the ASCII Rubik's cube beside the contact text. */
+  cube: { label: string };
+  kov: {
+    title: string;
+    kicker: string;
+    /** Short text for the card on the home page. */
+    description: string;
+    stack: string[];
+    /** Accent color; keeps 4.5:1 contrast on the dark background. */
+    accent: string;
+    details: string;
+    code: string;
+    page: {
+      back: string;
+      lead: string;
+      origin: string;
+      shotsTitle: string;
+      /** Screenshots in public/kov/<id>.jpg, shown as tabs. */
+      shots: { id: string; label: string; alt: string }[];
+      builtTitle: string;
+      features: { title: string; text: string }[];
+      identity: { title: string; text: string; icons: string; palette: string; alt: { browser: string; phone: string; keys: string } };
+    };
+  };
   skills: { title: string; groups: { name: string; items: string[] }[] };
   education: {
     title: string;
@@ -112,7 +136,12 @@ export type Content = {
     languagesTitle: string;
     languages: string[];
   };
-  contact: { title: string; text: string };
+  contact: {
+    title: string;
+    /** A personal note about the work, before the invitation. */
+    note: string;
+    text: string;
+  };
   footer: string;
   activity: {
     title: string;

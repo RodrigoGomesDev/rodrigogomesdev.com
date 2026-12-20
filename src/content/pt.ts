@@ -9,6 +9,7 @@ export const pt: Content = {
   nav: {
     experience: "Experiência",
     projects: "Projetos",
+    kov: "Kov",
     skills: "Tecnologias",
     education: "Formação",
     contact: "Contato",
@@ -686,6 +687,61 @@ WHERE genre = 'Drama';`,
       },
     },
   },
+  cube: {
+    label: "Cubo mágico desenhado em caracteres ASCII, girando devagar. Arraste para girá-lo.",
+  },
+  kov: {
+    title: "Kov",
+    kicker: "Minha IDE",
+    description:
+      "A IDE que eu uso todos os dias para programar com agentes de IA: várias conversas em paralelo, cada uma no seu projeto, com código, terminal, banco e APIs ao lado. Construí o painel de banco com IA, o MCP que dá aos agentes acesso aos dados, o cliente HTTP e a identidade visual.",
+    stack: ["TypeScript", "React", "Effect", "Electron", "PostgreSQL", "MCP"],
+    accent: "#A98BF5",
+    details: "Detalhes",
+    code: "Código",
+    page: {
+      back: "Voltar",
+      lead: "O Kov é a IDE que eu uso todos os dias para programar com agentes de IA. Várias conversas em paralelo, cada uma no seu projeto, com o código, o terminal, o banco e as APIs ao lado da conversa.",
+      origin: "Comecei de um fork do T3 Code, que é open source, e fui construindo o que faltava no meu fluxo, da interface à identidade visual.",
+      shotsTitle: "Por dentro",
+      shots: [
+        { id: "kov-thread", label: "Conversa", alt: "Kov com a lista de projetos à esquerda e uma conversa com um agente que edita código." },
+        { id: "kov-database", label: "Banco", alt: "Painel de banco do Kov com uma consulta SQL e a grade de resultados." },
+        { id: "kov-http", label: "HTTP", alt: "Cliente HTTP do Kov com uma requisição e a resposta em JSON." },
+        { id: "kov-overview", label: "Código", alt: "Kov com um arquivo aberto, a árvore de arquivos e o terminal rodando os testes, enquanto outros agentes trabalham." },
+      ],
+      builtTitle: "O que eu construí",
+      features: [
+        {
+          title: "Banco de dados com IA",
+          text: "Painel de Postgres por projeto: tabelas, editor SQL com sugestões a partir do schema, IA que escreve e corrige consultas, histórico e exportação para Excel.",
+        },
+        {
+          title: "Agentes que leem os dados",
+          text: "Um servidor MCP próprio deixa os agentes consultarem os bancos, as APIs e os logs do projeto, somente leitura por padrão.",
+        },
+        {
+          title: "Cliente HTTP",
+          text: "Requisições no painel ao lado da conversa, salvas por projeto e enviadas pelo servidor.",
+        },
+        {
+          title: "Contas e temas",
+          text: "Troca de conta do Claude no meio da conversa sem perder o contexto, uso exibido depois de cada resposta e temas com a paleta do Kov.",
+        },
+      ],
+      identity: {
+        title: "Identidade visual",
+        text: "Um pterodáctilo em pixel art, letras chanfradas e uma paleta de violeta, lavanda e rosa sobre um quase preto. No app, dá para escolher entre quatro versões do ícone.",
+        icons: "Versões do ícone",
+        palette: "Paleta",
+        alt: {
+          browser: "Logo do Kov em uma janela de navegador, ao lado de três versões do ícone.",
+          phone: "Ícone do Kov na tela inicial de um iPhone.",
+          keys: "Teclas roxas flutuando, cada uma com o pterodáctilo do Kov.",
+        },
+      },
+    },
+  },
   skills: {
     title: "Tecnologias",
     groups: [
@@ -711,6 +767,7 @@ WHERE genre = 'Drama';`,
   },
   contact: {
     title: "Contato",
+    note: "Programar é a parte mais divertida do meu dia. Gosto de entender um problema a fundo, construir a solução e ver alguém usando o que eu fiz, e levo cada entrega a sério, porque o meu trabalho é uma parte importante de quem eu sou.",
     text: "Quer conversar sobre uma vaga ou um projeto? Me mande um e-mail ou uma mensagem no LinkedIn.",
   },
   footer: "Rodrigo Gomes",

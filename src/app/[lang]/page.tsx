@@ -7,6 +7,8 @@ import { Timeline } from "@/components/timeline";
 import { ActivityGraph } from "@/components/activity-graph";
 import { Suspense } from "react";
 import { ButtonLink, DownloadCv, Section, SmartLink, Tags } from "@/components/ui";
+import { CubeStage } from "@/components/cube-scroll";
+import { KovSection } from "@/components/kov-section";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -68,6 +70,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </Suspense>
 
         <Suspense>
+          <KovSection lang={lang} k={c.kov} to={o.kov.title} />
+        </Suspense>
+
+        <Suspense>
           <ActivitySection lang={lang} title={c.activity.title} to={o.activity.title} strings={c.activity} />
         </Suspense>
 
@@ -104,18 +110,24 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
         <Suspense>
           <Section id="contact" title={c.contact.title} to={o.contact.title}>
-            <p className="max-w-xl text-lg leading-relaxed text-soft">{c.contact.text}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={links.email}
-                className="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
-              >
-                rodrigogomessims@gmail.com
-              </a>
-              <ButtonLink href={links.linkedin}>{c.hero.cta.linkedin}</ButtonLink>
-              <DownloadCv href={cvHref(lang)} fileName={cvFileName(lang)}>
-                {c.cv.download}
-              </DownloadCv>
+            <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+              <div>
+                <p className="max-w-xl text-lg leading-relaxed text-soft">{c.contact.note}</p>
+                <p className="mt-4 max-w-xl text-lg leading-relaxed text-soft">{c.contact.text}</p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a
+                    href={links.email}
+                    className="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+                  >
+                    rodrigogomessims@gmail.com
+                  </a>
+                  <ButtonLink href={links.linkedin}>{c.hero.cta.linkedin}</ButtonLink>
+                  <DownloadCv href={cvHref(lang)} fileName={cvFileName(lang)}>
+                    {c.cv.download}
+                  </DownloadCv>
+                </div>
+              </div>
+              <CubeStage label={c.cube.label} />
             </div>
           </Section>
         </Suspense>

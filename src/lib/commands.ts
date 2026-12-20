@@ -21,7 +21,7 @@ export type Command = {
 export function getCommands(lang: Locale): Command[] {
   const c = getContent(lang);
   const p = c.palette;
-  const sections = ["experience", "projects", "skills", "education", "contact"] as const;
+  const sections = ["experience", "projects", "kov", "skills", "education", "contact"] as const;
   const email = links.email.replace(/^mailto:/, "");
 
   return [
