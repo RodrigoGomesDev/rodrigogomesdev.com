@@ -702,7 +702,7 @@ WHERE genre = 'Drama';`,
     page: {
       back: "Voltar",
       lead: "O Kov é a IDE que eu uso todos os dias para programar com agentes de IA. Várias conversas em paralelo, cada uma no seu projeto, com o código, o terminal, o banco e as APIs ao lado da conversa.",
-      origin: "Comecei de um fork do T3 Code, que é open source, e fui construindo o que faltava no meu fluxo, da interface à identidade visual.",
+      origin: "Projetei e construí o Kov em cima do meu próprio fluxo de trabalho, da arquitetura e da interface até a identidade visual.",
       shotsTitle: "Por dentro",
       shots: [
         { id: "kov-thread", label: "Conversa", alt: "Kov com a lista de projetos à esquerda e uma conversa com um agente que edita código." },
@@ -731,7 +731,7 @@ WHERE genre = 'Drama';`,
       ],
       identity: {
         title: "Identidade visual",
-        text: "Um pterodáctilo em pixel art, letras chanfradas e uma paleta de violeta, lavanda e rosa sobre um quase preto. No app, dá para escolher entre quatro versões do ícone.",
+        text: "Também desenhei a identidade do Kov: um pterodáctilo em pixel art, letras chanfradas e uma paleta de violeta, lavanda e rosa sobre um quase preto. No app, dá para escolher entre quatro versões do ícone.",
         icons: "Versões do ícone",
         palette: "Paleta",
         alt: {
