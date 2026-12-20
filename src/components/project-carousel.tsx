@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 type Slide = { id: string; label: string; node: ReactNode };
 type Labels = { label: string; prev: string; next: string; show: string };
@@ -15,7 +15,40 @@ export function ProjectCarousel({ slides, labels }: { slides: Slide[]; labels: L
   const drag = useRef<{ x: number; y: number } | null>(null);
   const n = slides.length;
 
+  const track = useRef<HTMLDivElement>(null);
   const go = (i: number) => setActive(((i % n) + n) % n);
+
+  // Horizontal trackpad swipe: one step per gesture. Non-passive so the
+  // browser's swipe-to-go-back does not fire over the carousel.
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    let sum = 0;
+    let fired = false;
+    let last = 0;
+    let quiet: ReturnType<typeof setTimeout> | undefined;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      clearTimeout(quiet);
+      quiet = setTimeout(() => {
+        sum = 0;
+        fired = false;
+      }, 200);
+      if (fired || e.timeStamp - last < 450) return;
+      sum += e.deltaX;
+      if (Math.abs(sum) > 40) {
+        fired = true;
+        last = e.timeStamp;
+        setActive((a) => (a + (sum > 0 ? 1 : -1) + n) % n);
+      }
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      clearTimeout(quiet);
+    };
+  }, [n]);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -40,6 +73,7 @@ export function ProjectCarousel({ slides, labels }: { slides: Slide[]; labels: L
     <div role="region" aria-roledescription="carousel" aria-label={labels.label} onKeyDown={onKeyDown}>
       <div
         id={base}
+        ref={track}
         className="grid touch-pan-y grid-cols-1 justify-items-center overflow-x-clip py-2"
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
@@ -57,8 +91,9 @@ export function ProjectCarousel({ slides, labels }: { slides: Slide[]; labels: L
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} / ${n}: ${slide.label}`}
-              className={`relative w-[82%] transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] [grid-area:1/1] motion-reduce:transition-none sm:w-[29rem] ${
-                front ? "" : "brightness-[.3]"
+              data-back={front ? undefined : ""}
+              className={`group/slide relative w-[86%] transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] [grid-area:1/1] motion-reduce:transition-none sm:w-[29rem] ${
+                front ? "" : near ? "brightness-50 hover:brightness-75" : "brightness-50"
               } ${near || front ? "opacity-100" : "pointer-events-none opacity-0"}`}
               style={{
                 transform: `translateX(${Math.sign(d) * Math.min(Math.abs(d), 1.4) * 50}%) scale(${front ? 1 : near ? 0.86 : 0.72})`,
