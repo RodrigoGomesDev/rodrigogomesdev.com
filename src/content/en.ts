@@ -9,6 +9,7 @@ export const en: Content = {
   nav: {
     experience: "Experience",
     projects: "Projects",
+    kov: "Kov",
     skills: "Skills",
     education: "Education",
     contact: "Contact",
@@ -22,6 +23,12 @@ export const en: Content = {
       "My background is data engineering and full-stack development with TypeScript, Python, Node.js, React and PostgreSQL. Today I'm a Data Engineer, where I added LLMs and web search to company matching.",
     ],
     cta: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
+    cube: {
+      label: "3D Rubik's cube with a pixel-art drawing on each face. Drag to rotate it; the U, D, L, R, F and B keys turn the layers, and Shift reverses them.",
+      scramble: "scramble",
+      solve: "solve",
+      hint: "drag to rotate · keys U D L R F B",
+    },
   },
   experience: {
     title: "Experience",
@@ -685,6 +692,44 @@ WHERE genre = 'Drama';`,
         empty: "The query returned no rows.",
       },
     },
+  },
+  kov: {
+    title: "Kov",
+    kicker: "My IDE",
+    lead: "Kov is the IDE I use every day to code with AI agents. Several conversations run side by side, each in its own project, with the code, the terminal, the database and the APIs next to the chat.",
+    origin: "It started as a fork of T3 Code, which is open source, and I have been building what my workflow was missing, from the interface to the visual identity.",
+    shots: [
+      { id: "kov-thread", label: "Chat", alt: "Kov with the project list on the left and a conversation with an agent editing code." },
+      { id: "kov-database", label: "Database", alt: "Kov's database panel with a SQL query and its result grid." },
+      { id: "kov-http", label: "HTTP", alt: "Kov's HTTP client with a request and its JSON response." },
+      { id: "kov-overview", label: "Agents", alt: "Kov with several agents working in parallel." },
+    ],
+    builtTitle: "What I built",
+    features: [
+      {
+        title: "Database with AI",
+        text: "A Postgres panel per project: tables, a SQL editor with suggestions from the schema, AI that writes and fixes queries, history and Excel export.",
+      },
+      {
+        title: "Agents that read the data",
+        text: "Its own MCP server lets agents query the project's databases, APIs and logs, read-only by default.",
+      },
+      {
+        title: "HTTP client",
+        text: "Requests in the panel next to the chat, saved per project and sent through the server.",
+      },
+      {
+        title: "Accounts and themes",
+        text: "Switch Claude accounts mid-conversation without losing context, usage shown after every reply, and themes in Kov's palette.",
+      },
+    ],
+    identity: {
+      title: "Visual identity",
+      text: "A pixel-art pterodactyl, chamfered letters and a palette of violet, lavender and pink over near-black. The app lets you pick one of four versions of the icon.",
+      icons: "Icon versions",
+      palette: "Palette",
+    },
+    code: "Code",
   },
   skills: {
     title: "Skills",

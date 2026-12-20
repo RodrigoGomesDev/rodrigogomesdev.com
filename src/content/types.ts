@@ -62,13 +62,15 @@ export type Project = {
 
 export type Content = {
   meta: { title: string; description: string };
-  nav: { experience: string; projects: string; skills: string; education: string; contact: string };
+  nav: { experience: string; projects: string; kov: string; skills: string; education: string; contact: string };
   switchLanguage: { label: string; href: string };
   hero: {
     role: string;
     location: string;
     summary: string[];
     cta: { email: string; linkedin: string; github: string };
+    /** The Rubik's cube beside the hero. */
+    cube: { label: string; scramble: string; solve: string; hint: string };
   };
   experience: { title: string; jobs: Job[] };
   projects: {
@@ -104,6 +106,18 @@ export type Content = {
         empty: string;
       };
     };
+  };
+  kov: {
+    title: string;
+    kicker: string;
+    lead: string;
+    origin: string;
+    /** Screenshots in public/kov/<id>.jpg, shown as tabs. */
+    shots: { id: string; label: string; alt: string }[];
+    builtTitle: string;
+    features: { title: string; text: string }[];
+    identity: { title: string; text: string; icons: string; palette: string };
+    code: string;
   };
   skills: { title: string; groups: { name: string; items: string[] }[] };
   education: {

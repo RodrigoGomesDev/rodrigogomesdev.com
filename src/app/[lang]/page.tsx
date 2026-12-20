@@ -7,6 +7,8 @@ import { Timeline } from "@/components/timeline";
 import { ActivityGraph } from "@/components/activity-graph";
 import { Suspense } from "react";
 import { ButtonLink, DownloadCv, Section, SmartLink, Tags } from "@/components/ui";
+import { RubiksCube } from "@/components/rubiks-cube";
+import { KovSection } from "@/components/kov-section";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -19,30 +21,33 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <SiteHeader lang={lang} />
 
       <main id="top" className="mx-auto max-w-4xl px-5">
-        <section className="py-20 md:py-28">
-          <p className="font-mono text-xs text-muted"><Scramble to={o.hero.role}>{c.hero.role}</Scramble></p>
-          <h1 className="mt-3 text-5xl font-semibold tracking-tight md:text-6xl">Rodrigo Gomes</h1>
-          <p className="mt-2 text-muted"><Scramble to={o.hero.location}>{c.hero.location}</Scramble></p>
-          <div className="mt-8 max-w-2xl space-y-4 text-lg leading-relaxed text-soft">
-            {c.hero.summary.map((p, i) => (
-              <p key={p}>
-                <Scramble to={o.hero.summary[i] ?? ""}>{p}</Scramble>
-              </p>
-            ))}
+        <section className="grid gap-12 py-20 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-6 md:py-28">
+          <div>
+            <p className="font-mono text-xs text-muted"><Scramble to={o.hero.role}>{c.hero.role}</Scramble></p>
+            <h1 className="mt-3 text-5xl font-semibold tracking-tight md:text-6xl">Rodrigo Gomes</h1>
+            <p className="mt-2 text-muted"><Scramble to={o.hero.location}>{c.hero.location}</Scramble></p>
+            <div className="mt-8 max-w-2xl space-y-4 text-lg leading-relaxed text-soft">
+              {c.hero.summary.map((p, i) => (
+                <p key={p}>
+                  <Scramble to={o.hero.summary[i] ?? ""}>{p}</Scramble>
+                </p>
+              ))}
+            </div>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a
+                href={links.email}
+                className="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+              >
+                <Scramble to={o.hero.cta.email}>{c.hero.cta.email}</Scramble>
+              </a>
+              <ButtonLink href={links.linkedin}>{c.hero.cta.linkedin}</ButtonLink>
+              <ButtonLink href={links.github}>{c.hero.cta.github}</ButtonLink>
+              <DownloadCv href={cvHref(lang)} fileName={cvFileName(lang)}>
+                <Scramble to={o.cv.download}>{c.cv.download}</Scramble>
+              </DownloadCv>
+            </div>
           </div>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href={links.email}
-              className="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
-            >
-              <Scramble to={o.hero.cta.email}>{c.hero.cta.email}</Scramble>
-            </a>
-            <ButtonLink href={links.linkedin}>{c.hero.cta.linkedin}</ButtonLink>
-            <ButtonLink href={links.github}>{c.hero.cta.github}</ButtonLink>
-            <DownloadCv href={cvHref(lang)} fileName={cvFileName(lang)}>
-              <Scramble to={o.cv.download}>{c.cv.download}</Scramble>
-            </DownloadCv>
-          </div>
+          <RubiksCube strings={c.hero.cube} />
         </section>
 
         {/* Each Suspense boundary hydrates in its own task, keeping main-thread tasks short. */}
@@ -65,6 +70,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               ))}
             </ul>
           </Section>
+        </Suspense>
+
+        <Suspense>
+          <KovSection k={c.kov} to={o.kov.title} />
         </Suspense>
 
         <Suspense>
