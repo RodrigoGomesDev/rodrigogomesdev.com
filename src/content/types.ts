@@ -77,6 +77,8 @@ export type Content = {
     demo: string;
     code: string;
     details: string;
+    /** Carousel controls. */
+    carousel: { label: string; prev: string; next: string; show: string };
     items: Project[];
     page: {
       back: string;
