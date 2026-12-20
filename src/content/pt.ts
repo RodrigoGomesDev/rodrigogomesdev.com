@@ -20,12 +20,17 @@ export const pt: Content = {
     location: "São Paulo, Brasil",
     summary: [
       "Aplico IA a dados: extraio dados estruturados de fontes desorganizadas, respondo perguntas sobre bancos de dados em linguagem natural e meço a qualidade e o custo de pipelines com LLMs.",
-      "Minha base é engenharia de dados e desenvolvimento full stack com TypeScript, Python, Node.js, React e PostgreSQL. Hoje sou Engenheiro de Dados e integrei LLMs e busca na web à reconciliação de empresas.",
+      "Minha base é engenharia de dados e desenvolvimento full stack com TypeScript, Python, Node.js, React e PostgreSQL. Num dos meus contratos PJ, como Engenheiro de Dados, integrei LLMs e busca na web à reconciliação de empresas.",
     ],
     cta: { email: "E-mail", linkedin: "LinkedIn", github: "GitHub" },
   },
   experience: {
     title: "Experiência",
+    engagement: {
+      role: "Engenheiro de Software e Dados · PJ",
+      period: "mai 2023 – atual",
+      text: "Desde 2023 atendo empresas como PJ, às vezes com mais de um contrato ao mesmo tempo. Abaixo, cada cliente com o período do contrato.",
+    },
     jobs: [
       {
         company: "Nsights",
@@ -33,9 +38,9 @@ export const pt: Content = {
         logo: "/logos/nsights.webp",
         about: "Plataforma de inteligência para decisões de alto impacto.",
         role: "Engenheiro de Dados",
-        period: "nov 2025 – atual",
+        period: "nov 2025 – nov 2026",
         highlights: [
-          "Desenvolvo e opero a plataforma de dados da empresa: 133 bases públicas integradas e 982 milhões de registros.",
+          "Desenvolvi e operei a plataforma de dados da empresa: 133 bases públicas integradas e 982 milhões de registros.",
           "Automatizei a coleta com 141 workflows no GitHub Actions e alertas no Slack que apontam a causa de cada falha; 17 fontes protegidas por CAPTCHA passaram a ser coletadas com Browserbase.",
           "Integrei busca na web e LLMs da OpenAI à reconciliação de empresas, elevando a identificação de marca para CNPJ de 47% para 80%.",
           "Implementei pipelines ETL em C# (.NET 9) e TypeScript para a base CNPJ da Receita Federal, com 69 milhões de empresas e busca com autocomplete.",
@@ -49,7 +54,7 @@ export const pt: Content = {
         logo: "/logos/permaneo.svg",
         about: "Grupo de educação, marketing e tecnologia.",
         role: "Desenvolvedor de Software Pleno",
-        period: "abr 2025 – mai 2026",
+        period: "abr 2025 – atual",
         highlights: [
           "Desenvolvi e mantive a esteira de pagamentos integrada à Hotmart, incluindo Single Sign-On entre várias plataformas.",
           "Estruturei a infraestrutura com Docker e AWS App Runner, usando ECR, S3, Cognito, Lambda, API Gateway e SQS.",
@@ -77,7 +82,7 @@ export const pt: Content = {
         logo: "/logos/groundzero.webp",
         about: "Engenharia de decisão para empresários e executivos.",
         role: "Desenvolvedor Full Stack Pleno",
-        period: "jan 2023 – dez 2024",
+        period: "set 2023 – atual",
         highlights: [
           "Liderei o desenvolvimento de uma plataforma SaaS multi-tenant com autenticação OAuth 2.0 e JWT.",
           "Integrei Stripe e Mercado Pago com gestão automática de assinaturas.",
@@ -87,10 +92,23 @@ export const pt: Content = {
         stack: ["React", "TypeScript", "Stripe", "Mercado Pago", "Datadog", "Storybook", "Firebase", "AWS"],
       },
       {
+        company: "NVGO",
+        url: "https://www.nvgo.com.br",
+        logo: "/logos/nvgo.webp",
+        about: "Agência de soluções digitais: sites, apps e sistemas sob medida.",
+        role: "Desenvolvedor Back-end",
+        period: "mai 2023 – jan 2024",
+        highlights: [
+          "Cuidei do back-end dos principais portais de notícias atendidos pela agência.",
+          "Construí APIs RESTful e microsserviços em PHP (Laravel) e Node.js (Express).",
+        ],
+        stack: ["PHP", "Laravel", "Node.js", "Express", "REST"],
+      },
+      {
         company: "RR Solutions",
         about: "Desenvolvimento web sob demanda.",
         role: "Desenvolvedor Freelancer",
-        period: "jun 2020 – dez 2023",
+        period: "2020 – 2023",
         highlights: [
           "Entreguei projetos web para empresas de diferentes setores, adaptando-me à metodologia e aos prazos de cada equipe.",
         ],

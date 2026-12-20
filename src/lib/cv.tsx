@@ -103,6 +103,15 @@ function Cv({ lang }: { lang: Locale }) {
         </Section>
 
         <Section title={c.experience.title}>
+          {c.experience.engagement && (
+            <View style={s.job} wrap={false}>
+              <View style={s.jobHead}>
+                <Text style={s.jobTitle}>{c.experience.engagement.role}</Text>
+                <Text style={s.period}>{c.experience.engagement.period}</Text>
+              </View>
+              <Text style={s.about}>{c.experience.engagement.text}</Text>
+            </View>
+          )}
           {c.experience.jobs.map((job) => (
             <View key={job.company} style={s.job} wrap={false}>
               <View style={s.jobHead}>
