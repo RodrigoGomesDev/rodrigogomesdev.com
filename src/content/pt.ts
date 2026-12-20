@@ -713,7 +713,7 @@ WHERE genre = 'Drama';`,
         { id: "kov-thread", label: "Conversa", alt: "Kov com a lista de projetos à esquerda e uma conversa com um agente que edita código." },
         { id: "kov-database", label: "Banco", alt: "Painel de banco do Kov com uma consulta SQL e a grade de resultados." },
         { id: "kov-http", label: "HTTP", alt: "Cliente HTTP do Kov com uma requisição e a resposta em JSON." },
-        { id: "kov-overview", label: "Agentes", alt: "Kov com vários agentes trabalhando em paralelo." },
+        { id: "kov-overview", label: "Código", alt: "Kov com um arquivo aberto, a árvore de arquivos e o terminal rodando os testes, enquanto outros agentes trabalham." },
       ],
       builtTitle: "O que eu construí",
       features: [

@@ -713,7 +713,7 @@ WHERE genre = 'Drama';`,
         { id: "kov-thread", label: "Chat", alt: "Kov with the project list on the left and a conversation with an agent editing code." },
         { id: "kov-database", label: "Database", alt: "Kov's database panel with a SQL query and its result grid." },
         { id: "kov-http", label: "HTTP", alt: "Kov's HTTP client with a request and its JSON response." },
-        { id: "kov-overview", label: "Agents", alt: "Kov with several agents working in parallel." },
+        { id: "kov-overview", label: "Code", alt: "Kov with a file open, the file tree and the terminal running the tests, while other agents keep working." },
       ],
       builtTitle: "What I built",
       features: [
