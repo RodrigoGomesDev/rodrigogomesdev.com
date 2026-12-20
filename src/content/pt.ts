@@ -689,7 +689,7 @@ WHERE genre = 'Drama';`,
   },
   cube: {
     title: "Cubo mágico",
-    text: "Gosto de cubo mágico, então fiz um em ASCII. Cada quadro é desenhado em texto por um pequeno rasterizador em TypeScript, sem biblioteca 3D: as peças são projetadas, cada adesivo vira dois triângulos e um buffer de profundidade decide o que aparece. Arraste para girar, use as teclas U D L R F B (Shift inverte o sentido) ou embaralhe e resolva.",
+    text: "Gosto de cubo mágico, então fiz um em ASCII. As peças começam espalhadas no topo da página e vão se encaixando enquanto você rola, até formar o cubo aqui. Tudo é desenhado em texto por um pequeno rasterizador em TypeScript, sem biblioteca 3D: cada adesivo vira dois triângulos, um buffer de profundidade decide o que aparece e a luz escolhe o tom de cada caractere. Arraste para girar, use as teclas U D L R F B (Shift inverte o sentido) ou embaralhe e resolva.",
     label: "Cubo mágico desenhado em caracteres ASCII, girando devagar e se embaralhando e resolvendo sozinho. Arraste para girar; as teclas U, D, L, R, F e B giram as camadas, e Shift inverte o sentido.",
     scramble: "embaralhar",
     solve: "resolver",

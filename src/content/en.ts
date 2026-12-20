@@ -689,7 +689,7 @@ WHERE genre = 'Drama';`,
   },
   cube: {
     title: "Rubik's cube",
-    text: "I like Rubik's cubes, so I made one in ASCII. Every frame is drawn as text by a small TypeScript rasterizer, with no 3D library: the pieces are projected, each sticker becomes two triangles, and a depth buffer decides what shows. Drag to rotate it, use the U D L R F B keys (Shift reverses them), or scramble and solve it.",
+    text: "I like Rubik's cubes, so I made one in ASCII. Its pieces start scattered at the top of the page and fall into place as you scroll, until the cube forms here. Everything is drawn as text by a small TypeScript rasterizer, with no 3D library: each sticker becomes two triangles, a depth buffer decides what shows, and the light picks the shade of every character. Drag to rotate it, use the U D L R F B keys (Shift reverses them), or scramble and solve it.",
     label: "Rubik's cube drawn in ASCII characters, slowly spinning and scrambling and solving itself. Drag to rotate it; the U, D, L, R, F and B keys turn the layers, and Shift reverses them.",
     scramble: "scramble",
     solve: "solve",

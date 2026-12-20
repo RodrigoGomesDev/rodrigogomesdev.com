@@ -7,7 +7,7 @@ import { Timeline } from "@/components/timeline";
 import { ActivityGraph } from "@/components/activity-graph";
 import { Suspense } from "react";
 import { ButtonLink, DownloadCv, Section, SmartLink, Tags } from "@/components/ui";
-import { AsciiCube } from "@/components/ascii-cube";
+import { CubeStage } from "@/components/cube-scroll";
 import { KovSection } from "@/components/kov-section";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -112,7 +112,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <Section id="cube" title={c.cube.title} to={o.cube.title}>
             <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
               <p className="max-w-md leading-relaxed text-soft">{c.cube.text}</p>
-              <AsciiCube strings={c.cube} />
+              <CubeStage strings={c.cube} />
             </div>
           </Section>
         </Suspense>

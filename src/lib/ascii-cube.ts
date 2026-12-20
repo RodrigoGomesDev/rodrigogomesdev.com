@@ -26,11 +26,11 @@ export const FACES: Record<Face, { axis: Axis; layer: -1 | 1 }> = {
 };
 
 // One character per face, from dense to light, so every face reads as its own texture.
-const GLYPH: Record<Face, string> = { U: "@", F: "#", R: "%", L: "*", B: "=", D: "+" };
-const BODY = ".";
+export const GLYPH: Record<Face, string> = { U: "@", F: "#", R: "%", L: "*", B: "=", D: "+" };
+export const BODY = ".";
 
 // Outward normal and two in-plane directions of each side of a piece.
-const SIDES: { face: Face; n: Vec; u: Vec; v: Vec }[] = [
+export const SIDES: { face: Face; n: Vec; u: Vec; v: Vec }[] = [
   { face: "R", n: [1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] },
   { face: "L", n: [-1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] },
   { face: "D", n: [0, 1, 0], u: [1, 0, 0], v: [0, 0, 1] },
