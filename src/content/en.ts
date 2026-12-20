@@ -702,7 +702,7 @@ WHERE genre = 'Drama';`,
     page: {
       back: "Back",
       lead: "Kov is the IDE I use every day to code with AI agents. Several conversations run side by side, each in its own project, with the code, the terminal, the database and the APIs next to the chat.",
-      origin: "It started as a fork of T3 Code, which is open source, and I have been building what my workflow was missing, from the interface to the visual identity.",
+      origin: "I designed and built Kov around my own workflow, from the architecture and the interface to the visual identity.",
       shotsTitle: "Inside",
       shots: [
         { id: "kov-thread", label: "Chat", alt: "Kov with the project list on the left and a conversation with an agent editing code." },
@@ -731,7 +731,7 @@ WHERE genre = 'Drama';`,
       ],
       identity: {
         title: "Visual identity",
-        text: "A pixel-art pterodactyl, chamfered letters and a palette of violet, lavender and pink over near-black. The app lets you pick one of four versions of the icon.",
+        text: "I also designed Kov's identity: a pixel-art pterodactyl, chamfered letters and a palette of violet, lavender and pink over near-black. The app lets you pick one of four versions of the icon.",
         icons: "Icon versions",
         palette: "Palette",
         alt: {
