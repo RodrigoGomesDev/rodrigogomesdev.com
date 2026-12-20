@@ -2,9 +2,9 @@ import type { Content } from "./types";
 
 export const en: Content = {
   meta: {
-    title: "Rodrigo Gomes · Data Engineer and Full Stack Developer",
+    title: "Rodrigo Gomes · AI Engineer, Data",
     description:
-      "Data Engineer and Full Stack Developer in São Paulo, Brazil. Data platforms, ETL pipelines and web applications with TypeScript, React, Next.js, Node.js and PostgreSQL.",
+      "AI Engineer in São Paulo, Brazil, applying AI to data: structured data from messy sources, plain-language questions over databases, and the quality and cost of LLM pipelines. Background in data engineering and full-stack development with TypeScript, Python and PostgreSQL.",
   },
   nav: {
     experience: "Experience",
@@ -15,11 +15,11 @@ export const en: Content = {
   },
   switchLanguage: { label: "Português", href: "/pt" },
   hero: {
-    role: "Data Engineer · Full Stack Developer",
+    role: "AI Engineer · Data",
     location: "São Paulo, Brazil",
     summary: [
-      "I build web applications and data-driven systems, from the pipeline that collects the data to the screen that presents it.",
-      "I work mostly with TypeScript, React, Next.js, Node.js and PostgreSQL, and use AI to automate parts of development and data workflows.",
+      "I apply AI to data: getting structured data out of messy sources, answering questions about a database in plain language, and measuring the quality and cost of LLM pipelines.",
+      "My background is data engineering and full-stack development with TypeScript, Python, Node.js, React and PostgreSQL. Today I'm a Data Engineer, where I added LLMs and web search to company matching.",
     ],
     cta: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
   },
@@ -689,7 +689,8 @@ WHERE genre = 'Drama';`,
   skills: {
     title: "Skills",
     groups: [
-      { name: "Languages", items: ["TypeScript", "JavaScript", "SQL", "C# (.NET)", "PHP"] },
+      { name: "AI", items: ["OpenAI API", "Structured output", "Web search in LLM pipelines", "DuckDB-WASM"] },
+      { name: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL", "C# (.NET)", "PHP"] },
       { name: "Front-end", items: ["React", "Next.js", "Tailwind CSS", "tRPC", "React Query", "Zustand", "Storybook"] },
       { name: "Back-end", items: ["Node.js", "NestJS", "Supabase", "Laravel", "OAuth 2.0 / JWT"] },
       { name: "Data", items: ["PostgreSQL", "DuckDB", "MotherDuck", "ETL pipelines"] },

@@ -2,9 +2,9 @@ import type { Content } from "./types";
 
 export const pt: Content = {
   meta: {
-    title: "Rodrigo Gomes · Engenheiro de Dados e Desenvolvedor Full Stack",
+    title: "Rodrigo Gomes · Engenheiro de IA, Dados",
     description:
-      "Engenheiro de Dados e Desenvolvedor Full Stack em São Paulo. Plataformas de dados, pipelines ETL e aplicações web com TypeScript, React, Next.js, Node.js e PostgreSQL.",
+      "Engenheiro de IA em São Paulo, aplicando IA a dados: dados estruturados a partir de fontes desorganizadas, perguntas em linguagem natural sobre bancos de dados e a qualidade e o custo de pipelines com LLMs. Base em engenharia de dados e desenvolvimento full stack com TypeScript, Python e PostgreSQL.",
   },
   nav: {
     experience: "Experiência",
@@ -15,11 +15,11 @@ export const pt: Content = {
   },
   switchLanguage: { label: "English", href: "/en" },
   hero: {
-    role: "Engenheiro de Dados · Desenvolvedor Full Stack",
+    role: "Engenheiro de IA · Dados",
     location: "São Paulo, Brasil",
     summary: [
-      "Desenvolvo aplicações web e sistemas orientados a dados, do pipeline que coleta a informação até a tela que a apresenta.",
-      "Trabalho principalmente com TypeScript, React, Next.js, Node.js e PostgreSQL, e uso IA para automatizar etapas do desenvolvimento e dos fluxos de dados.",
+      "Aplico IA a dados: extraio dados estruturados de fontes desorganizadas, respondo perguntas sobre bancos de dados em linguagem natural e meço a qualidade e o custo de pipelines com LLMs.",
+      "Minha base é engenharia de dados e desenvolvimento full stack com TypeScript, Python, Node.js, React e PostgreSQL. Hoje sou Engenheiro de Dados e integrei LLMs e busca na web à reconciliação de empresas.",
     ],
     cta: { email: "E-mail", linkedin: "LinkedIn", github: "GitHub" },
   },
@@ -689,7 +689,8 @@ WHERE genre = 'Drama';`,
   skills: {
     title: "Tecnologias",
     groups: [
-      { name: "Linguagens", items: ["TypeScript", "JavaScript", "SQL", "C# (.NET)", "PHP"] },
+      { name: "IA", items: ["API da OpenAI", "Saída estruturada", "Busca na web em pipelines de LLM", "DuckDB-WASM"] },
+      { name: "Linguagens", items: ["TypeScript", "JavaScript", "Python", "SQL", "C# (.NET)", "PHP"] },
       { name: "Front-end", items: ["React", "Next.js", "Tailwind CSS", "tRPC", "React Query", "Zustand", "Storybook"] },
       { name: "Back-end", items: ["Node.js", "NestJS", "Supabase", "Laravel", "OAuth 2.0 / JWT"] },
       { name: "Dados", items: ["PostgreSQL", "DuckDB", "MotherDuck", "Pipelines ETL"] },
