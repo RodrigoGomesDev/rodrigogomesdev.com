@@ -105,8 +105,8 @@ export type Content = {
       };
     };
   };
-  /** The ASCII Rubik's cube section. */
-  cube: { title: string; text: string; label: string; scramble: string; solve: string; hint: string };
+  /** Screen reader text for the ASCII Rubik's cube beside the contact text. */
+  cube: { label: string };
   kov: {
     title: string;
     kicker: string;
@@ -136,7 +136,12 @@ export type Content = {
     languagesTitle: string;
     languages: string[];
   };
-  contact: { title: string; text: string };
+  contact: {
+    title: string;
+    /** A personal note about the work, before the invitation. */
+    note: string;
+    text: string;
+  };
   footer: string;
   activity: {
     title: string;

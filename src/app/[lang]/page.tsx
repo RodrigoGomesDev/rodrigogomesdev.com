@@ -109,28 +109,25 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </Suspense>
 
         <Suspense>
-          <Section id="cube" title={c.cube.title} to={o.cube.title}>
-            <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
-              <p className="max-w-md leading-relaxed text-soft">{c.cube.text}</p>
-              <CubeStage strings={c.cube} />
-            </div>
-          </Section>
-        </Suspense>
-
-        <Suspense>
           <Section id="contact" title={c.contact.title} to={o.contact.title}>
-            <p className="max-w-xl text-lg leading-relaxed text-soft">{c.contact.text}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={links.email}
-                className="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
-              >
-                rodrigogomessims@gmail.com
-              </a>
-              <ButtonLink href={links.linkedin}>{c.hero.cta.linkedin}</ButtonLink>
-              <DownloadCv href={cvHref(lang)} fileName={cvFileName(lang)}>
-                {c.cv.download}
-              </DownloadCv>
+            <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+              <div>
+                <p className="max-w-xl text-lg leading-relaxed text-soft">{c.contact.note}</p>
+                <p className="mt-4 max-w-xl text-lg leading-relaxed text-soft">{c.contact.text}</p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a
+                    href={links.email}
+                    className="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+                  >
+                    rodrigogomessims@gmail.com
+                  </a>
+                  <ButtonLink href={links.linkedin}>{c.hero.cta.linkedin}</ButtonLink>
+                  <DownloadCv href={cvHref(lang)} fileName={cvFileName(lang)}>
+                    {c.cv.download}
+                  </DownloadCv>
+                </div>
+              </div>
+              <CubeStage label={c.cube.label} />
             </div>
           </Section>
         </Suspense>

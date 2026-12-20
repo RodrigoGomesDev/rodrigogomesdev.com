@@ -6,7 +6,7 @@
  * Space: x to the right, y down, z towards the viewer (CSS axes). One unit is one piece.
  */
 
-import { BODY, GLYPH, PIECES, SIDES, apply, mul, rotation, type Mat, type Move, type Vec } from "./ascii-cube";
+import { BODY, GLYPH, PIECES, SIDES, apply, mul, rotation, type Mat, type Vec } from "./ascii-cube";
 
 /** Characters the scene can draw, dimmest first. Pieces materialize along this ramp. */
 export const GLYPHS = [" ", ".", ":", "-", "=", "+", "*", "%", "#", "@"];
@@ -120,9 +120,6 @@ export type SceneInput = {
   progress: number;
   /** Seconds, for the idle drift. */
   time: number;
-  /** Cube state: one rotation matrix per piece, and the layer turning right now. */
-  mats: Mat[];
-  turning: { move: Move; angle: number } | null;
   /** Extra view rotation from dragging or the idle spin, in radians. */
   view: { x: number; y: number };
   /** Where the assembled cube sits on screen, in cells, and how many cells one unit spans. */
@@ -144,7 +141,6 @@ export function drawScene(grid: Grid, flights: Flight[], s: SceneInput) {
   grid.clear();
   const p = s.progress;
   const lock = smoothstep(0.78, 1, p); // last stretch: the cube settles into its section
-  const turnMat = s.turning ? rotation(s.turning.move.axis, s.turning.angle) : null;
 
   // The whole group turns with the scroll and drifts a little with time while it is apart.
   const drift = (1 - lock) * Math.sin(s.time * 0.35) * 0.25;
@@ -192,16 +188,14 @@ export function drawScene(grid: Grid, flights: Flight[], s: SceneInput) {
 
   PIECES.forEach((home, i) => {
     const f = flights[i];
-    let m = s.mats[i];
-    if (s.turning && turnMat && Math.round(apply(m, home)[s.turning.move.axis]) === s.turning.move.layer) m = mul(turnMat, m);
 
     const t = clamp01((p - f.delay) / f.duration);
     const e = easeInOut(t);
     const arrived = easeOut(t);
 
-    // Position in view space: from its scatter point on screen to its place in the turning cube,
+    // Position in view space: from its scatter point on screen to its place in the cube,
     // on a spiral whose radius shrinks as it turns (flattened in depth so nothing hits the camera).
-    const target = apply(view, apply(m, home));
+    const target = apply(view, home);
     const bob = (1 - arrived) * 0.35;
     const from: Vec = [
       (f.start[0] * s.half.x) / (s.unit.x * zoom),
@@ -211,7 +205,7 @@ export function drawScene(grid: Grid, flights: Flight[], s: SceneInput) {
     const lerp: Vec = [from[0] + (target[0] - from[0]) * e, from[1] + (target[1] - from[1]) * e, from[2] + (target[2] - from[2]) * e];
     const swirled = apply(rotation(1, f.swirl * (1 - e)), lerp);
     const centre: Vec = [swirled[0], swirled[1], lerp[2] + (swirled[2] - lerp[2]) * 0.35];
-    const orient = mul(view, mul(axisAngle(f.axis, f.spin * (1 - arrived)), m));
+    const orient = mul(view, axisAngle(f.axis, f.spin * (1 - arrived)));
 
     // Characters materialize as the piece arrives: dust first, then the face's own character.
     const dust = arrived < 0.92;

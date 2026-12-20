@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { FACES, IDENTITY, PIECES, apply, ease, faceMove, inverse, mul, randomMoves, render, rotation, same, sleep, type Face, type Move } from "@/lib/ascii-cube";
+import { useEffect, useRef } from "react";
+import { mul, render, rotation } from "@/lib/ascii-cube";
 import { GLYPHS, Grid, LEVELS, drawScene, planFlights, smoothstep } from "@/lib/cube-scene";
 
 /*
  * The Rubik's cube that builds itself as the page scrolls. Its pieces live on a fixed canvas
  * behind the page: at the top they are scattered across the screen as dim dust, and they fly in
- * as you scroll, until the cube settles, whole, in its own section. There it can be played with.
+ * as you scroll, until the cube settles, whole, beside the contact text. There it turns slowly,
+ * and it can be spun with the mouse or a finger; let go and it glides back into its slow turn.
  *
  * Cost: rasterizing a frame takes well under a millisecond; the canvas only draws occupied cells
  * from a pre-rendered glyph atlas, and frames run only while something moves or the page scrolls.
@@ -19,17 +20,15 @@ const LINE_PX = 14;
 const SHADES = ["#2a2a2a", "#3d3d3d", "#565656", "#767676", "#9c9c9c", "#cfcfcf"];
 
 const STATIC_VIEW = mul(rotation(0, -0.6), rotation(1, -0.62));
-const STATIC = render(PIECES.map(() => IDENTITY), STATIC_VIEW, null);
+const STATIC = render(STATIC_VIEW);
+// Radians per millisecond of the slow turn.
+const SPIN = 0.00025;
 
 class CubeScroll {
-  mats = PIECES.map(() => IDENTITY);
-  history: Move[] = [];
-  queue: { move: Move; ms: number; record: boolean }[] = [];
-  busy = false;
-  turning: { move: Move; angle: number } | null = null;
   view = { x: 0, y: 0 };
-  spin = true;
-  auto = true;
+  /** Turn speed in radians per millisecond; a flick sets it, and it settles back to SPIN. */
+  velocity = { x: 0, y: SPIN };
+  dragging = false;
   reduced = false;
   alive = true;
   progress = 0;
@@ -46,7 +45,6 @@ class CubeScroll {
   constructor(
     private canvas: HTMLCanvasElement,
     private stage: HTMLElement,
-    private onSolvable: (solvable: boolean) => void,
   ) {
     this.ctx = canvas.getContext("2d")!;
   }
@@ -86,17 +84,21 @@ class CubeScroll {
           lastDrift = now;
           this.dirty = true;
         }
-        // Once whole and on screen, the cube turns slowly.
-        if (locked && this.stageVisible && this.spin) {
-          this.view.y += dt * 0.00025;
+        // Once whole and on screen, the cube turns slowly, or glides after a flick.
+        if (locked && this.stageVisible && !this.dragging) {
+          const k = 1 - Math.exp(-dt / 600); // how much of the flick wears off this frame
+          this.velocity.y += (SPIN - this.velocity.y) * k;
+          this.velocity.x -= this.velocity.x * k;
+          this.view.y += this.velocity.y * dt;
+          this.view.x = clampPitch(this.view.x + this.velocity.x * dt);
+          // A tilt left by dragging eases back, so the cube returns to its resting angle.
+          if (Math.abs(this.velocity.x) < 0.0002) this.view.x -= this.view.x * (1 - Math.exp(-dt / 1500));
           this.dirty = true;
         }
       }
-      if (this.turning) this.dirty = true;
       if (this.dirty) this.draw(now / 1000);
     };
     raf = requestAnimationFrame(loop);
-    if (!this.reduced) void this.idle();
 
     return () => {
       this.alive = false;
@@ -135,8 +137,10 @@ class CubeScroll {
     const vh = window.innerHeight;
     const r = this.stage.getBoundingClientRect();
 
-    // 0 at the top of the page, 1 once the stage is centred in the viewport.
-    const end = window.scrollY + r.top + r.height / 2 - vh / 2;
+    // 0 at the top of the page, 1 once the stage is centred in the viewport, or the page can
+    // scroll no further, since it sits near the bottom.
+    const maxScroll = document.documentElement.scrollHeight - vh;
+    const end = Math.min(window.scrollY + r.top + r.height / 2 - vh / 2, maxScroll - 2);
     this.progress = this.reduced || end <= 0 ? 1 : Math.min(1, Math.max(0, window.scrollY / end));
     const lock = smoothstep(0.78, 1, this.progress);
 
@@ -155,8 +159,6 @@ class CubeScroll {
     drawScene(this.grid, this.flights, {
       progress: this.progress,
       time,
-      mats: this.mats,
-      turning: this.turning,
       view: this.view,
       centre: { x: cx / this.cw, y: cy / LINE_PX },
       unit: { x: unitPx / this.cw, y: unitPx / LINE_PX },
@@ -181,184 +183,97 @@ class CubeScroll {
     ctx.globalAlpha = 1;
   }
 
-  // Idle, once whole and on screen: scramble, pause, solve, pause. Stops when someone plays.
-  private async idle() {
-    const ready = () => this.progress >= 1 && this.stageVisible && !document.hidden && !this.busy;
-    const until = async (ms: number) => {
-      await sleep(ms);
-      while (this.alive && this.auto && !ready()) await sleep(300);
-    };
-    await until(1500);
-    while (this.alive && this.auto) {
-      this.enqueue(randomMoves(10, this.history[this.history.length - 1]), 320);
-      await until(400);
-      if (!this.auto) break;
-      await until(1800);
-      if (!this.auto) break;
-      this.solve(280);
-      await until(400);
-      await until(2600);
-    }
-  }
-
-  private turn(move: Move, ms: number) {
-    return new Promise<void>((done) => {
-      const angle = (move.turn * Math.PI) / 2;
-      const finish = () => {
-        const r = rotation(move.axis, angle).map(Math.round);
-        this.mats = this.mats.map((m, i) => (Math.round(apply(m, PIECES[i])[move.axis]) === move.layer ? mul(r, m) : m));
-        this.turning = null;
-        this.dirty = true;
-        done();
-      };
-      if (ms <= 0) return finish();
-      const start = performance.now();
-      const frame = (now: number) => {
-        const t = Math.min(1, (now - start) / ms);
-        if (t >= 1) return finish();
-        this.turning = { move, angle: angle * ease(t) };
-        requestAnimationFrame(frame);
-      };
-      requestAnimationFrame(frame);
-    });
-  }
-
-  private async pump() {
-    if (this.busy) return;
-    this.busy = true;
-    while (this.queue.length) {
-      const { move, ms, record } = this.queue.shift()!;
-      await this.turn(move, this.reduced ? 0 : ms);
-      if (record) {
-        const last = this.history[this.history.length - 1];
-        if (last && same(last, move) && last.turn === -move.turn) this.history.pop();
-        else this.history.push(move);
-      }
-      this.onSolvable(this.history.length > 0 || this.queue.some((q) => q.record));
-    }
-    this.busy = false;
-  }
-
-  enqueue(moves: Move[], ms: number) {
-    this.queue.push(...moves.map((move) => ({ move, ms, record: true })));
-    void this.pump();
-  }
-
-  /** Undo everything done or still queued: queued turns stop counting, then every turn is reversed. */
-  solve(ms: number) {
-    const all = [...this.history, ...this.queue.filter((q) => q.record).map((q) => q.move)];
-    for (const q of this.queue) q.record = false;
-    this.history = [];
-    this.queue.push(...all.reverse().map((m) => ({ move: inverse(m), ms, record: false })));
-    this.onSolvable(false);
-    void this.pump();
-  }
-
-  scramble() {
-    this.auto = false;
-    this.enqueue(randomMoves(14, this.history[this.history.length - 1]), 150);
-  }
-
-  key(face: Face, prime: boolean) {
-    this.auto = false;
-    this.enqueue([faceMove(face, prime)], 180);
-  }
-
-  look(dx: number, dy: number) {
-    this.spin = false;
+  /** Rotates the view by a drag, in radians; `ms` is the time since the last move, for the flick speed. */
+  look(dx: number, dy: number, ms = 0) {
     this.view.y += dx;
-    this.view.x = Math.max(-1, Math.min(1, this.view.x - dy));
+    this.view.x = clampPitch(this.view.x - dy);
+    if (ms > 0) {
+      const blend = Math.min(1, ms / 50);
+      this.velocity.y += (dx / ms - this.velocity.y) * blend;
+      this.velocity.x += (-dy / ms - this.velocity.x) * blend;
+    }
     this.dirty = true;
+  }
+
+  grab() {
+    this.dragging = true;
+    this.velocity = { x: 0, y: 0 };
+  }
+
+  release(idleMs: number) {
+    this.dragging = false;
+    // Held still before letting go: no flick.
+    if (idleMs > 80) this.velocity = { x: 0, y: 0 };
+    const cap = 0.012;
+    this.velocity.x = Math.max(-cap, Math.min(cap, this.velocity.x));
+    this.velocity.y = Math.max(-cap, Math.min(cap, this.velocity.y));
   }
 }
 
-export type CubeStrings = { label: string; scramble: string; solve: string; hint: string };
+const clampPitch = (x: number) => Math.max(-1, Math.min(1, x));
 
-export function CubeStage({ strings }: { strings: CubeStrings }) {
+export function CubeStage({ label }: { label: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const engine = useRef<CubeScroll | null>(null);
-  const [solvable, setSolvable] = useState(false);
 
   useEffect(() => {
-    const e = new CubeScroll(canvasRef.current!, stageRef.current!, setSolvable);
+    const e = new CubeScroll(canvasRef.current!, stageRef.current!);
     engine.current = e;
     return e.start();
   }, []);
 
-  const drag = useRef<{ x: number; y: number; id: number } | null>(null);
+  const drag = useRef<{ x: number; y: number; id: number; t: number } | null>(null);
   const onPointerDown = (e: React.PointerEvent) => {
-    drag.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    drag.current = { x: e.clientX, y: e.clientY, id: e.pointerId, t: e.timeStamp };
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    engine.current?.grab();
   };
   const onPointerMove = (e: React.PointerEvent) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
-    engine.current?.look((e.clientX - d.x) * 0.008, (e.clientY - d.y) * 0.008);
+    engine.current?.look((e.clientX - d.x) * 0.008, (e.clientY - d.y) * 0.008, Math.max(1, e.timeStamp - d.t));
     d.x = e.clientX;
     d.y = e.clientY;
+    d.t = e.timeStamp;
   };
-  const onPointerUp = () => (drag.current = null);
+  const onPointerUp = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    drag.current = null;
+    engine.current?.release(e.timeStamp - d.t);
+  };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    const face = e.key.toUpperCase() as Face;
-    if (FACES[face]) {
-      e.preventDefault();
-      engine.current?.key(face, e.shiftKey);
-    } else if (e.key.startsWith("Arrow")) {
-      e.preventDefault();
-      const step = 0.25;
-      if (e.key === "ArrowLeft") engine.current?.look(-step, 0);
-      if (e.key === "ArrowRight") engine.current?.look(step, 0);
-      if (e.key === "ArrowUp") engine.current?.look(0, -step);
-      if (e.key === "ArrowDown") engine.current?.look(0, step);
-    }
+    if (e.metaKey || e.ctrlKey || e.altKey || !e.key.startsWith("Arrow")) return;
+    e.preventDefault();
+    const step = 0.25;
+    if (e.key === "ArrowLeft") engine.current?.look(-step, 0);
+    if (e.key === "ArrowRight") engine.current?.look(step, 0);
+    if (e.key === "ArrowUp") engine.current?.look(0, -step);
+    if (e.key === "ArrowDown") engine.current?.look(0, step);
   };
 
-  const button =
-    "rounded-full border border-line px-3.5 py-1.5 font-mono text-[11px] text-soft transition-colors enabled:hover:border-fg/40 enabled:hover:text-fg disabled:opacity-40";
-
   return (
-    <div className="flex flex-col items-center gap-5">
+    <>
       <canvas ref={canvasRef} aria-hidden className="pointer-events-none fixed inset-0 -z-[5] size-full" />
       <div
         ref={stageRef}
         role="img"
-        aria-label={strings.label}
+        aria-label={label}
         tabIndex={0}
         onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="group relative flex aspect-square w-[min(100%,26rem)] cursor-grab touch-none select-none items-center justify-center rounded-xl outline-none focus-visible:ring-1 focus-visible:ring-fg/30 active:cursor-grabbing"
+        className="group relative mx-auto flex aspect-square w-[min(100%,24rem)] cursor-grab touch-pan-y select-none items-center justify-center rounded-xl outline-none focus-visible:ring-1 focus-visible:ring-fg/30 active:cursor-grabbing"
       >
         {/* Without JavaScript the cube is a still drawing; the canvas takes over once it runs. */}
-        <pre aria-hidden className={`font-mono text-[6.5px] leading-[1.15] text-soft [font-variant-ligatures:none] sm:text-[8.5px] group-data-live:invisible`}>
+        <pre aria-hidden className="font-mono text-[6.5px] leading-[1.15] text-soft [font-variant-ligatures:none] sm:text-[8.5px] group-data-live:invisible">
           {STATIC}
         </pre>
       </div>
-      <div className="flex flex-col items-center gap-3">
-        <div className="flex gap-2">
-          <button type="button" onClick={() => engine.current?.scramble()} className={button}>
-            {strings.scramble}
-          </button>
-          <button
-            type="button"
-            disabled={!solvable}
-            onClick={() => {
-              if (!engine.current) return;
-              engine.current.auto = false;
-              engine.current.solve(150);
-            }}
-            className={button}
-          >
-            {strings.solve}
-          </button>
-        </div>
-        <p className="hidden font-mono text-[10px] text-muted sm:block">{strings.hint}</p>
-      </div>
-    </div>
+    </>
   );
 }

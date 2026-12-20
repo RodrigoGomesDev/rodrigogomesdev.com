@@ -2,28 +2,17 @@
  * A 3x3 Rubik's cube drawn as text. Each frame, every sticker is projected and rasterized into a
  * character grid with a depth buffer; each face fills its stickers with its own character.
  *
- * Axes follow CSS: x to the right, y down, z towards the viewer. Every piece keeps its home
- * position and an integer rotation matrix; a turn multiplies the matrices of one layer.
+ * Axes follow CSS: x to the right, y down, z towards the viewer. The cube is always solved: every
+ * piece sits at its home position and only the view turns.
  */
 
 export type Axis = 0 | 1 | 2;
 export type Vec = [number, number, number];
 export type Mat = number[]; // 3x3, row-major
-export type Move = { axis: Axis; layer: -1 | 1; turn: 1 | -1 };
 export type Face = "F" | "B" | "R" | "L" | "U" | "D";
 
 export const COLS = 76;
 export const ROWS = 38;
-
-// Face -> axis and layer; a positive turn is clockwise when looking at that face's own side.
-export const FACES: Record<Face, { axis: Axis; layer: -1 | 1 }> = {
-  R: { axis: 0, layer: 1 },
-  L: { axis: 0, layer: -1 },
-  D: { axis: 1, layer: 1 },
-  U: { axis: 1, layer: -1 },
-  F: { axis: 2, layer: 1 },
-  B: { axis: 2, layer: -1 },
-};
 
 // One character per face, from dense to light, so every face reads as its own texture.
 export const GLYPH: Record<Face, string> = { U: "@", F: "#", R: "%", L: "*", B: "=", D: "+" };
@@ -66,32 +55,8 @@ export const apply = (m: Mat, p: Vec): Vec => [
   m[6] * p[0] + m[7] * p[1] + m[8] * p[2],
 ];
 
-export const inverse = (m: Move): Move => ({ ...m, turn: (m.turn * -1) as 1 | -1 });
-export const same = (a: Move, b: Move) => a.axis === b.axis && a.layer === b.layer;
-
-export const faceMove = (face: Face, prime = false): Move => {
-  const { axis, layer } = FACES[face];
-  return { axis, layer, turn: (prime ? -layer : layer) as 1 | -1 };
-};
-
-export function randomMoves(count: number, after?: Move): Move[] {
-  const faces = Object.keys(FACES) as Face[];
-  const out: Move[] = [];
-  let last = after;
-  while (out.length < count) {
-    const m = faceMove(faces[Math.floor(Math.random() * faces.length)], Math.random() < 0.5);
-    if (last && same(last, m)) continue;
-    out.push(m);
-    last = m;
-  }
-  return out;
-}
-
-export const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-/** Renders the cube into a COLS x ROWS string. `turning` rotates one layer by `angle`. */
-export function render(mats: Mat[], view: Mat, turning: { move: Move; angle: number } | null): string {
+/** Renders the cube, seen through `view`, into a COLS x ROWS string. */
+export function render(view: Mat): string {
   const chars = new Array<string>(COLS * ROWS).fill(" ");
   const depth = new Float32Array(COLS * ROWS).fill(-Infinity);
   const scale = 13; // columns per unit at the cube's centre
@@ -132,15 +97,8 @@ export function render(mats: Mat[], view: Mat, turning: { move: Move; angle: num
     tri(a, c, d, ch);
   };
 
-  const turnMat = turning ? rotation(turning.move.axis, turning.angle) : null;
-
-  PIECES.forEach((home, i) => {
-    let m = mats[i];
-    if (turning && turnMat) {
-      const pos = apply(m, home);
-      if (Math.round(pos[turning.move.axis]) === turning.move.layer) m = mul(turnMat, m);
-    }
-    const world = mul(view, m);
+  PIECES.forEach((home) => {
+    const world = view;
     for (const side of SIDES) {
       const outward = side.n[0] * home[0] + side.n[1] * home[1] + side.n[2] * home[2] > 0;
       // Skip sides that face away from the camera, which sits at (0, 0, dist).
