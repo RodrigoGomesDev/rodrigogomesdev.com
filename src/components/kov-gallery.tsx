@@ -5,7 +5,7 @@ import { useId, useState } from "react";
 
 type Shot = { id: string; label: string; alt: string };
 
-/** Kov screenshots inside a window frame, one tab per screenshot. */
+/** Kov screens, one tab per screen. Each image already draws its own window. */
 export function KovGallery({ shots }: { shots: Shot[] }) {
   const [active, setActive] = useState(0);
   const base = useId();
@@ -21,12 +21,7 @@ export function KovGallery({ shots }: { shots: Shot[] }) {
 
   return (
     <div className="overflow-hidden rounded-2xl border border-line bg-surface/80 backdrop-blur-sm">
-      <div className="flex items-center gap-4 border-b border-line px-4 py-2.5">
-        <div aria-hidden className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-[#333]" />
-          <span className="size-2.5 rounded-full bg-[#333]" />
-          <span className="size-2.5 rounded-full bg-[#333]" />
-        </div>
+      <div className="flex items-center border-b border-line px-3 py-2.5">
         <div role="tablist" aria-label="Kov" onKeyDown={onKeyDown} className="flex gap-1 overflow-x-auto">
           {shots.map((shot, i) => (
             <button
@@ -51,21 +46,23 @@ export function KovGallery({ shots }: { shots: Shot[] }) {
         id={`${base}-panel`}
         role="tabpanel"
         aria-labelledby={`${base}-tab-${active}`}
-        className="relative aspect-[16/10]"
+        className="p-3 sm:p-5"
       >
-        {shots.map((shot, i) => (
-          <Image
-            key={shot.id}
-            src={`/kov/${shot.id}.jpg`}
-            alt={i === active ? shot.alt : ""}
-            aria-hidden={i !== active}
-            fill
-            sizes="(min-width: 896px) 816px, 100vw"
-            className={`object-cover object-top-left transition-opacity duration-300 motion-reduce:transition-none ${
-              i === active ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        ))}
+        <div className="relative aspect-[1344/832]">
+          {shots.map((shot, i) => (
+            <Image
+              key={shot.id}
+              src={`/kov/screens/${shot.id}.png`}
+              alt={i === active ? shot.alt : ""}
+              aria-hidden={i !== active}
+              fill
+              sizes="(min-width: 896px) 816px, 100vw"
+              className={`object-contain transition-opacity duration-300 motion-reduce:transition-none ${
+                i === active ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );
