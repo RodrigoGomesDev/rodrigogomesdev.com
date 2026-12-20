@@ -72,7 +72,7 @@ export type Content = {
   };
   experience: {
     title: string;
-    /** Umbrella engagement shown above the timeline (e.g. contract work for several clients at once). */
+    /** Umbrella engagement shown above the timeline (e.g. contract work). */
     engagement?: { role: string; period: string; text: string };
     jobs: Job[];
   };
