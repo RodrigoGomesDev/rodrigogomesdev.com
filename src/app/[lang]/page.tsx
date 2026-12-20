@@ -230,7 +230,7 @@ function ProjectCard({
           className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
         />
       </SmartLink>
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-4 transition-opacity duration-500 group-data-back/slide:opacity-0 motion-reduce:transition-none sm:p-5">
         {project.kicker && (
           <p className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-(--project-accent,var(--color-muted))">{project.kicker}</p>
         )}
@@ -245,7 +245,7 @@ function ProjectCard({
         <div className="mt-4">
           <Tags items={project.stack} />
         </div>
-        <div className="mt-5 flex flex-wrap gap-4 text-sm font-medium">
+        <div className="mt-5 flex flex-wrap gap-x-3 gap-y-2 text-[13px] font-medium sm:gap-x-4 sm:text-sm">
           {page && (
             <SmartLink href={page} className="text-fg underline-offset-4 hover:underline">
               {labels.details} →
