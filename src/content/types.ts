@@ -129,7 +129,9 @@ export type Content = {
       builtTitle: string;
       features: { title: string; text: string }[];
       /** Boards of the identity guide, in public/kov/guide/<id>.jpg. */
-      identity: { title: string; text: string; open: string; boards: { id: string; label: string; alt: string }[] };
+      identity: { title: string; text: string; boards: { id: string; label: string; alt: string }[] };
+      /** Labels of the lightbox the boards open in. */
+      lightbox: { open: string; close: string; prev: string; next: string; zoom: string; hint: string; touchHint: string };
       /** Brand mockups, in public/kov/mockups/<id>.jpg. */
       mockups: { title: string; text: string; items: { id: string; alt: string }[] };
     };
