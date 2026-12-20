@@ -119,23 +119,29 @@ export type Content = {
     code: string;
     page: {
       back: string;
+      /** Headline under the logo, in Chakra Petch; its last word takes the accent. */
+      tagline: string;
       lead: string;
       origin: string;
       shotsTitle: string;
-      /** Alt text of the hero image, public/kov/overview.jpg. */
+      /** Description of the hero: the overview board's screens in perspective. */
       heroAlt: string;
-      /** Screens in public/kov/screens/<id>.png, shown as tabs. */
+      /** The app's screens (src/components/kov-boards), shown as tabs. */
       shots: { id: string; label: string; alt: string }[];
       builtTitle: string;
       features: { title: string; text: string }[];
-      /** Boards of the identity guide, in public/kov/guide/<id>.jpg. */
-      identity: { title: string; text: string; boards: { id: string; label: string; alt: string }[] };
+      soonTitle: string;
+      soon: { title: string; text: string }[];
+      /** Boards of the identity guide (src/components/kov-boards). */
+      identity: { title: string; text: string; boards: { id: string; label: string }[] };
       /** Labels of the lightbox the boards open in. */
       lightbox: { open: string; close: string; prev: string; next: string; zoom: string; hint: string; touchHint: string };
-      /** Brand mockups, in public/kov/mockups/<id>.jpg. */
-      mockups: { title: string; text: string; items: { id: string; alt: string }[] };
+      /** Brand mockups (src/components/kov-boards). */
+      mockups: { title: string; text: string; items: { id: string; label: string }[] };
     };
   };
+  /** The 404 page. */
+  notFound: { title: string; heading: string[]; text: string[]; back: string };
   skills: { title: string; groups: { name: string; items: string[] }[] };
   education: {
     title: string;

@@ -1,11 +1,10 @@
 "use client";
 
-import Image from "next/image";
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 
-type Shot = { id: string; label: string; alt: string };
+type Shot = { id: string; label: string; node: ReactNode };
 
-/** Kov screens, one tab per screen. Each image already draws its own window. */
+/** Kov screens, one tab per screen. Each screen draws its own window. */
 export function KovGallery({ shots }: { shots: Shot[] }) {
   const [active, setActive] = useState(0);
   const base = useId();
@@ -48,19 +47,17 @@ export function KovGallery({ shots }: { shots: Shot[] }) {
         aria-labelledby={`${base}-tab-${active}`}
         className="p-3 sm:p-5"
       >
-        <div className="relative aspect-[1344/832]">
+        <div className="grid grid-cols-1">
           {shots.map((shot, i) => (
-            <Image
+            <div
               key={shot.id}
-              src={`/kov/screens/${shot.id}.png`}
-              alt={i === active ? shot.alt : ""}
               aria-hidden={i !== active}
-              fill
-              sizes="(min-width: 896px) 816px, 100vw"
-              className={`object-contain transition-opacity duration-300 motion-reduce:transition-none ${
-                i === active ? "opacity-100" : "opacity-0"
+              className={`[grid-area:1/1] transition-opacity duration-300 motion-reduce:transition-none ${
+                i === active ? "opacity-100" : "pointer-events-none opacity-0"
               }`}
-            />
+            >
+              {shot.node}
+            </div>
           ))}
         </div>
       </div>

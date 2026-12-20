@@ -1,16 +1,15 @@
 "use client";
 
-import Image from "next/image";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 /*
- * A lightbox for pictures on the page. A picture grows out of the spot it sits in to fill the
- * screen; there it zooms (click, pinch, ctrl + wheel, + and -) and pans (drag, wheel), and the
- * arrows or a swipe move to the next one. Closing shrinks it back into place. Without JavaScript
- * each picture is a plain link to its file.
+ * A lightbox for boards on the page (any node drawn at a fixed aspect ratio). A board grows out of
+ * the spot it sits in to fill the screen; there it zooms (click, pinch, ctrl + wheel, + and -) and
+ * pans (drag, wheel), and the arrows or a swipe move to the next one. Closing shrinks it back.
  */
 
-export type LightboxItem = { id: string; src: string; width: number; height: number; alt: string; label?: string };
+/** `width` and `height` are the board's design size; the lightbox shows a copy of the thumbnail's board. */
+export type LightboxItem = { id: string; width: number; height: number; label: string };
 export type LightboxStrings = { open: string; close: string; prev: string; next: string; zoom: string; hint: string; touchHint: string };
 
 const EVENT = "lightbox:open";
@@ -21,63 +20,56 @@ const CLICK_ZOOM = 2.2;
 const MAX_ZOOM = 4;
 
 const thumbOf = (group: string, index: number) =>
-  document.querySelector<HTMLImageElement>(`[data-lightbox="${group}:${index}"] img`);
+  document.querySelector<HTMLElement>(`[data-lightbox="${group}:${index}"]`);
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** A picture that opens in the lightbox of its group. */
+/** A board that opens in the lightbox of its group. */
 export function LightboxThumb({
   group,
   index,
   item,
-  sizes,
   title,
-  priority,
+  children,
 }: {
   group: string;
   index: number;
   item: LightboxItem;
-  sizes: string;
   title: string;
-  priority?: boolean;
+  /** The board, scaled to the width it is given. */
+  children: ReactNode;
 }) {
   return (
     <figure className="break-inside-avoid">
-      <a
-        href={item.src}
-        title={title}
+      <div
         data-lightbox={`${group}:${index}`}
-        onClick={(e) => {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-          e.preventDefault();
-          window.dispatchEvent(new CustomEvent<OpenDetail>(EVENT, { detail: { group, index } }));
-        }}
-        className="group block cursor-zoom-in overflow-hidden rounded-xl border border-line transition-colors hover:border-fg/30"
+        className="group relative overflow-hidden rounded-xl border border-line transition-colors hover:border-fg/30"
       >
-        <Image
-          src={item.src}
-          alt={item.alt}
-          width={item.width}
-          height={item.height}
-          sizes={sizes}
-          priority={priority}
-          className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transition-none"
+        <div data-lightbox-board className="transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transition-none">
+          {children}
+        </div>
+        <button
+          type="button"
+          aria-label={`${title}: ${item.label}`}
+          title={title}
+          onClick={() => window.dispatchEvent(new CustomEvent<OpenDetail>(EVENT, { detail: { group, index } }))}
+          className="absolute inset-0 cursor-zoom-in rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A56BE0] focus-visible:ring-inset"
         />
-      </a>
-      {item.label && <figcaption className="mt-2.5 font-mono text-[11px] text-muted">{item.label}</figcaption>}
+      </div>
+      <figcaption className="mt-2.5 font-mono text-[11px] text-muted">{item.label}</figcaption>
     </figure>
   );
 }
 
-type Shown = { index: number; placeholder: string; entry: "open" | "next" | "prev" };
+type Shown = { index: number; entry: "open" | "next" | "prev" };
 
 export function Lightbox({ group, items, strings }: { group: string; items: LightboxItem[]; strings: LightboxStrings }) {
   const [shown, setShown] = useState<Shown | null>(null);
 
   const backdrop = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
-  const full = useRef<HTMLImageElement>(null);
   const chrome = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDivElement>(null);
 
@@ -93,10 +85,9 @@ export function Lightbox({ group, items, strings }: { group: string; items: Ligh
 
   const show = useCallback(
     (i: number, entry: Shown["entry"]) => {
-      const thumb = thumbOf(group, i);
-      setShown({ index: i, placeholder: thumb?.currentSrc ?? "", entry });
+      setShown({ index: i, entry });
     },
-    [group],
+    [],
   );
 
   useEffect(() => {
@@ -138,18 +129,12 @@ export function Lightbox({ group, items, strings }: { group: string; items: Ligh
     v.ty = axis(f.top, f.height, window.innerHeight, v.ty);
   }, []);
 
-  const maxZoom = useCallback(() => {
-    const natural = full.current?.naturalWidth || 0;
-    const native = natural / (window.devicePixelRatio || 1) / (fit.current.width || 1);
-    return Math.min(MAX_ZOOM, Math.max(CLICK_ZOOM, native * 1.5));
-  }, []);
-
   /** Zooms to `s`, keeping the screen point (px, py) still. */
   const zoomTo = useCallback(
     (s: number, px: number, py: number, animate: boolean) => {
       const v = view.current;
       const f = fit.current;
-      const next = Math.min(maxZoom(), Math.max(1, s));
+      const next = Math.min(MAX_ZOOM, Math.max(1, s));
       const lx = (px - f.left - v.tx) / v.s;
       const ly = (py - f.top - v.ty) / v.s;
       v.tx = px - f.left - lx * next;
@@ -158,7 +143,7 @@ export function Lightbox({ group, items, strings }: { group: string; items: Ligh
       clamp();
       apply(animate);
     },
-    [apply, clamp, maxZoom],
+    [apply, clamp],
   );
 
   /** Fits the picture to the screen, leaving room for the bar above and the hint below. */
@@ -187,8 +172,9 @@ export function Lightbox({ group, items, strings }: { group: string; items: Ligh
     view.current = { s: 1, tx: 0, ty: 0 };
     layout();
     apply(false);
-    const img = full.current;
-    if (img) img.style.opacity = img.complete && img.naturalWidth ? "1" : "0";
+    // The board is static markup: show a copy of the one on the page.
+    const board = thumbOf(group, shown.index)?.querySelector("[data-lightbox-board]")?.firstElementChild;
+    content.current?.replaceChildren(...(board ? [board.cloneNode(true)] : []));
 
     if (reducedMotion()) return;
     const f = fit.current;
@@ -399,7 +385,7 @@ export function Lightbox({ group, items, strings }: { group: string; items: Ligh
     "pointer-events-auto flex size-10 items-center justify-center rounded-full border border-white/10 bg-black/40 text-white/80 backdrop-blur-md transition-colors hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/50";
 
   return (
-    <div ref={dialog} role="dialog" aria-modal="true" aria-label={item.label ?? item.alt} className="fixed inset-0 z-[60] touch-none select-none">
+    <div ref={dialog} role="dialog" aria-modal="true" aria-label={item.label} className="fixed inset-0 z-[60] touch-none select-none">
       <div ref={backdrop} onClick={close} className="absolute inset-0 bg-[#050505]/92 backdrop-blur-md" />
 
       <div
@@ -410,21 +396,7 @@ export function Lightbox({ group, items, strings }: { group: string; items: Ligh
         onPointerCancel={onPointerUp}
         className="absolute origin-top-left overflow-hidden rounded-2xl shadow-[0_30px_120px_rgba(0,0,0,0.6)]"
       >
-        {/* The thumbnail already loaded, shown while the full file arrives. */}
-        {shown.placeholder && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={shown.placeholder} alt="" aria-hidden draggable={false} className="absolute inset-0 size-full" />
-        )}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          key={item.src}
-          ref={full}
-          src={item.src}
-          alt={item.alt}
-          draggable={false}
-          onLoad={(e) => (e.currentTarget.style.opacity = "1")}
-          className="absolute inset-0 size-full transition-opacity duration-300"
-        />
+        <div ref={content} className="pointer-events-none" />
       </div>
 
       <div ref={chrome} className="pointer-events-none absolute inset-0">
@@ -433,7 +405,7 @@ export function Lightbox({ group, items, strings }: { group: string; items: Ligh
             <span className="text-white/40">
               {String(shown.index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
             </span>
-            {item.label && <span className="ml-3">{item.label}</span>}
+            <span className="ml-3">{item.label}</span>
           </p>
           <div className="flex gap-2">
             <button

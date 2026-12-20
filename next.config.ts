@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  experimental: { inlineCss: true },
+  experimental: { inlineCss: true, globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Inter, JetBrains_Mono } from "next/font/google";
 import { getContent, hasLocale, locales, siteUrl } from "@/content";
 import { DotField } from "@/components/dot-field";
+import { fontVariables } from "../fonts";
 import "../globals.css";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -42,7 +39,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!hasLocale(lang)) notFound();
 
   return (
-    <html lang={lang === "pt" ? "pt-BR" : "en"} data-scroll-behavior="smooth" className={`${inter.variable} ${jetbrains.variable} antialiased`}>
+    <html lang={lang === "pt" ? "pt-BR" : "en"} data-scroll-behavior="smooth" className={`${fontVariables} antialiased`}>
       <body>
         <DotField />
         {children}
