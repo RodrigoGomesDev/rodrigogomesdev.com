@@ -9,6 +9,7 @@ import { Suspense } from "react";
 import { ButtonLink, DownloadCv, Section, SmartLink, Tags } from "@/components/ui";
 import { CubeStage } from "@/components/cube-scroll";
 import { KovSection } from "@/components/kov-section";
+import { ProjectCarousel } from "@/components/project-carousel";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -61,11 +62,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Suspense>
           <Section id="projects" title={c.projects.title} to={o.projects.title}>
             <p className="-mt-4 mb-10 max-w-2xl leading-relaxed text-soft">{c.projects.intro}</p>
-            <ul className={`grid gap-6 ${c.projects.items.length > 1 ? "sm:grid-cols-2" : ""}`}>
-              {c.projects.items.map((project) => (
-                <ProjectCard key={project.slug} lang={lang} project={project} labels={c.projects} />
-              ))}
-            </ul>
+            <ProjectCarousel
+              labels={c.projects.carousel}
+              slides={c.projects.items.map((project) => ({
+                id: project.slug,
+                label: project.name,
+                node: <ProjectCard lang={lang} project={project} labels={c.projects} />,
+              }))}
+            />
           </Section>
         </Suspense>
 
@@ -213,31 +217,20 @@ function ProjectCard({
   const main = page ?? project.demoUrl;
 
   return (
-    <li
-      className={`group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface/80 backdrop-blur-sm transition-colors hover:border-[#333] ${
-        project.featured ? "sm:col-span-2 md:flex-row" : ""
-      }`}
+    <article
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_50px_-20px_rgb(0_0_0/.8)] transition-colors hover:border-[#333]"
       style={project.accent ? ({ "--project-accent": project.accent } as React.CSSProperties) : undefined}
     >
-      <SmartLink
-        href={main}
-        tabIndex={-1}
-        aria-hidden
-        className={`relative block aspect-[16/10] overflow-hidden border-b border-line ${
-          project.featured ? "md:aspect-auto md:min-h-80 md:w-[55%] md:shrink-0 md:border-r md:border-b-0" : ""
-        }`}
-      >
+      <SmartLink href={main} tabIndex={-1} aria-hidden className="relative block aspect-[2/1] overflow-hidden border-b border-line">
         <Image
           src={`/projects/${project.slug}.jpg`}
           alt=""
           fill
-          sizes={project.featured ? "(min-width: 768px) 475px, (min-width: 640px) 860px, 100vw" : "(min-width: 640px) 430px, 100vw"}
-          className={`object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none ${
-            project.featured ? "object-left-top" : "object-top"
-          }`}
+          sizes="(min-width: 640px) 464px, 78vw"
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
         />
       </SmartLink>
-      <div className={`flex flex-1 flex-col p-5 ${project.featured ? "md:p-7" : ""}`}>
+      <div className="flex flex-1 flex-col p-5">
         {project.kicker && (
           <p className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-(--project-accent,var(--color-muted))">{project.kicker}</p>
         )}
@@ -246,7 +239,9 @@ function ProjectCard({
             {project.name}
           </SmartLink>
         </h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-soft">{project.description}</p>
+        <div className="mt-2 flex-1">
+          <p className="line-clamp-3 text-sm leading-relaxed text-soft">{project.description}</p>
+        </div>
         <div className="mt-4">
           <Tags items={project.stack} />
         </div>
@@ -264,7 +259,7 @@ function ProjectCard({
           </a>
         </div>
       </div>
-    </li>
+    </article>
   );
 }
 

@@ -105,6 +105,7 @@ export const pt: Content = {
     demo: "Abrir demo",
     code: "Código",
     details: "Detalhes",
+    carousel: { label: "Projetos", prev: "Projeto anterior", next: "Próximo projeto", show: "Mostrar" },
     items: [
       {
         name: "clima-capitais",
