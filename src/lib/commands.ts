@@ -21,7 +21,7 @@ export type Command = {
 export function getCommands(lang: Locale): Command[] {
   const c = getContent(lang);
   const p = c.palette;
-  const sections = ["experience", "projects", "kov", "skills", "education", "contact"] as const;
+  const sections = ["experience", "projects", "skills", "education", "contact"] as const;
   const email = links.email.replace(/^mailto:/, "");
 
   return [
@@ -31,6 +31,13 @@ export function getCommands(lang: Locale): Command[] {
       label: `${p.goTo} ${c.nav[id]}`,
       action: { type: "section", id },
     })),
+    {
+      id: "project-kov",
+      group: "projects",
+      label: `${p.openProject} ${c.kov.title}`,
+      keywords: c.kov.stack.join(" "),
+      action: { type: "link", href: `/${lang}/kov` },
+    },
     ...c.projects.items.map((project): Command => ({
       id: `project-${project.slug}`,
       group: "projects",

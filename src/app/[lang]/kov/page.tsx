@@ -98,7 +98,7 @@ export default async function KovPage({ params }: PageProps<"/[lang]/kov">) {
 
       <main className="mx-auto max-w-4xl px-5" style={{ "--project-accent": k.accent } as React.CSSProperties}>
         <section className="py-16 md:py-20">
-          <Link href={`/${lang}#kov`} className="font-mono text-xs text-muted transition-colors hover:text-fg">
+          <Link href={`/${lang}#projects`} className="font-mono text-xs text-muted transition-colors hover:text-fg">
             ← <Scramble to={o.page.back}>{p.back}</Scramble>
           </Link>
           <p className={`mt-8 ${LABEL}`}>

@@ -8,7 +8,7 @@ import { ActivityGraph } from "@/components/activity-graph";
 import { Suspense } from "react";
 import { ButtonLink, DownloadCv, Section, SmartLink, Tags } from "@/components/ui";
 import { CubeStage } from "@/components/cube-scroll";
-import { KovSection } from "@/components/kov-section";
+import { KovCard } from "@/components/kov-section";
 import { ProjectCarousel } from "@/components/project-carousel";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -73,17 +73,16 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <p className="-mt-4 mb-10 max-w-2xl leading-relaxed text-soft">{c.projects.intro}</p>
             <ProjectCarousel
               labels={c.projects.carousel}
-              slides={c.projects.items.map((project) => ({
-                id: project.slug,
-                label: project.name,
-                node: <ProjectCard lang={lang} project={project} labels={c.projects} />,
-              }))}
+              slides={[
+                { id: "kov", label: c.kov.title, node: <KovCard lang={lang} k={c.kov} /> },
+                ...c.projects.items.map((project) => ({
+                  id: project.slug,
+                  label: project.name,
+                  node: <ProjectCard lang={lang} project={project} labels={c.projects} />,
+                })),
+              ]}
             />
           </Section>
-        </Suspense>
-
-        <Suspense>
-          <KovSection lang={lang} k={c.kov} to={o.kov.title} />
         </Suspense>
 
         <Suspense>

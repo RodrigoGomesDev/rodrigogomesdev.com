@@ -62,7 +62,7 @@ export type Project = {
 
 export type Content = {
   meta: { title: string; description: string };
-  nav: { experience: string; projects: string; kov: string; skills: string; education: string; contact: string };
+  nav: { experience: string; projects: string; skills: string; education: string; contact: string };
   switchLanguage: { label: string; href: string };
   hero: {
     role: string;
