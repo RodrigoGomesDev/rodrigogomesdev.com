@@ -4,7 +4,7 @@ import { CommandPalette } from "./command-palette";
 import { LanguageSwitch } from "./language-switch";
 import { Scramble } from "./scramble";
 
-const sections = ["experience", "projects", "kov", "skills", "education", "contact"] as const;
+const sections = ["experience", "projects", "skills", "education", "contact"] as const;
 
 /** Sticky header shared by every page. Off the home page, section links point back to it. */
 export function SiteHeader({ lang, home = true, switchHref }: { lang: Locale; home?: boolean; switchHref?: string }) {

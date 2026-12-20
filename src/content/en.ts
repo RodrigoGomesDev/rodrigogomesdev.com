@@ -9,7 +9,6 @@ export const en: Content = {
   nav: {
     experience: "Experience",
     projects: "Projects",
-    kov: "Kov",
     skills: "Skills",
     education: "Education",
     contact: "Contact",
@@ -119,7 +118,7 @@ export const en: Content = {
   projects: {
     title: "Projects",
     intro:
-      "Personal projects built from scratch to understand how the tools I use every day work inside. Each one has a live demo you can open right now.",
+      "Personal projects. The main one is Kov, the IDE I use every day. I built the others from scratch to understand how the tools I use work inside, and each one has a live demo.",
     demo: "Live demo",
     code: "Code",
     details: "Details",
