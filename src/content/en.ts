@@ -20,7 +20,7 @@ export const en: Content = {
     location: "São Paulo, Brazil",
     summary: [
       "I apply AI to data: getting structured data out of messy sources, answering questions about a database in plain language, and measuring the quality and cost of LLM pipelines.",
-      "My background is data engineering and full-stack development with TypeScript, Python, Node.js, React and PostgreSQL. On one of my contracts, as a Data Engineer, I added LLMs and web search to company matching.",
+      "My background is data engineering and full-stack development with TypeScript, Python, Node.js, React and PostgreSQL. As a Data Engineer, I added LLMs and web search to company matching.",
     ],
     cta: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
   },
@@ -29,7 +29,7 @@ export const en: Content = {
     engagement: {
       role: "Software and Data Engineer · Contractor",
       period: "May 2023 – Present",
-      text: "Since 2023 I have worked as an independent contractor, sometimes on more than one contract at a time. Below, each client with the length of the contract.",
+      text: "Since 2023 I have worked as an independent contractor. Below, each client with the length of the contract.",
     },
     jobs: [
       {

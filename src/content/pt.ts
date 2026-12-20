@@ -20,7 +20,7 @@ export const pt: Content = {
     location: "São Paulo, Brasil",
     summary: [
       "Aplico IA a dados: extraio dados estruturados de fontes desorganizadas, respondo perguntas sobre bancos de dados em linguagem natural e meço a qualidade e o custo de pipelines com LLMs.",
-      "Minha base é engenharia de dados e desenvolvimento full stack com TypeScript, Python, Node.js, React e PostgreSQL. Num dos meus contratos PJ, como Engenheiro de Dados, integrei LLMs e busca na web à reconciliação de empresas.",
+      "Minha base é engenharia de dados e desenvolvimento full stack com TypeScript, Python, Node.js, React e PostgreSQL. Como Engenheiro de Dados, integrei LLMs e busca na web à reconciliação de empresas.",
     ],
     cta: { email: "E-mail", linkedin: "LinkedIn", github: "GitHub" },
   },
@@ -29,7 +29,7 @@ export const pt: Content = {
     engagement: {
       role: "Engenheiro de Software e Dados · PJ",
       period: "mai 2023 – atual",
-      text: "Desde 2023 atendo empresas como PJ, às vezes com mais de um contrato ao mesmo tempo. Abaixo, cada cliente com o período do contrato.",
+      text: "Desde 2023 trabalho como PJ. Abaixo, cada cliente com o período do contrato.",
     },
     jobs: [
       {
