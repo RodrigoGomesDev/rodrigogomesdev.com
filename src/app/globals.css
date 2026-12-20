@@ -3,6 +3,7 @@
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-brand: var(--font-chakra), ui-sans-serif, sans-serif;
   --color-bg: #070707;
   --color-surface: #0f0f0f;
   --color-line: #1f1f1f;
@@ -62,3 +63,96 @@ body::after {
   }
 }
 
+
+/*
+ * Kov's design boards (src/components/kov-boards). Each is drawn at a fixed design size in
+ * var(--u), one design pixel, worked out from the width of its frame. Inside a board the
+ * browser's own defaults apply, not Tailwind's reset, as in the canvas they were drawn in.
+ */
+@property --u {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.kb-frame {
+  container-type: inline-size;
+}
+
+.kb {
+  --u: calc(100cqw / var(--kb-w));
+  position: relative;
+  overflow: hidden;
+  font-size: calc(16 * var(--u));
+  line-height: normal;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-align: left;
+  color: #dcd5f6;
+}
+
+.kb,
+.kb * {
+  box-sizing: content-box;
+}
+
+.kb :where(svg, img) {
+  display: inline;
+  vertical-align: baseline;
+  max-width: none;
+}
+
+.kb :where(h3, h4, strong, b, th) {
+  font-weight: bold;
+}
+
+.kb :where(ul) {
+  list-style: disc;
+}
+
+.kb-t {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: clip;
+}
+
+.kb-t th,
+.kb-t td {
+  border-bottom: calc(1 * var(--u)) solid #1e1b26;
+  padding: 0 calc(12 * var(--u));
+  height: calc(34 * var(--u));
+  text-align: left;
+}
+
+.kb-t tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* The 404 page's pterodactyl bobs over its shadow. */
+.ptero-float {
+  animation: ptero-float 2.8s ease-in-out infinite;
+}
+
+.ptero-shadow {
+  animation: ptero-shadow 2.8s ease-in-out infinite;
+}
+
+@keyframes ptero-float {
+  50% {
+    transform: translateY(-18px) rotate(-2deg);
+  }
+}
+
+@keyframes ptero-shadow {
+  50% {
+    transform: scaleX(0.78);
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ptero-float,
+  .ptero-shadow {
+    animation: none;
+  }
+}
