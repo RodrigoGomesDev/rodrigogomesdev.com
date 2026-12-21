@@ -131,7 +131,7 @@ export const pt: Content = {
         accent: "#E8590C",
         featured: true,
         description:
-          "Uma página pública que mostra, ao vivo, o que estou construindo no GitHub: commits, pull requests, execuções de CI e deploys de todos os meus projetos públicos, num feed só. Um botão reproduz o dia inteiro em 60 segundos, com uma faixa por repositório. Coletor em TypeScript no GitHub Actions, front-end em React, sem servidor próprio.",
+          "Uma página pública que mostra, ao vivo, o que estou construindo no GitHub: commits, pull requests, execuções de CI e deploys de todos os meus projetos públicos, num feed só. Tem cara de quadro de fichas de controle de tráfego aéreo, e um botão reproduz o dia inteiro em 60 segundos, imprimindo as fichas na baia de cada repositório. Coletor em TypeScript no GitHub Actions, front-end em React, sem servidor próprio.",
         stack: ["TypeScript", "React", "GitHub GraphQL", "GitHub Actions", "Vite", "Vitest"],
         demoUrl: "https://rodrigogomesdev.github.io/workbench/",
         codeUrl: "https://github.com/RodrigoGomesDev/workbench",
@@ -144,8 +144,8 @@ export const pt: Content = {
             { value: "0", label: "servidores próprios" },
           ],
           what: [
-            "O workbench junta num feed só o que acontece nos meus repositórios públicos: commits que chegam na branch principal, pull requests abertos e mergeados, execuções do GitHub Actions e deploys. A faixa \"Agora\" mostra o que está rodando neste momento, e um sinal no topo diz se o feed está em dia.",
-            "O \"Replay do dia\" transforma 24 horas de trabalho numa animação de 60 segundos: cada repositório ganha uma faixa, e commits, PRs, builds e deploys aparecem na hora em que aconteceram, no horário de São Paulo. Dá para escolher qualquer um dos últimos 8 dias; o replay de hoje para no horário atual. A página tem versão em português e em inglês.",
+            "O workbench junta num feed só o que acontece nos meus repositórios públicos: commits que chegam na branch principal, pull requests abertos e mergeados, execuções do GitHub Actions e deploys. Cada evento é uma ficha de progresso de voo, com a cor do tipo e uma sigla de 4 letras por repositório; o status é uma marca de lápis de cera, e um pequeno radar no topo gira enquanto o feed está em dia e para quando ele atrasa. O painel \"Agora\" separa o que está na fila, rodando e concluído.",
+            "O \"Replay do dia\" transforma 24 horas de trabalho numa animação de 60 segundos: cada repositório ganha uma baia, e as fichas de commits, PRs, builds e deploys são impressas nela na hora em que aconteceram, no horário de São Paulo. Dá para escolher qualquer um dos últimos 8 dias; o replay de hoje para no horário atual. A página tem versão em português e em inglês.",
           ],
           howIntro:
             "Um coletor roda no GitHub Actions a cada 10 minutos e publica um JSON; a página carrega esse JSON e completa com a API pública de eventos enquanto a próxima coleta não chega.",
@@ -182,7 +182,7 @@ export const pt: Content = {
               name: "Replay",
               file: "replay.ts",
               output: "60s",
-              text: "O dia escolhido vira faixas por repositório, na ordem da primeira atividade, com cada evento posicionado pelo minuto no horário de São Paulo. Durante a animação, uma busca binária acha quantos eventos já devem aparecer em cada quadro, e builds e deploys são desenhados como barras do início ao fim.",
+              text: "O dia escolhido vira uma baia por repositório, na ordem da primeira atividade, com cada evento posicionado pelo minuto no horário de São Paulo. Durante a animação, uma busca binária acha quantas fichas já devem ter sido impressas em cada quadro; um build mostra a marca de \"rodando\" até o replay passar do fim dele, e uma régua de 24 horas mostra o movimento do dia e salta para onde você clicar.",
             },
           ],
           decisions: [
@@ -196,7 +196,7 @@ export const pt: Content = {
             },
             {
               title: "Um modelo de evento para tudo",
-              text: "Commits, PRs, execuções de CI e deploys viram o mesmo tipo LabEvent. O feed, a faixa \"Agora\", o registro com filtros e o replay leem o mesmo array, e o código compartilhado entre coletor e página não pode importar nada do Node (regra no ESLint).",
+              text: "Commits, PRs, execuções de CI e deploys viram o mesmo tipo LabEvent. O feed, o painel \"Agora\", o registro com filtros e o replay leem o mesmo array, e o código compartilhado entre coletor e página não pode importar nada do Node (regra no ESLint).",
             },
             {
               title: "O dia é o de São Paulo",
@@ -213,7 +213,7 @@ export const pt: Content = {
           ],
           testing: {
             stats: [
-              { value: "29", label: "testes (Vitest)" },
+              { value: "39", label: "testes (Vitest)" },
               { value: "0", label: "chamadas reais à API nos testes" },
             ],
             text: "Os testes usam respostas reais da API gravadas como fixtures:",
@@ -221,7 +221,8 @@ export const pt: Content = {
               "normalização de commits, PRs, deploys e execuções do Actions, incluindo autoria, commits de merge e execuções do próprio coletor;",
               "a coleta inteira com fetch simulado: um feed ordenado com todos os tipos de evento, um repositório que não resolve e um repositório sem Actions (404);",
               "contas de dia e minuto no horário de São Paulo, perto da meia-noite;",
-              "o replay: ordem das faixas, barras cortadas na meia-noite, quantos eventos aparecem em cada ponto da animação e os números do dia;",
+              "o replay: ordem das baias, execuções cortadas na meia-noite, quantas fichas aparecem em cada ponto da animação, o status durante uma execução e os números do dia;",
+              "as marcas de lápis: cada status tem a sua, o mesmo evento gera sempre o mesmo traço e todo traço cabe na caixa; e as siglas, únicas para cada repositório;",
               "a junção ao vivo: só repositórios da lista, só eventos mais novos que o feed, sem duplicatas, e os dois formatos de PR mergeado da API de eventos.",
             ],
           },
