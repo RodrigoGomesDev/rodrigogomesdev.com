@@ -940,6 +940,7 @@ WHERE genre = 'Drama';`,
     summary: "Resumo",
     portfolio: "Portfólio",
     stack: "Tecnologias",
+    skills: "Habilidades",
   },
   palette: {
     open: "Abrir paleta de comandos",
