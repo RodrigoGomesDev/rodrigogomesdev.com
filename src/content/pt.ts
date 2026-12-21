@@ -235,6 +235,109 @@ export const pt: Content = {
         },
       },
       {
+        name: "twinboard",
+        slug: "twinboard",
+        kicker: "Offline-first e CRDT",
+        accent: "#EF476F",
+        featured: true,
+        description: "Um quadro no estilo Trello que continua funcionando sem internet. Cada mudança fica salva primeiro no navegador, e a sincronização usa um CRDT escrito do zero, sem biblioteca. Uma tela mostra dois aparelhos que editaram o mesmo quadro offline voltando a se conectar, uma mudança por vez, com cada conflito explicado numa frase. TypeScript, React e IndexedDB, em português e inglês.",
+        stack: ["TypeScript", "React", "IndexedDB", "CRDT", "Vite", "Vitest", "Playwright"],
+        demoUrl: "https://rodrigogomesdev.github.io/twinboard/",
+        codeUrl: "https://github.com/RodrigoGomesDev/twinboard",
+        page: {
+          lead: "Um quadro que funciona offline, e uma tela para ver dois aparelhos chegarem ao mesmo quadro, regra por regra.",
+          facts: [
+            { value: "0", label: "dependências no pacote do merge" },
+            { value: "6", label: "regras de merge, uma por tipo de dado" },
+            { value: "1.000", label: "históricos aleatórios por teste de propriedade" },
+            { value: "95", label: "testes, 9 deles no navegador" },
+          ],
+          what: [
+            "O twinboard é um quadro de equipe: listas, cards, etiquetas, membros, pontos e comentários. Dá para criar cards e listas, arrastar entre listas ou mover pelo teclado, e abrir um card para editar. Cada edição é uma operação gravada no IndexedDB, então o quadro funciona sem internet e volta igual depois de recarregar.",
+            "A tela Dois aparelhos mostra o mesmo quadro num notebook e num celular que ficaram offline e foram editados separados, em parte nos mesmos cards. Ao colocar os dois online, as dez mudanças passam uma por vez: o painel diz o que cada uma fez e, em cada conflito, qual venceu e por quê. Os dois terminam com o mesmo quadro, e enquanto estão separados dá para editar qualquer um e criar os próprios conflitos.",
+          ],
+          howIntro: "Toda edição vira uma operação com relógio, e o quadro na tela é uma função pura das operações que o aparelho tem: quem tem as mesmas operações vê o mesmo quadro, em qualquer ordem de chegada.",
+          diagram: {
+            input: "edição",
+            label: "Pipeline: uma edição vira uma operação com relógio lógico híbrido, entra no log do IndexedDB, o quadro é calculado do log por um fold puro, e na reconexão cada lado recebe só o que falta, com a regra que decidiu cada conflito.",
+          },
+          pipeline: [
+            {
+              name: "Carimbar",
+              file: "hlc.ts",
+              output: "operação",
+              text: "Cada edição vira uma operação com id, aparelho e um relógio lógico híbrido: hora, um contador e o id do aparelho. O relógio nunca anda para trás, mesmo se o relógio do sistema voltar, e desempata do mesmo jeito em qualquer aparelho.",
+            },
+            {
+              name: "Gravar",
+              file: "store.ts",
+              output: "IndexedDB",
+              text: "A operação entra num log no IndexedDB antes de qualquer outra coisa. Nada espera um servidor, e recarregar a página reconstrói o quadro a partir do log. O contador de mudanças salvas só anda depois que a gravação termina.",
+            },
+            {
+              name: "Calcular",
+              file: "fold.ts",
+              output: "quadro",
+              text: "O estado é um fold puro sobre as operações: registros por campo (o último a escrever vence), um registro de posição por card, etiquetas num conjunto em que adicionar vence, comentários numa lista que só cresce e exclusão como tombstone. A ordem dentro da lista usa chaves fracionárias com o id do aparelho no fim.",
+            },
+            {
+              name: "Reconectar",
+              file: "merge.ts",
+              output: "transferências",
+              text: "Cada aparelho guarda um vetor de versões e manda só as operações que o outro não tem, em ordem de relógio. Cada passo da tela é o fold das operações que já chegaram, então voltar um passo custa o mesmo que avançar.",
+            },
+            {
+              name: "Explicar",
+              file: "explain.ts",
+              output: "regra",
+              text: "Para cada operação que chega, explain() procura as operações do outro lado feitas enquanto estavam separados e diz qual regra decidiu e quem venceu. A interface transforma isso em frases sem jargão, em português e em inglês.",
+            },
+          ],
+          decisions: [
+            {
+              title: "CRDT próprio, sem biblioteca",
+              text: "Yjs ou Automerge resolveriam a sincronização, mas escondem justamente a parte que o projeto quer mostrar. O pacote do merge não tem dependências em tempo de execução (o CI verifica) e roda igual no navegador, num worker e no Node, incluindo o SHA-256 do hash de estado.",
+            },
+            {
+              title: "Uma regra por tipo de dado",
+              text: "Título e pontos são registros por campo, a posição é um registro só, etiquetas são um conjunto em que adicionar vence, comentários só crescem e excluir vence edições. Editar o título num aparelho e os pontos no outro nunca é conflito, e um card movido para duas listas ao mesmo tempo nunca aparece duplicado.",
+            },
+            {
+              title: "Posição como um registro único",
+              text: "Coluna e chave de ordem ficam num único registro, como no artigo de Martin Kleppmann sobre mover elementos em CRDTs de lista: dois movimentos simultâneos escolhem um vencedor, em vez de deixar o card em duas listas.",
+            },
+            {
+              title: "Estado como função do log",
+              text: "Não existe estado mutável fora do log. Isso torna possíveis os testes de propriedade (qualquer ordem de entrega tem de dar o mesmo hash) e deixa a tela de dois aparelhos voltar e avançar sem desfazer nada.",
+            },
+            {
+              title: "O produto primeiro, o mecanismo depois",
+              text: "A primeira versão abria numa demonstração técnica do merge. A página inicial virou o quadro, os dois aparelhos ganharam uma tela própria com frases simples, e relógios, operações e hashes ficaram na página Como sincroniza.",
+            },
+          ],
+          testing: {
+            stats: [
+              { value: "86", label: "testes unitários e de propriedade (Vitest)" },
+              { value: "9", label: "testes no navegador (Playwright)" },
+            ],
+            text: "O CI roda lint, tipos, testes, build e os testes no navegador em todo push e pull request:",
+            items: [
+              "convergência: aparelhos fazem edições e sincronizações parciais aleatórias, e toda entrega embaralhada e duplicada precisa dar o mesmo hash SHA-256 de estado (1.000 casos); um card nunca fica em duas listas;",
+              "chaves de ordem: sempre existe uma chave entre duas vizinhas, e dois aparelhos inserindo no mesmo lugar recebem chaves diferentes;",
+              "o cenário dos dois aparelhos: as dez transferências em ordem de relógio, as regras de cada conflito e os dois quadros iguais no fim;",
+              "SHA-256 contra os vetores de teste do padrão FIPS 180-4;",
+              "no navegador: um card novo, um movimento pelo teclado e uma renomeação continuam lá depois de recarregar; os dois aparelhos terminam com quadros idênticos; a troca de idioma é lembrada.",
+            ],
+          },
+          limitations: [
+            "Ainda não sincroniza entre aparelhos de verdade: o notebook e o celular da tela de dois aparelhos vivem na mesma página, com uma conexão simulada. A próxima etapa é um servidor pequeno que guarda e repassa as operações.",
+            "A posição do card segue a regra do último a escrever: quando duas pessoas movem o mesmo card ao mesmo tempo, um dos movimentos é descartado, de propósito, para o card nunca duplicar.",
+            "Os números dos cards (TB-n) são escolhidos localmente, então duas cópias offline podem criar dois cards com o mesmo número. Os cards continuam distintos; só o rótulo se repete.",
+            "Sem contas: um espaço de trabalho só, salvo no navegador.",
+          ],
+        },
+      },
+      {
         name: "clima-capitais",
         slug: "clima-capitais",
         kicker: "Engenharia de dados",
