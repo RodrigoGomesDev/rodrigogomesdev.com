@@ -131,7 +131,7 @@ export const pt: Content = {
         accent: "#E8590C",
         featured: true,
         description:
-          "Uma página pública que mostra, ao vivo, o que estou construindo no GitHub: commits, pull requests, execuções de CI e deploys de todos os meus projetos públicos, num feed só. Um botão reproduz o dia inteiro em 60 segundos, com uma faixa por repositório. Coletor em TypeScript no GitHub Actions, front-end em React, sem servidor próprio.",
+          "Uma página pública que mostra, ao vivo, o que estou construindo no GitHub: commits, pull requests, execuções de CI e deploys de todos os meus projetos públicos. Funciona como um painel de terminal no estilo do htop, com teclado, e a barra de espaço reproduz o dia inteiro em 60 segundos. Coletor em TypeScript no GitHub Actions, front-end em React, sem servidor próprio.",
         stack: ["TypeScript", "React", "GitHub GraphQL", "GitHub Actions", "Vite", "Vitest"],
         demoUrl: "https://rodrigogomesdev.github.io/workbench/",
         codeUrl: "https://github.com/RodrigoGomesDev/workbench",
@@ -144,8 +144,8 @@ export const pt: Content = {
             { value: "0", label: "servidores próprios" },
           ],
           what: [
-            "O workbench junta num feed só o que acontece nos meus repositórios públicos: commits que chegam na branch principal, pull requests abertos e mergeados, execuções do GitHub Actions e deploys. A faixa \"Agora\" mostra o que está rodando neste momento, e um sinal no topo diz se o feed está em dia.",
-            "O \"Replay do dia\" transforma 24 horas de trabalho numa animação de 60 segundos: cada repositório ganha uma faixa, e commits, PRs, builds e deploys aparecem na hora em que aconteceram, no horário de São Paulo. Dá para escolher qualquer um dos últimos 8 dias; o replay de hoje para no horário atual. A página tem versão em português e em inglês.",
+            "O workbench junta o que acontece nos meus repositórios públicos: commits que chegam na branch principal, pull requests abertos e mergeados, execuções do GitHub Actions e deploys. A página é um painel de terminal: um quadro de repositórios com uma sparkline por hora, os números do dia como medidores, as últimas execuções com OK, FALHA ou RODA, e o registro com filtros. No topo, o status do feed e o relógio de São Paulo.",
+            "Aperte espaço e o dia escolhido passa em 60 segundos: as sparklines, os medidores e as execuções mostram só o que já tinha acontecido em cada momento. Dá para escolher qualquer um dos últimos 8 dias com < e >; o replay de hoje para no horário atual. Tudo também funciona com o mouse, em português e em inglês.",
           ],
           howIntro:
             "Um coletor roda no GitHub Actions a cada 10 minutos e publica um JSON; a página carrega esse JSON e completa com a API pública de eventos enquanto a próxima coleta não chega.",
@@ -182,7 +182,7 @@ export const pt: Content = {
               name: "Replay",
               file: "replay.ts",
               output: "60s",
-              text: "O dia escolhido vira faixas por repositório, na ordem da primeira atividade, com cada evento posicionado pelo minuto no horário de São Paulo. Durante a animação, uma busca binária acha quantos eventos já devem aparecer em cada quadro, e builds e deploys são desenhados como barras do início ao fim.",
+              text: "O dia escolhido é montado a partir do mesmo modelo de evento, com cada evento posicionado pelo minuto no horário de São Paulo. Durante a animação, uma busca binária acha quantos eventos já aconteceram em cada quadro, e uma execução aparece como RODA até o replay passar do fim dela. A barra embaixo das abas de dia salta para onde você clicar.",
             },
           ],
           decisions: [
@@ -196,7 +196,7 @@ export const pt: Content = {
             },
             {
               title: "Um modelo de evento para tudo",
-              text: "Commits, PRs, execuções de CI e deploys viram o mesmo tipo LabEvent. O feed, a faixa \"Agora\", o registro com filtros e o replay leem o mesmo array, e o código compartilhado entre coletor e página não pode importar nada do Node (regra no ESLint).",
+              text: "Commits, PRs, execuções de CI e deploys viram o mesmo tipo LabEvent. O quadro de repositórios, os números do dia, as execuções, o registro e o replay leem o mesmo array, e o código compartilhado entre coletor e página não pode importar nada do Node (regra no ESLint).",
             },
             {
               title: "O dia é o de São Paulo",
@@ -213,7 +213,7 @@ export const pt: Content = {
           ],
           testing: {
             stats: [
-              { value: "29", label: "testes (Vitest)" },
+              { value: "47", label: "testes (Vitest)" },
               { value: "0", label: "chamadas reais à API nos testes" },
             ],
             text: "Os testes usam respostas reais da API gravadas como fixtures:",
@@ -221,7 +221,8 @@ export const pt: Content = {
               "normalização de commits, PRs, deploys e execuções do Actions, incluindo autoria, commits de merge e execuções do próprio coletor;",
               "a coleta inteira com fetch simulado: um feed ordenado com todos os tipos de evento, um repositório que não resolve e um repositório sem Actions (404);",
               "contas de dia e minuto no horário de São Paulo, perto da meia-noite;",
-              "o replay: ordem das faixas, barras cortadas na meia-noite, quantos eventos aparecem em cada ponto da animação e os números do dia;",
+              "o replay: só a parte do dia que já passou, execuções cortadas na meia-noite, o status durante uma execução e os números do dia;",
+              "a tela de texto: toda linha tem exatamente a mesma largura em 40, 57, 99, 100 e 132 colunas, títulos com emoji não quebram o grid, e o filtro e o estado de carregamento aparecem certos;",
               "a junção ao vivo: só repositórios da lista, só eventos mais novos que o feed, sem duplicatas, e os dois formatos de PR mergeado da API de eventos.",
             ],
           },
