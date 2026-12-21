@@ -125,6 +125,115 @@ export const pt: Content = {
     carousel: { label: "Projetos", prev: "Projeto anterior", next: "Próximo projeto", show: "Mostrar" },
     items: [
       {
+        name: "workbench",
+        slug: "workbench",
+        kicker: "Full stack em tempo real",
+        accent: "#E8590C",
+        featured: true,
+        description:
+          "Uma página pública que mostra, ao vivo, o que estou construindo no GitHub: commits, pull requests, execuções de CI e deploys de todos os meus projetos públicos, num feed só. Um botão reproduz o dia inteiro em 60 segundos, com uma faixa por repositório. Coletor em TypeScript no GitHub Actions, front-end em React, sem servidor próprio.",
+        stack: ["TypeScript", "React", "GitHub GraphQL", "GitHub Actions", "Vite", "Vitest"],
+        demoUrl: "https://rodrigogomesdev.github.io/workbench/",
+        codeUrl: "https://github.com/RodrigoGomesDev/workbench",
+        page: {
+          lead: "O que está sendo construído agora no meu GitHub, ao vivo, e o dia inteiro em 60 segundos.",
+          facts: [
+            { value: "9", label: "repositórios públicos acompanhados" },
+            { value: "10 min", label: "entre execuções do coletor" },
+            { value: "60 s", label: "para reproduzir 24 horas" },
+            { value: "0", label: "servidores próprios" },
+          ],
+          what: [
+            "O workbench junta num feed só o que acontece nos meus repositórios públicos: commits que chegam na branch principal, pull requests abertos e mergeados, execuções do GitHub Actions e deploys. A faixa \"Agora\" mostra o que está rodando neste momento, e um sinal no topo diz se o feed está em dia.",
+            "O \"Replay do dia\" transforma 24 horas de trabalho numa animação de 60 segundos: cada repositório ganha uma faixa, e commits, PRs, builds e deploys aparecem na hora em que aconteceram, no horário de São Paulo. Dá para escolher qualquer um dos últimos 8 dias; o replay de hoje para no horário atual. A página tem versão em português e em inglês.",
+          ],
+          howIntro:
+            "Um coletor roda no GitHub Actions a cada 10 minutos e publica um JSON; a página carrega esse JSON e completa com a API pública de eventos enquanto a próxima coleta não chega.",
+          diagram: {
+            input: "API do GitHub",
+            label: "Pipeline: o coletor consulta a API do GitHub, normaliza tudo num modelo de evento, publica o feed num branch de dados, e a página carrega o feed, junta os eventos ao vivo e monta o replay do dia.",
+          },
+          pipeline: [
+            {
+              name: "Consultar",
+              file: "src/collector",
+              output: "GraphQL + REST",
+              text: "Uma única consulta GraphQL, com um campo com alias por repositório, traz commits da branch principal, os últimos pull requests e deploys com o status mais recente. As execuções do Actions vêm da API REST, filtradas por data. Um repositório que não resolve é avisado e pulado, sem derrubar a coleta.",
+            },
+            {
+              name: "Normalizar",
+              file: "normalize.ts",
+              output: "eventos",
+              text: "Tudo vira o mesmo modelo de evento: tipo, repositório, início, fim, status, título e link. Só entram commits de minha autoria (o Kov é um fork, então commits do projeto original ficam de fora), commits de merge somem porque o PR já aparece, e as execuções do próprio coletor são escondidas para não virar ruído.",
+            },
+            {
+              name: "Publicar",
+              file: "collect.yml",
+              output: "feed.json",
+              text: "O feed dos últimos 8 dias vai para um branch data, num único commit substituído a cada execução, então o histórico da main continua sendo só de código. A página lê o arquivo pelo raw.githubusercontent.com, que já tem CORS e CDN.",
+            },
+            {
+              name: "Ao vivo",
+              file: "useWorkbench.ts",
+              output: "página",
+              text: "A página recarrega o feed a cada 2 minutos e consulta a API pública de eventos do GitHub a cada 60 segundos com ETag, então respostas sem novidade (304) não gastam limite. Pushes e PRs mais novos que o feed aparecem na hora, só dos repositórios da lista, sem duplicar quando a próxima coleta chega.",
+            },
+            {
+              name: "Replay",
+              file: "replay.ts",
+              output: "60s",
+              text: "O dia escolhido vira faixas por repositório, na ordem da primeira atividade, com cada evento posicionado pelo minuto no horário de São Paulo. Durante a animação, uma busca binária acha quantos eventos já devem aparecer em cada quadro, e builds e deploys são desenhados como barras do início ao fim.",
+            },
+          ],
+          decisions: [
+            {
+              title: "Sem servidor na primeira versão",
+              text: "GitHub Actions como coletor, um branch como armazenamento e GitHub Pages como hospedagem: tudo gratuito e sem nada para manter no ar. A latência fica em minutos, e a API de eventos com ETag cobre o intervalo entre coletas.",
+            },
+            {
+              title: "Lista explícita de repositórios",
+              text: "A página só mostra repositórios de uma lista fixa no código, nunca \"todos os públicos\". Um repositório que fique público por engano ou que não seja um projeto pessoal não aparece sem uma mudança revisada.",
+            },
+            {
+              title: "Um modelo de evento para tudo",
+              text: "Commits, PRs, execuções de CI e deploys viram o mesmo tipo LabEvent. O feed, a faixa \"Agora\", o registro com filtros e o replay leem o mesmo array, e o código compartilhado entre coletor e página não pode importar nada do Node (regra no ESLint).",
+            },
+            {
+              title: "O dia é o de São Paulo",
+              text: "Toda conta de dia e minuto usa Intl com America/Sao_Paulo, tanto no coletor quanto no navegador, então o replay de ontem é o mesmo em qualquer fuso de quem abre a página.",
+            },
+            {
+              title: "Poucas requisições por coleta",
+              text: "Uma consulta GraphQL cobre todos os repositórios de uma vez, e as execuções do Actions são uma chamada REST por repositório, filtrada pela janela de 8 dias. Cada coleta faz cerca de uma dúzia de requisições com o token do próprio Actions, bem abaixo do limite por hora.",
+            },
+            {
+              title: "Coletar depois do CI, não junto",
+              text: "No primeiro dia, um push iniciava o coletor ao mesmo tempo que o CI e o deploy do próprio repositório, e o feed os registrava como em andamento até a coleta seguinte. Agora o coletor também roda quando esses workflows terminam, e registra o resultado real.",
+            },
+          ],
+          testing: {
+            stats: [
+              { value: "29", label: "testes (Vitest)" },
+              { value: "0", label: "chamadas reais à API nos testes" },
+            ],
+            text: "Os testes usam respostas reais da API gravadas como fixtures:",
+            items: [
+              "normalização de commits, PRs, deploys e execuções do Actions, incluindo autoria, commits de merge e execuções do próprio coletor;",
+              "a coleta inteira com fetch simulado: um feed ordenado com todos os tipos de evento, um repositório que não resolve e um repositório sem Actions (404);",
+              "contas de dia e minuto no horário de São Paulo, perto da meia-noite;",
+              "o replay: ordem das faixas, barras cortadas na meia-noite, quantos eventos aparecem em cada ponto da animação e os números do dia;",
+              "a junção ao vivo: só repositórios da lista, só eventos mais novos que o feed, sem duplicatas, e os dois formatos de PR mergeado da API de eventos.",
+            ],
+          },
+          limitations: [
+            "Quase ao vivo, não instantâneo: commits e execuções de CI aparecem em até 10 minutos (o agendamento do GitHub Actions pode atrasar), e pushes e PRs em até um minuto pela API de eventos.",
+            "A API pública de eventos não traz mais a lista de commits de cada push, então o feed ao vivo mostra o push e os commits chegam na coleta seguinte.",
+            "Só atividade pública: repositórios privados e trabalho fora do GitHub não aparecem.",
+            "A próxima etapa troca a consulta periódica por webhooks e uma conexão aberta com o navegador, para latência de segundos.",
+          ],
+        },
+      },
+      {
         name: "clima-capitais",
         slug: "clima-capitais",
         kicker: "Engenharia de dados",

@@ -125,6 +125,115 @@ export const en: Content = {
     carousel: { label: "Projects", prev: "Previous project", next: "Next project", show: "Show" },
     items: [
       {
+        name: "workbench",
+        slug: "workbench",
+        kicker: "Realtime full stack",
+        accent: "#E8590C",
+        featured: true,
+        description:
+          "A public page that shows, live, what I am building on GitHub: commits, pull requests, CI runs and deploys from all my public projects in one feed. A button replays the whole day in 60 seconds, one lane per repository. A TypeScript collector on GitHub Actions and a React front end, with no server of its own.",
+        stack: ["TypeScript", "React", "GitHub GraphQL", "GitHub Actions", "Vite", "Vitest"],
+        demoUrl: "https://rodrigogomesdev.github.io/workbench/",
+        codeUrl: "https://github.com/RodrigoGomesDev/workbench",
+        page: {
+          lead: "What is being built on my GitHub right now, live, and the whole day in 60 seconds.",
+          facts: [
+            { value: "9", label: "public repositories tracked" },
+            { value: "10 min", label: "between collector runs" },
+            { value: "60 s", label: "to replay 24 hours" },
+            { value: "0", label: "servers of its own" },
+          ],
+          what: [
+            "workbench puts what happens in my public repositories into one feed: commits landing on the main branch, pull requests opened and merged, GitHub Actions runs and deploys. The \"Now\" strip shows what is running at this moment, and a signal at the top says whether the feed is up to date.",
+            "\"Replay the day\" turns 24 hours of work into a 60-second animation: each repository gets a lane, and commits, PRs, builds and deploys appear at the time they happened, in São Paulo time. Any of the last 8 days can be picked; today's replay stops at the current time. The page is in Portuguese and English.",
+          ],
+          howIntro:
+            "A collector runs on GitHub Actions every 10 minutes and publishes a JSON file; the page loads it and fills the gap with the public events API until the next run.",
+          diagram: {
+            input: "GitHub API",
+            label: "Pipeline: the collector queries the GitHub API, normalizes everything into one event model, publishes the feed on a data branch, and the page loads the feed, merges live events and builds the replay of the day.",
+          },
+          pipeline: [
+            {
+              name: "Query",
+              file: "src/collector",
+              output: "GraphQL + REST",
+              text: "One GraphQL query, with an aliased field per repository, fetches commits on the main branch, the latest pull requests and deployments with their latest status. Actions runs come from the REST API, filtered by date. A repository that does not resolve is reported and skipped without failing the run.",
+            },
+            {
+              name: "Normalize",
+              file: "normalize.ts",
+              output: "events",
+              text: "Everything becomes the same event model: kind, repository, start, end, status, title and link. Only commits I authored count (Kov is a fork, so upstream commits stay out), merge commits are dropped because the PR already shows them, and the collector's own runs are hidden so they do not become noise.",
+            },
+            {
+              name: "Publish",
+              file: "collect.yml",
+              output: "feed.json",
+              text: "The feed for the last 8 days goes to a data branch as a single commit that is replaced on every run, so the history of main stays about code. The page reads the file through raw.githubusercontent.com, which already has CORS and a CDN.",
+            },
+            {
+              name: "Live",
+              file: "useWorkbench.ts",
+              output: "page",
+              text: "The page reloads the feed every 2 minutes and polls GitHub's public events API every 60 seconds with an ETag, so unchanged responses (304) cost no rate limit. Pushes and PRs newer than the feed show up right away, only for listed repositories, without duplicates once the next collection arrives.",
+            },
+            {
+              name: "Replay",
+              file: "replay.ts",
+              output: "60s",
+              text: "The chosen day becomes one lane per repository, ordered by first activity, with each event placed by its minute in São Paulo time. During the animation a binary search finds how many events should be visible in each frame, and builds and deploys are drawn as bars from start to end.",
+            },
+          ],
+          decisions: [
+            {
+              title: "No server in the first version",
+              text: "GitHub Actions as the collector, a branch as storage and GitHub Pages as hosting: all free, with nothing to keep running. Latency is in minutes, and the events API with ETags covers the gap between runs.",
+            },
+            {
+              title: "An explicit list of repositories",
+              text: "The page only shows repositories from a fixed list in the code, never \"every public repo\". A repository made public by mistake, or one that is not a personal project, does not appear without a reviewed change.",
+            },
+            {
+              title: "One event model for everything",
+              text: "Commits, PRs, CI runs and deploys all become the same LabEvent type. The feed, the \"Now\" strip, the filtered log and the replay read the same array, and the code shared by the collector and the page cannot import anything from Node (an ESLint rule).",
+            },
+            {
+              title: "The day is São Paulo's",
+              text: "Every day and minute calculation uses Intl with America/Sao_Paulo, in the collector and in the browser, so yesterday's replay is the same in any time zone the page is opened from.",
+            },
+            {
+              title: "Few requests per run",
+              text: "One GraphQL query covers every repository at once, and Actions runs are one REST call per repository, filtered to the 8-day window. Each run makes about a dozen requests with the workflow's own token, far below the hourly limit.",
+            },
+            {
+              title: "Collect after CI, not alongside it",
+              text: "On the first day, a push started the collector at the same time as the repository's own CI and deploy, and the feed recorded them as in progress until the next run. The collector now also runs when those workflows finish, and records the real outcome.",
+            },
+          ],
+          testing: {
+            stats: [
+              { value: "29", label: "tests (Vitest)" },
+              { value: "0", label: "real API calls in the tests" },
+            ],
+            text: "The tests use real API responses recorded as fixtures:",
+            items: [
+              "normalizing commits, PRs, deployments and Actions runs, including authorship, merge commits and the collector's own runs;",
+              "the whole collection with a mocked fetch: a sorted feed with every kind of event, a repository that does not resolve, and a repository without Actions (404);",
+              "day and minute math in São Paulo time, around midnight;",
+              "the replay: lane order, bars clipped at midnight, how many events show at each point of the animation, and the day's numbers;",
+              "the live merge: listed repositories only, only events newer than the feed, no duplicates, and both shapes of a merged PR in the events API.",
+            ],
+          },
+          limitations: [
+            "Near real time, not instant: commits and CI runs appear within 10 minutes (GitHub Actions schedules can run late), pushes and PRs within a minute through the events API.",
+            "The public events API no longer lists the commits of each push, so the live feed shows the push and the commits arrive with the next collection.",
+            "Public activity only: private repositories and work outside GitHub do not appear.",
+            "The next milestone replaces polling with webhooks and an open connection to the browser, for latency in seconds.",
+          ],
+        },
+      },
+      {
         name: "clima-capitais",
         slug: "clima-capitais",
         kicker: "Data engineering",
