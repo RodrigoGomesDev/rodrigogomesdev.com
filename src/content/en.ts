@@ -131,7 +131,7 @@ export const en: Content = {
         accent: "#E8590C",
         featured: true,
         description:
-          "A public page that shows, live, what I am building on GitHub: commits, pull requests, CI runs and deploys from all my public projects in one feed. It looks like an air traffic control strip board, and a button replays the whole day in 60 seconds, printing strips into each repository's bay. A TypeScript collector on GitHub Actions and a React front end, with no server of its own.",
+          "A public page that shows, live, what I am building on GitHub: commits, pull requests, CI runs and deploys from all my public projects. It works like a terminal dashboard in the spirit of htop, keyboard included, and the space bar replays the whole day in 60 seconds. A TypeScript collector on GitHub Actions and a React front end, with no server of its own.",
         stack: ["TypeScript", "React", "GitHub GraphQL", "GitHub Actions", "Vite", "Vitest"],
         demoUrl: "https://rodrigogomesdev.github.io/workbench/",
         codeUrl: "https://github.com/RodrigoGomesDev/workbench",
@@ -144,8 +144,8 @@ export const en: Content = {
             { value: "0", label: "servers of its own" },
           ],
           what: [
-            "workbench puts what happens in my public repositories into one feed: commits landing on the main branch, pull requests opened and merged, GitHub Actions runs and deploys. Every event is a flight progress strip, colored by kind, with a four-letter callsign per repository; status is a grease-pencil mark, and a small radar scope at the top sweeps while the feed is up to date and stops when it falls behind. The \"Now\" board splits what is queued, running and done.",
-            "\"Replay the day\" turns 24 hours of work into a 60-second animation: each repository gets a bay, and strips for commits, PRs, builds and deploys are printed into it at the time they happened, in São Paulo time. Any of the last 8 days can be picked; today's replay stops at the current time. The page is in Portuguese and English.",
+            "workbench gathers what happens in my public repositories: commits landing on the main branch, pull requests opened and merged, GitHub Actions runs and deploys. The page is a terminal dashboard: a repos panel with a sparkline per hour, the day's numbers as meters, the latest runs marked OK, FAIL or RUN, and the log with filters. At the top, the feed status and the São Paulo clock.",
+            "Press space and the chosen day plays in 60 seconds: the sparklines, meters and runs show only what had happened at each moment. Any of the last 8 days can be picked with < and >; today's replay stops at the current time. Everything also works with the mouse, in Portuguese and English.",
           ],
           howIntro:
             "A collector runs on GitHub Actions every 10 minutes and publishes a JSON file; the page loads it and fills the gap with the public events API until the next run.",
@@ -182,7 +182,7 @@ export const en: Content = {
               name: "Replay",
               file: "replay.ts",
               output: "60s",
-              text: "The chosen day becomes one bay per repository, ordered by first activity, with each event placed by its minute in São Paulo time. During the animation a binary search finds how many strips should be printed in each frame; a build shows a running mark until the replay passes its end, and a 24-hour ruler shows the day's traffic and jumps to wherever you click.",
+              text: "The chosen day is built from the same event model, with each event placed by its minute in São Paulo time. During the animation a binary search finds how many events have happened in each frame, and a run shows RUN until the replay passes its end. The bar under the day tabs jumps to wherever you click.",
             },
           ],
           decisions: [
@@ -196,7 +196,7 @@ export const en: Content = {
             },
             {
               title: "One event model for everything",
-              text: "Commits, PRs, CI runs and deploys all become the same LabEvent type. The feed, the \"Now\" board, the filtered log and the replay read the same array, and the code shared by the collector and the page cannot import anything from Node (an ESLint rule).",
+              text: "Commits, PRs, CI runs and deploys all become the same LabEvent type. The repos panel, the day's numbers, the runs, the log and the replay read the same array, and the code shared by the collector and the page cannot import anything from Node (an ESLint rule).",
             },
             {
               title: "The day is São Paulo's",
@@ -213,7 +213,7 @@ export const en: Content = {
           ],
           testing: {
             stats: [
-              { value: "39", label: "tests (Vitest)" },
+              { value: "47", label: "tests (Vitest)" },
               { value: "0", label: "real API calls in the tests" },
             ],
             text: "The tests use real API responses recorded as fixtures:",
@@ -221,8 +221,8 @@ export const en: Content = {
               "normalizing commits, PRs, deployments and Actions runs, including authorship, merge commits and the collector's own runs;",
               "the whole collection with a mocked fetch: a sorted feed with every kind of event, a repository that does not resolve, and a repository without Actions (404);",
               "day and minute math in São Paulo time, around midnight;",
-              "the replay: bay order, runs clipped at midnight, how many strips show at each point of the animation, the status during a run, and the day's numbers;",
-              "the pencil marks: one per status, the same event always draws the same stroke, and every stroke fits its box; and the callsigns, unique per repository;",
+              "the replay: only the part of the day that has passed, runs clipped at midnight, the status during a run, and the day's numbers;",
+              "the text screen: every line is exactly the same width at 40, 57, 99, 100 and 132 columns, titles with emoji do not break the grid, and the filter and loading states come out right;",
               "the live merge: listed repositories only, only events newer than the feed, no duplicates, and both shapes of a merged PR in the events API.",
             ],
           },
