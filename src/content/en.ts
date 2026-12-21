@@ -235,6 +235,109 @@ export const en: Content = {
         },
       },
       {
+        name: "twinboard",
+        slug: "twinboard",
+        kicker: "Offline-first and CRDT",
+        accent: "#EF476F",
+        featured: true,
+        description: "A Trello-style board that keeps working with the network off. Every change is saved in the browser first, and sync runs on a CRDT written from scratch, with no library. One screen shows two devices that edited the same board offline coming back together, one change at a time, with every clash explained in a sentence. TypeScript, React and IndexedDB, in English and Portuguese.",
+        stack: ["TypeScript", "React", "IndexedDB", "CRDT", "Vite", "Vitest", "Playwright"],
+        demoUrl: "https://rodrigogomesdev.github.io/twinboard/",
+        codeUrl: "https://github.com/RodrigoGomesDev/twinboard",
+        page: {
+          lead: "A board that works offline, and a screen to watch two devices reach the same board, rule by rule.",
+          facts: [
+            { value: "0", label: "dependencies in the merge package" },
+            { value: "6", label: "merge rules, one per kind of data" },
+            { value: "1,000", label: "random histories per property test" },
+            { value: "95", label: "tests, 9 of them in the browser" },
+          ],
+          what: [
+            "twinboard is a team board: lists, cards, labels, members, points and comments. You can add cards and lists, drag cards between lists or move them with the keyboard, and open a card to edit it. Every edit is an operation saved in IndexedDB, so the board works offline and comes back the same after a reload.",
+            "The Two devices screen shows the same board on a laptop and a phone that went offline and were edited apart, some of it on the same cards. Bring both online and the ten changes cross one at a time: the feed says what each one did and, for every clash, which one won and why. Both end with the same board, and while they are apart you can edit either one and make your own conflicts.",
+          ],
+          howIntro: "Every edit becomes an operation with a clock, and the board on screen is a pure function of the operations a device holds: devices with the same operations show the same board, whatever order they arrived in.",
+          diagram: {
+            input: "edit",
+            label: "Pipeline: an edit becomes an operation with a hybrid logical clock, goes into the IndexedDB log, the board is computed from the log by a pure fold, and on reconnect each side receives only what it is missing, with the rule that settled each conflict.",
+          },
+          pipeline: [
+            {
+              name: "Stamp",
+              file: "hlc.ts",
+              output: "operation",
+              text: "Every edit becomes an operation with an id, a device and a hybrid logical clock: wall time, a counter and the device id. The clock never goes backwards, even if the system clock does, and breaks ties the same way on every device.",
+            },
+            {
+              name: "Store",
+              file: "store.ts",
+              output: "IndexedDB",
+              text: "The operation goes into a log in IndexedDB before anything else. Nothing waits for a server, and a reload rebuilds the board from the log. The saved-changes count only moves after the write completes.",
+            },
+            {
+              name: "Compute",
+              file: "fold.ts",
+              output: "board",
+              text: "State is a pure fold over the operations: field registers (last writer wins), one position register per card, labels in an add-wins set, comments in a grow-only list and delete as a tombstone. Order inside a list uses fractional keys with the device id appended.",
+            },
+            {
+              name: "Reconnect",
+              file: "merge.ts",
+              output: "transfers",
+              text: "Each device keeps a version vector and sends only the operations the other lacks, in clock order. Every step on screen is the fold of the operations that have arrived so far, so stepping back costs the same as stepping forward.",
+            },
+            {
+              name: "Explain",
+              file: "explain.ts",
+              output: "rule",
+              text: "For every arriving operation, explain() looks for the other side's operations made while apart and says which rule decided and who won. The interface turns that into plain sentences, in English and Portuguese.",
+            },
+          ],
+          decisions: [
+            {
+              title: "Own CRDT, no library",
+              text: "Yjs or Automerge would handle sync, but they hide exactly the part this project is about. The merge package has no runtime dependencies (checked in CI) and runs the same in a browser, a worker and Node, SHA-256 state hash included.",
+            },
+            {
+              title: "One rule per kind of data",
+              text: "Title and points are field registers, the position is a single register, labels are an add-wins set, comments only grow and delete wins over edits. Editing the title on one device and the points on the other is never a conflict, and a card moved to two lists at once is never duplicated.",
+            },
+            {
+              title: "Position as one register",
+              text: "Column and order key live in a single register, following Martin Kleppmann's paper on moving elements in list CRDTs: two concurrent moves pick one winner instead of leaving the card in two lists.",
+            },
+            {
+              title: "State as a function of the log",
+              text: "There is no mutable state outside the log. That makes the property tests possible (any delivery order must give the same hash) and lets the two-device screen step back and forth without undoing anything.",
+            },
+            {
+              title: "Product first, mechanism second",
+              text: "The first version opened on a technical merge demo. The home page became the board, the two devices got their own screen with plain sentences, and clocks, operations and hashes moved to the How sync works page.",
+            },
+          ],
+          testing: {
+            stats: [
+              { value: "86", label: "unit and property tests (Vitest)" },
+              { value: "9", label: "browser tests (Playwright)" },
+            ],
+            text: "CI runs lint, types, tests, the build and the browser tests on every push and pull request:",
+            items: [
+              "convergence: devices make random edits and partial syncs, and every shuffled, duplicated delivery must give the same SHA-256 state hash (1,000 cases); a card is never in two lists;",
+              "order keys: there is always a key between two neighbours, and two devices inserting into the same gap get different keys;",
+              "the two-device scenario: ten transfers in clock order, the rule for each conflict and both boards equal at the end;",
+              "SHA-256 against the FIPS 180-4 test vectors;",
+              "in the browser: a new card, a keyboard move and a rename survive a reload; the two devices end with identical boards; the language switch is remembered.",
+            ],
+          },
+          limitations: [
+            "No sync between real devices yet: the laptop and the phone on the two-device screen live in one page with a simulated link. The next step is a small server that stores and relays operations.",
+            "A card's position is last writer wins: when two people move the same card at the same time, one move is discarded, on purpose, so the card can never be duplicated.",
+            "Card numbers (TB-n) are picked locally, so two offline copies can create two cards with the same number. The cards stay distinct; only the label repeats.",
+            "No accounts: one workspace, saved in the browser.",
+          ],
+        },
+      },
+      {
         name: "clima-capitais",
         slug: "clima-capitais",
         kicker: "Data engineering",
