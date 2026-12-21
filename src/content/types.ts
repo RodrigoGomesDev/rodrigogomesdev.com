@@ -178,6 +178,8 @@ export type Content = {
     summary: string;
     portfolio: string;
     stack: string;
+    /** Section name for skills in the CV; ATS parsers look for "Habilidades" / "Skills". */
+    skills: string;
   };
   palette: {
     open: string;

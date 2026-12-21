@@ -12,6 +12,8 @@ Font.register({
 });
 Font.register({ family: "JetBrains Mono", src: join(fontDir, "JetBrainsMono-Regular.woff") });
 // Keep words whole: no automatic hyphenation.
+// Parser-friendly layout: every line that belongs together (role, company and period; skill label and
+// items) is one text run, never two boxes side by side, so text extractors keep them in order.
 Font.registerHyphenationCallback((word) => [word]);
 
 const ink = "#111111";
@@ -29,8 +31,7 @@ const s = StyleSheet.create({
   section: { marginTop: 18 },
   sectionTitle: {
     fontFamily: "JetBrains Mono",
-    fontSize: 8,
-    letterSpacing: 1.6,
+    fontSize: 8.5,
     textTransform: "uppercase",
     color: muted,
     paddingBottom: 4,
@@ -38,28 +39,26 @@ const s = StyleSheet.create({
     borderBottomWidth: 0.6,
     borderBottomColor: rule,
   },
-  slash: { color: "#b5b5b5" },
   paragraph: { color: graphite, marginBottom: 4 },
   job: { marginBottom: 11 },
-  jobHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
   jobTitle: { fontWeight: 600, fontSize: 10.5 },
-  period: { fontFamily: "JetBrains Mono", fontSize: 8, color: muted },
+  period: { fontFamily: "JetBrains Mono", fontSize: 8, fontWeight: 400, color: muted },
+  sep: { color: muted, fontWeight: 400 },
   about: { fontSize: 8.5, color: muted, marginTop: 1 },
   bullet: { flexDirection: "row", marginTop: 2.5, color: graphite },
   bulletDot: { width: 10, color: muted },
   bulletText: { flex: 1 },
   stack: { marginTop: 4, fontFamily: "JetBrains Mono", fontSize: 7.5, color: muted },
-  row: { flexDirection: "row", marginBottom: 3 },
-  rowLabel: { width: 92, color: muted, fontSize: 8.5 },
-  rowValue: { flex: 1, color: graphite },
-  eduRow: { flexDirection: "row", justifyContent: "space-between", marginBottom: 4 },
+  row: { marginBottom: 3, color: graphite },
+  rowLabel: { color: ink, fontWeight: 600 },
+  rowValue: { color: graphite },
+  eduRow: { marginBottom: 4 },
 });
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <View style={s.section}>
       <Text style={s.sectionTitle} minPresenceAhead={40}>
-        <Text style={s.slash}>{"// "}</Text>
         {title}
       </Text>
       {children}
@@ -105,23 +104,23 @@ function Cv({ lang }: { lang: Locale }) {
         <Section title={c.experience.title}>
           {c.experience.engagement && (
             <View style={s.job} wrap={false}>
-              <View style={s.jobHead}>
-                <Text style={s.jobTitle}>{c.experience.engagement.role}</Text>
+              <Text style={s.jobTitle}>
+                {c.experience.engagement.role}
+                <Text style={s.sep}> · </Text>
                 <Text style={s.period}>{c.experience.engagement.period}</Text>
-              </View>
+              </Text>
               <Text style={s.about}>{c.experience.engagement.text}</Text>
             </View>
           )}
           {c.experience.jobs.map((job) => (
             <View key={job.company} style={s.job} wrap={false}>
-              <View style={s.jobHead}>
-                <Text style={s.jobTitle}>
-                  {job.role}
-                  <Text style={{ color: muted, fontWeight: 400 }}> · </Text>
-                  {job.company}
-                </Text>
+              <Text style={s.jobTitle}>
+                {job.role}
+                <Text style={s.sep}> · </Text>
+                {job.company}
+                <Text style={s.sep}> · </Text>
                 <Text style={s.period}>{job.period}</Text>
-              </View>
+              </Text>
               <Text style={s.about}>{job.about}</Text>
               {job.highlights.map((h) => (
                 <View key={h} style={s.bullet}>
@@ -134,25 +133,23 @@ function Cv({ lang }: { lang: Locale }) {
           ))}
         </Section>
 
-        <Section title={c.skills.title}>
+        <Section title={c.cv.skills}>
           {c.skills.groups.map((g) => (
-            <View key={g.name} style={s.row}>
-              <Text style={s.rowLabel}>{g.name}</Text>
-              <Text style={s.rowValue}>{g.items.join(" · ")}</Text>
-            </View>
+            <Text key={g.name} style={s.row}>
+              <Text style={s.rowLabel}>{g.name}: </Text>
+              {g.items.join(" · ")}
+            </Text>
           ))}
         </Section>
 
         <View wrap={false}>
           <Section title={c.education.title}>
             {c.education.items.map((item) => (
-              <View key={item.course} style={s.eduRow}>
-                <Text>
-                  <Text style={{ fontWeight: 600 }}>{item.course}</Text>
-                  <Text style={{ color: muted }}> · {item.school}</Text>
-                </Text>
+              <Text key={item.course} style={s.eduRow}>
+                <Text style={{ fontWeight: 600 }}>{item.course}</Text>
+                <Text style={{ color: muted }}> · {item.school} · </Text>
                 <Text style={s.period}>{item.period}</Text>
-              </View>
+              </Text>
             ))}
           </Section>
 
