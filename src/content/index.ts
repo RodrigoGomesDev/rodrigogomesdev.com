@@ -22,6 +22,19 @@ export function projectHref(lang: Locale, slug: string): string {
   return `/${lang}/projects/${slug}`;
 }
 
+export function hobbyHref(lang: Locale): string {
+  return `/${lang}/hobby`;
+}
+
+/** The projects shown on the home page and in the command palette. */
+export function mainProjects(lang: Locale) {
+  return getContent(lang).projects.items.filter((p) => !p.hobby);
+}
+
+export function hobbyProjects(lang: Locale) {
+  return getContent(lang).projects.items.filter((p) => p.hobby);
+}
+
 /** Released projects that have their own page. */
 export function projectsWithPages(lang: Locale) {
   return getContent(lang).projects.items.filter((p) => p.page);

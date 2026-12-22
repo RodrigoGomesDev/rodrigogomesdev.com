@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getContent, hasLocale, locales, projectHref, projectsWithPages, type Locale } from "@/content";
+import { getContent, hasLocale, hobbyHref, locales, projectHref, projectsWithPages, type Locale } from "@/content";
 import { SiteHeader } from "@/components/site-header";
 import { PipelineDiagram } from "@/components/pipeline-diagram";
 import { Scramble } from "@/components/scramble";
@@ -56,8 +56,11 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         style={project.accent ? ({ "--project-accent": project.accent } as React.CSSProperties) : undefined}
       >
         <section className="py-16 md:py-20">
-          <Link href={`/${found.lang}#projects`} className="font-mono text-xs text-muted transition-colors hover:text-fg">
-            ← <Scramble to={other.page.back}>{labels.page.back}</Scramble>
+          <Link
+            href={project.hobby ? hobbyHref(found.lang) : `/${found.lang}#projects`}
+            className="font-mono text-xs text-muted transition-colors hover:text-fg"
+          >
+            ← <Scramble to={project.hobby ? other.hobby.all : other.page.back}>{project.hobby ? labels.hobby.all : labels.page.back}</Scramble>
           </Link>
           {project.kicker && (
             <p className="mt-6 font-mono text-xs uppercase tracking-[0.2em] text-(--project-accent,var(--color-muted))">{project.kicker}</p>

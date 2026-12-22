@@ -63,6 +63,8 @@ export type Project = {
   accent?: string;
   /** Drawn as a wide card spanning the whole Projects grid. */
   featured?: boolean;
+  /** Made for fun: listed on /[lang]/hobby instead of the home page. */
+  hobby?: boolean;
   page?: ProjectPage;
 };
 
@@ -90,6 +92,8 @@ export type Content = {
     details: string;
     /** Carousel controls. */
     carousel: { label: string; prev: string; next: string; show: string };
+    /** The page for projects made for fun, and the quiet link to it under the carousel. */
+    hobby: { link: string; title: string; intro: string; back: string; all: string };
     items: Project[];
     page: {
       back: string;

@@ -118,11 +118,18 @@ export const pt: Content = {
   projects: {
     title: "Projetos",
     intro:
-      "Projetos pessoais. O principal é o Kov, a IDE que uso todos os dias. Os outros eu fiz do zero para entender como funcionam por dentro as ferramentas que uso, e cada um tem uma demo ao vivo. Tem também o que faço só por diversão, como o Terrassic, meu mod de dinossauros.",
+      "Projetos pessoais. O principal é o Kov, a IDE que uso todos os dias. Os outros eu fiz do zero para entender como funcionam por dentro as ferramentas que uso, e cada um tem uma demo ao vivo.",
     demo: "Abrir demo",
     code: "Código",
     details: "Detalhes",
     carousel: { label: "Projetos", prev: "Projeto anterior", next: "Próximo projeto", show: "Mostrar" },
+    hobby: {
+      link: "fora do expediente",
+      title: "Fora do expediente",
+      intro: "Projetos que faço por diversão, sem nada a ver com o trabalho.",
+      back: "Voltar ao portfólio",
+      all: "Fora do expediente",
+    },
     items: [
       {
         name: "workbench",
@@ -345,9 +352,9 @@ export const pt: Content = {
       {
         name: "Terrassic",
         slug: "terrassic",
-        kicker: "Hobby · Mod de Minecraft",
+        kicker: "Mod de Minecraft",
         accent: "#E0A13C",
-        featured: true,
+        hobby: true,
         description: "Um mod para sobreviver entre dinossauros no Minecraft, feito por hobby e publicado no CurseForge. São 28 espécies em tamanho real, que andam em bando, duelam, fazem ninho e podem ser domadas e montadas. Modelos, texturas e animações são meus, gerados por código em Python. Tem site próprio com wiki em três idiomas.",
         stack: ["Java", "Python", "GeckoLib", "Architectury", "Blockbench", "Three.js"],
         demoUrl: "https://terrassic.vercel.app",
