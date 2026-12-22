@@ -348,22 +348,28 @@ export const pt: Content = {
         kicker: "Hobby · Mod de Minecraft",
         accent: "#E0A13C",
         featured: true,
-        description: "Um mod de dinossauros para Minecraft, feito por hobby. São 28 espécies soltas no mundo, em tamanho real, que andam em bando, duelam, fazem ninho e podem ser domadas e montadas. Modelos, texturas e animações são meus, gerados por código em Python. Tem site próprio com wiki em três idiomas.",
+        description: "Um mod para sobreviver entre dinossauros no Minecraft, feito por hobby e publicado no CurseForge. São 28 espécies em tamanho real, que andam em bando, duelam, fazem ninho e podem ser domadas e montadas. Modelos, texturas e animações são meus, gerados por código em Python. Tem site próprio com wiki em três idiomas.",
         stack: ["Java", "Python", "GeckoLib", "Architectury", "Blockbench", "Three.js"],
         demoUrl: "https://terrassic.vercel.app",
         demoLabel: "Abrir site",
+        moreLinks: [{ label: "CurseForge", href: "https://www.curseforge.com/minecraft/mc-mods/terrassic" }],
         codeUrl: "https://github.com/RodrigoGomesDev/terrassic",
         page: {
-          lead: "Dinossauros em tamanho real para observar, domar e montar no Minecraft, com modelos, comportamento e arte próprios.",
+          lead: "Monte um acampamento, crie um dinossauro e sobreviva no Cretáceo, num mod de Minecraft com modelos, comportamento e arte próprios.",
           facts: [
             { value: "28", label: "espécies vivas no mundo" },
             { value: "1 m", label: "por bloco, pelo maior fóssil conhecido" },
-            { value: "3", label: "idiomas: português, inglês e espanhol" },
+            { value: "1.600+", label: "downloads no CurseForge" },
             { value: "2", label: "versões do Minecraft: 1.20.1 e 1.21.1" },
           ],
           what: [
             "O Terrassic leva o Cretáceo Superior para o Minecraft: Tyrannosaurus, Triceratops, Spinosaurus, Quetzalcoatlus, Mosasaurus e outros, cada um com modelo, cores, animações, ninho e voz próprios. O tamanho segue o maior fóssil bem documentado de cada espécie, com um bloco valendo um metro.",
             "Eles se comportam como animais. Manadas mantêm um sentinela acordado e fogem juntas, bandos caçam a presa mais fraca, rivais duelam até um recuar e a Maiasaura cobre os ovos com folhas. Dá para nocautear uma criatura com zarabatana ou criá-la desde o ovo, alimentar, pôr a sela e sair andando, nadando ou voando. Em volta disso há construção primitiva, um Caderno de Campo e regras do mundo que se mudam de dentro do jogo.",
+          ],
+          gallery: [
+            { src: "/projects/terrassic-herd.jpg", caption: "Uma manada de Gallimimus foge de um Carnotaurus." },
+            { src: "/projects/terrassic-nest.jpg", caption: "Um Protoceratops defende o ninho de um Velociraptor." },
+            { src: "/projects/terrassic-beach.jpg", caption: "Um bando de Velociraptors em volta de um Pteranodon caído." },
           ],
           howIntro: "Cada dinossauro começa como código em Python e termina como um animal no jogo.",
           diagram: {

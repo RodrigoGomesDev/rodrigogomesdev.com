@@ -96,6 +96,17 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
             >
               {labels.code} ↗
             </a>
+            {project.moreLinks?.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-fg/40"
+              >
+                {l.label} ↗
+              </a>
+            ))}
           </div>
           <div className="relative mt-12 aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-surface">
             <Image
@@ -115,6 +126,20 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
               <p key={p}>{p}</p>
             ))}
           </div>
+          {page.gallery && (
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+              {page.gallery.map((g) => (
+                <li key={g.src} className="sm:first:col-span-2">
+                  <figure>
+                    <div className="relative aspect-video overflow-hidden rounded-xl border border-line bg-surface">
+                      <Image src={g.src} alt={g.caption} fill sizes="(min-width: 896px) 856px, 100vw" className="object-cover" />
+                    </div>
+                    <figcaption className="mt-2 text-sm text-muted">{g.caption}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          )}
         </Section>
 
         {page.examples && (

@@ -23,6 +23,8 @@ export type ProjectPage = {
   /** Optional headline figures shown under the lead. */
   facts?: { value: string; label: string }[];
   what: string[];
+  /** Optional 16:9 pictures shown after the description. */
+  gallery?: { src: string; caption: string }[];
   /** Sentence introducing the pipeline diagram. */
   howIntro: string;
   /** What enters the pipeline (left terminal) and an accessible description of the diagram. */
@@ -52,6 +54,8 @@ export type Project = {
   demoUrl: string;
   /** Replaces the default "Open demo" label, e.g. when the link is the project's own site. */
   demoLabel?: string;
+  /** Other places the project lives, e.g. a mod's store page. */
+  moreLinks?: { label: string; href: string }[];
   codeUrl: string;
   /** Short category label shown above the name on the card and the project page. */
   kicker?: string;
