@@ -23,6 +23,8 @@ export type ProjectPage = {
   /** Optional headline figures shown under the lead. */
   facts?: { value: string; label: string }[];
   what: string[];
+  /** Optional 16:9 pictures shown after the description. */
+  gallery?: { src: string; caption: string }[];
   /** Sentence introducing the pipeline diagram. */
   howIntro: string;
   /** What enters the pipeline (left terminal) and an accessible description of the diagram. */
@@ -50,6 +52,10 @@ export type Project = {
   description: string;
   stack: string[];
   demoUrl: string;
+  /** Replaces the default "Open demo" label, e.g. when the link is the project's own site. */
+  demoLabel?: string;
+  /** Other places the project lives, e.g. a mod's store page. */
+  moreLinks?: { label: string; href: string }[];
   codeUrl: string;
   /** Short category label shown above the name on the card and the project page. */
   kicker?: string;
@@ -57,6 +63,8 @@ export type Project = {
   accent?: string;
   /** Drawn as a wide card spanning the whole Projects grid. */
   featured?: boolean;
+  /** Made for fun: listed on /[lang]/hobby instead of the home page. */
+  hobby?: boolean;
   page?: ProjectPage;
 };
 
@@ -84,6 +92,8 @@ export type Content = {
     details: string;
     /** Carousel controls. */
     carousel: { label: string; prev: string; next: string; show: string };
+    /** The page for projects made for fun, and the quiet link to it under the carousel. */
+    hobby: { link: string; title: string; intro: string; back: string; all: string };
     items: Project[];
     page: {
       back: string;

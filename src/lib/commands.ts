@@ -1,4 +1,4 @@
-import { cvFileName, cvHref, getContent, links, projectHref, type Locale } from "@/content";
+import { cvFileName, cvHref, getContent, links, mainProjects, projectHref, type Locale } from "@/content";
 
 export type CommandGroup = "navigate" | "projects" | "actions";
 
@@ -38,7 +38,7 @@ export function getCommands(lang: Locale): Command[] {
       keywords: c.kov.stack.join(" "),
       action: { type: "link", href: `/${lang}/kov` },
     },
-    ...c.projects.items.map((project): Command => ({
+    ...mainProjects(lang).map((project): Command => ({
       id: `project-${project.slug}`,
       group: "projects",
       label: `${p.openProject} ${project.name}`,

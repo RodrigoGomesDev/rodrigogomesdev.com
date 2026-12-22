@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { cvFileName, cvHref, getContent, hasLocale, links, projectHref, type Job, type Locale, type Project } from "@/content";
+import { cvFileName, cvHref, getContent, hasLocale, hobbyHref, links, mainProjects, projectHref, type Job, type Locale, type Project } from "@/content";
 import { SiteHeader } from "@/components/site-header";
 import { Scramble } from "@/components/scramble";
 import { Timeline } from "@/components/timeline";
@@ -75,13 +75,18 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               labels={c.projects.carousel}
               slides={[
                 { id: "kov", label: c.kov.title, node: <KovCard lang={lang} k={c.kov} /> },
-                ...c.projects.items.map((project) => ({
+                ...mainProjects(lang).map((project) => ({
                   id: project.slug,
                   label: project.name,
                   node: <ProjectCard lang={lang} project={project} labels={c.projects} />,
                 })),
               ]}
             />
+            <p className="mt-10 text-center">
+              <SmartLink href={hobbyHref(lang)} className="font-mono text-[11px] text-muted/70 transition-colors hover:text-fg focus-visible:text-fg">
+                {c.projects.hobby.link} →
+              </SmartLink>
+            </p>
           </Section>
         </Suspense>
 
@@ -260,7 +265,7 @@ function ProjectCard({
             </SmartLink>
           )}
           <a href={project.demoUrl} target="_blank" rel="noreferrer" className={page ? "text-muted hover:text-fg" : "text-fg underline-offset-4 hover:underline"}>
-            {labels.demo} ↗
+            {project.demoLabel ?? labels.demo} ↗
           </a>
           <a href={project.codeUrl} target="_blank" rel="noreferrer" className="text-muted hover:text-fg">
             {labels.code} ↗
