@@ -118,7 +118,7 @@ export const pt: Content = {
   projects: {
     title: "Projetos",
     intro:
-      "Projetos pessoais. O principal é o Kov, a IDE que uso todos os dias. Os outros eu fiz do zero para entender como funcionam por dentro as ferramentas que uso, e cada um tem uma demo ao vivo.",
+      "Projetos pessoais. O principal é o Kov, a IDE que uso todos os dias. Os outros eu fiz do zero para entender como funcionam por dentro as ferramentas que uso, e cada um tem uma demo ao vivo. Tem também o que faço só por diversão, como o Terrassic, meu mod de dinossauros.",
     demo: "Abrir demo",
     code: "Código",
     details: "Detalhes",
@@ -339,6 +339,105 @@ export const pt: Content = {
             "A posição do card segue a regra do último a escrever: quando duas pessoas movem o mesmo card ao mesmo tempo, um dos movimentos é descartado, de propósito, para o card nunca duplicar.",
             "Os números dos cards (TB-n) são escolhidos localmente, então duas cópias offline podem criar dois cards com o mesmo número. Os cards continuam distintos; só o rótulo se repete.",
             "Sem contas: um espaço de trabalho só, salvo no navegador.",
+          ],
+        },
+      },
+      {
+        name: "Terrassic",
+        slug: "terrassic",
+        kicker: "Hobby · Mod de Minecraft",
+        accent: "#E0A13C",
+        featured: true,
+        description: "Um mod de dinossauros para Minecraft, feito por hobby. São 28 espécies soltas no mundo, em tamanho real, que andam em bando, duelam, fazem ninho e podem ser domadas e montadas. Modelos, texturas e animações são meus, gerados por código em Python. Tem site próprio com wiki em três idiomas.",
+        stack: ["Java", "Python", "GeckoLib", "Architectury", "Blockbench", "Three.js"],
+        demoUrl: "https://terrassic.vercel.app",
+        demoLabel: "Abrir site",
+        codeUrl: "https://github.com/RodrigoGomesDev/terrassic",
+        page: {
+          lead: "Dinossauros em tamanho real para observar, domar e montar no Minecraft, com modelos, comportamento e arte próprios.",
+          facts: [
+            { value: "28", label: "espécies vivas no mundo" },
+            { value: "1 m", label: "por bloco, pelo maior fóssil conhecido" },
+            { value: "3", label: "idiomas: português, inglês e espanhol" },
+            { value: "2", label: "versões do Minecraft: 1.20.1 e 1.21.1" },
+          ],
+          what: [
+            "O Terrassic leva o Cretáceo Superior para o Minecraft: Tyrannosaurus, Triceratops, Spinosaurus, Quetzalcoatlus, Mosasaurus e outros, cada um com modelo, cores, animações, ninho e voz próprios. O tamanho segue o maior fóssil bem documentado de cada espécie, com um bloco valendo um metro.",
+            "Eles se comportam como animais. Manadas mantêm um sentinela acordado e fogem juntas, bandos caçam a presa mais fraca, rivais duelam até um recuar e a Maiasaura cobre os ovos com folhas. Dá para nocautear uma criatura com zarabatana ou criá-la desde o ovo, alimentar, pôr a sela e sair andando, nadando ou voando. Em volta disso há construção primitiva, um Caderno de Campo e regras do mundo que se mudam de dentro do jogo.",
+          ],
+          howIntro: "Cada dinossauro começa como código em Python e termina como um animal no jogo.",
+          diagram: {
+            input: "espécie",
+            label: "Pipeline: uma espécie descrita em Python vira modelo 3D, recebe textura e animações, passa por checagens automáticas e entra no jogo como entidade Java com comportamento próprio.",
+          },
+          pipeline: [
+            {
+              name: "Modelar",
+              file: "geo.py",
+              output: "modelo 3D",
+              text: "Ossos e cubos são descritos em Python a partir das medidas da espécie e exportados nos formatos do Blockbench e do GeckoLib.",
+            },
+            {
+              name: "Pintar",
+              file: "skin.py",
+              output: "texturas",
+              text: "A pele é pintada por código, com listras e manchas que continuam de um cubo para o outro, e cores diferentes para macho e fêmea.",
+            },
+            {
+              name: "Animar",
+              file: "anims.py",
+              output: "animações",
+              text: "Andar, atacar, dormir, duelar e cair nocauteado são curvas geradas por código e exportadas como animações do GeckoLib.",
+            },
+            {
+              name: "Conferir",
+              file: "check_project.py",
+              output: "recursos válidos",
+              text: "Um script confere modelos, texturas, animações, sons e traduções antes do build: arquivo que falta, osso sem pai ou chave sem tradução reprova.",
+            },
+            {
+              name: "Dar vida",
+              file: "entity/ai",
+              output: "animal no jogo",
+              text: "Em Java, cada animal combina objetivos como seguir a manada, emboscar, duelar, guardar o ninho ou fugir.",
+            },
+          ],
+          decisions: [
+            {
+              title: "Arte gerada por código",
+              text: "Com modelo, pele e animação em Python, corrigir uma proporção ou um passo é mudar um número e gerar de novo, e o histórico de cada animal fica no Git.",
+            },
+            {
+              title: "Qualidade antes de quantidade",
+              text: "O mod tem 59 espécies registradas, mas só as 28 refeitas uma a uma aparecem no mundo. As outras voltam quando ganharem modelo e comportamento novos.",
+            },
+            {
+              title: "Um código, vários carregadores",
+              text: "A lógica fica num módulo comum e só a entrada de cada carregador muda: Fabric e Forge na 1.20.1, Fabric e NeoForge na 1.21.1.",
+            },
+            {
+              title: "Agentes de IA com quadro de coordenação",
+              text: "Desenvolvo com agentes de IA trabalhando em paralelo. Um quadro no repositório diz quem mexe em quê, e a aprovação visual de cada animal é minha.",
+            },
+          ],
+          testing: {
+            stats: [
+              { value: "18", label: "testes das ferramentas de validação" },
+              { value: "59", label: "espécies conferidas a cada build" },
+            ],
+            text: "O CI confere os recursos e compila Fabric e Forge em todo push na main. Fora dele, scripts sobem servidores reais de Minecraft para testar o que só aparece jogando:",
+            items: [
+              "domesticação por nocaute, com cliques reais de alimentação e o progresso conferido depois de reiniciar o servidor;",
+              "dois clientes conectados por rede ao mesmo servidor, com reconexão e dados salvos;",
+              "voo, separação das manadas e movimento medidos dentro do servidor;",
+              "limite de animais por região dividido entre jogadores.",
+            ],
+          },
+          limitations: [
+            "Só o Cretáceo Superior está em jogo. As outras eras e o modo história são planos, e a história vem desligada.",
+            "O desempenho foi medido em servidor com 8 jogadores simulados; servidores cheios ainda não foram testados.",
+            "O código é aberto (LGPL-3.0), mas modelos, texturas, sons e nome não podem ser redistribuídos.",
+            "É um projeto independente, sem vínculo com a Mojang ou a Microsoft.",
           ],
         },
       },

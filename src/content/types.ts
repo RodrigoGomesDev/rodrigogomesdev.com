@@ -50,6 +50,8 @@ export type Project = {
   description: string;
   stack: string[];
   demoUrl: string;
+  /** Replaces the default "Open demo" label, e.g. when the link is the project's own site. */
+  demoLabel?: string;
   codeUrl: string;
   /** Short category label shown above the name on the card and the project page. */
   kicker?: string;

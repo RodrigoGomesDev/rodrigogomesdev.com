@@ -86,7 +86,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
               rel="noreferrer"
               className="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
             >
-              {labels.demo} ↗
+              {project.demoLabel ?? labels.demo} ↗
             </a>
             <a
               href={project.codeUrl}
