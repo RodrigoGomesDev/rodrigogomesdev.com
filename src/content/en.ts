@@ -240,8 +240,8 @@ export const en: Content = {
         kicker: "Offline-first and CRDT",
         accent: "#EF476F",
         featured: true,
-        description: "A Trello-style board that keeps working with the network off. Every change is saved in the browser first, and sync runs on a CRDT written from scratch, with no library. One screen shows two devices that edited the same board offline coming back together, one change at a time, with every clash explained in a sentence. TypeScript, React and IndexedDB, in English and Portuguese.",
-        stack: ["TypeScript", "React", "IndexedDB", "CRDT", "Vite", "Vitest", "Playwright"],
+        description: "A Trello-style board that keeps working with the network off. Every change is saved in the browser first, and sync runs on a CRDT written from scratch, with no library. One screen shows two devices that edited the same board offline coming back together, one change at a time, with every clash explained in a sentence. A link or QR code opens the same board on a phone, live. TypeScript, React, IndexedDB and Cloudflare Workers, in English and Portuguese.",
+        stack: ["TypeScript", "React", "IndexedDB", "CRDT", "Cloudflare Workers", "Vite", "Vitest", "Playwright"],
         demoUrl: "https://rodrigogomesdev.github.io/twinboard/",
         codeUrl: "https://github.com/RodrigoGomesDev/twinboard",
         page: {
@@ -250,11 +250,12 @@ export const en: Content = {
             { value: "0", label: "dependencies in the merge package" },
             { value: "6", label: "merge rules, one per kind of data" },
             { value: "1,000", label: "random histories per property test" },
-            { value: "95", label: "tests, 9 of them in the browser" },
+            { value: "123", label: "tests, 18 of them in the browser" },
           ],
           what: [
             "twinboard is a team board: lists, cards, labels, members, points and comments. You can add cards and lists, drag cards between lists or move them with the keyboard, and open a card to edit it. Every edit is an operation saved in IndexedDB, so the board works offline and comes back the same after a reload.",
             "The Two devices screen shows the same board on a laptop and a phone that went offline and were edited apart, some of it on the same cards. Bring both online and the ten changes cross one at a time: the feed says what each one did and, for every clash, which one won and why. Both end with the same board, and while they are apart you can edit either one and make your own conflicts.",
+            "The Open on your phone button makes a link and a QR code for the same board. Anyone who opens the link sees and edits it live, and edits made offline reach the other screens when the connection is back.",
           ],
           howIntro: "Every edit becomes an operation with a clock, and the board on screen is a pure function of the operations a device holds: devices with the same operations show the same board, whatever order they arrived in.",
           diagram: {
@@ -311,14 +312,18 @@ export const en: Content = {
               text: "There is no mutable state outside the log. That makes the property tests possible (any delivery order must give the same hash) and lets the two-device screen step back and forth without undoing anything.",
             },
             {
+              title: "The server is just one more device",
+              text: "Live sync goes through a Cloudflare Worker with one Durable Object per board. It stores and forwards operations with the same merge package the browser uses and never settles a conflict, so the board keeps working if it goes down.",
+            },
+            {
               title: "Product first, mechanism second",
               text: "The first version opened on a technical merge demo. The home page became the board, the two devices got their own screen with plain sentences, and clocks, operations and hashes moved to the How sync works page.",
             },
           ],
           testing: {
             stats: [
-              { value: "86", label: "unit and property tests (Vitest)" },
-              { value: "9", label: "browser tests (Playwright)" },
+              { value: "105", label: "unit and property tests (Vitest)" },
+              { value: "18", label: "browser tests (Playwright)" },
             ],
             text: "CI runs lint, types, tests, the build and the browser tests on every push and pull request:",
             items: [
@@ -326,11 +331,11 @@ export const en: Content = {
               "order keys: there is always a key between two neighbours, and two devices inserting into the same gap get different keys;",
               "the two-device scenario: ten transfers in clock order, the rule for each conflict and both boards equal at the end;",
               "SHA-256 against the FIPS 180-4 test vectors;",
-              "in the browser: a new card, a keyboard move and a rename survive a reload; the two devices end with identical boards; the language switch is remembered.",
+              "in the browser: a new card, a keyboard move and a rename survive a reload; the two devices end with identical boards; two tabs and a simulated phone follow the same board live, offline edits included.",
             ],
           },
           limitations: [
-            "No sync between real devices yet: the laptop and the phone on the two-device screen live in one page with a simulated link. The next step is a small server that stores and relays operations.",
+            "There are no accounts or passwords: anyone with the link to a shared board can see and edit it. Each board takes up to 5,000 edits and 20 screens, and is deleted 30 days after its last edit.",
             "A card's position is last writer wins: when two people move the same card at the same time, one move is discarded, on purpose, so the card can never be duplicated.",
             "Card numbers (TB-n) are picked locally, so two offline copies can create two cards with the same number. The cards stay distinct; only the label repeats.",
             "No accounts: one workspace, saved in the browser.",
