@@ -240,8 +240,8 @@ export const pt: Content = {
         kicker: "Offline-first e CRDT",
         accent: "#EF476F",
         featured: true,
-        description: "Um quadro no estilo Trello que continua funcionando sem internet. Cada mudança fica salva primeiro no navegador, e a sincronização usa um CRDT escrito do zero, sem biblioteca. Uma tela mostra dois aparelhos que editaram o mesmo quadro offline voltando a se conectar, uma mudança por vez, com cada conflito explicado numa frase. TypeScript, React e IndexedDB, em português e inglês.",
-        stack: ["TypeScript", "React", "IndexedDB", "CRDT", "Vite", "Vitest", "Playwright"],
+        description: "Um quadro no estilo Trello que continua funcionando sem internet. Cada mudança fica salva primeiro no navegador, e a sincronização usa um CRDT escrito do zero, sem biblioteca. Uma tela mostra dois aparelhos que editaram o mesmo quadro offline voltando a se conectar, uma mudança por vez, com cada conflito explicado numa frase. Um link ou QR code abre o mesmo quadro no celular, ao vivo. TypeScript, React, IndexedDB e Cloudflare Workers, em português e inglês.",
+        stack: ["TypeScript", "React", "IndexedDB", "CRDT", "Cloudflare Workers", "Vite", "Vitest", "Playwright"],
         demoUrl: "https://rodrigogomesdev.github.io/twinboard/",
         codeUrl: "https://github.com/RodrigoGomesDev/twinboard",
         page: {
@@ -250,11 +250,12 @@ export const pt: Content = {
             { value: "0", label: "dependências no pacote do merge" },
             { value: "6", label: "regras de merge, uma por tipo de dado" },
             { value: "1.000", label: "históricos aleatórios por teste de propriedade" },
-            { value: "95", label: "testes, 9 deles no navegador" },
+            { value: "123", label: "testes, 18 deles no navegador" },
           ],
           what: [
             "O twinboard é um quadro de equipe: listas, cards, etiquetas, membros, pontos e comentários. Dá para criar cards e listas, arrastar entre listas ou mover pelo teclado, e abrir um card para editar. Cada edição é uma operação gravada no IndexedDB, então o quadro funciona sem internet e volta igual depois de recarregar.",
             "A tela Dois aparelhos mostra o mesmo quadro num notebook e num celular que ficaram offline e foram editados separados, em parte nos mesmos cards. Ao colocar os dois online, as dez mudanças passam uma por vez: o painel diz o que cada uma fez e, em cada conflito, qual venceu e por quê. Os dois terminam com o mesmo quadro, e enquanto estão separados dá para editar qualquer um e criar os próprios conflitos.",
+            "O botão Abrir no celular cria um link e um QR code para o mesmo quadro. Quem abre o link vê e edita ao vivo, e o que foi editado sem internet passa para as outras telas quando a conexão volta.",
           ],
           howIntro: "Toda edição vira uma operação com relógio, e o quadro na tela é uma função pura das operações que o aparelho tem: quem tem as mesmas operações vê o mesmo quadro, em qualquer ordem de chegada.",
           diagram: {
@@ -311,14 +312,18 @@ export const pt: Content = {
               text: "Não existe estado mutável fora do log. Isso torna possíveis os testes de propriedade (qualquer ordem de entrega tem de dar o mesmo hash) e deixa a tela de dois aparelhos voltar e avançar sem desfazer nada.",
             },
             {
+              title: "O servidor é só mais um aparelho",
+              text: "A sincronização ao vivo passa por um Cloudflare Worker com um Durable Object por quadro. Ele guarda e repassa operações com o mesmo pacote de merge do navegador e nunca decide um conflito, então o quadro continua funcionando se ele sair do ar.",
+            },
+            {
               title: "O produto primeiro, o mecanismo depois",
               text: "A primeira versão abria numa demonstração técnica do merge. A página inicial virou o quadro, os dois aparelhos ganharam uma tela própria com frases simples, e relógios, operações e hashes ficaram na página Como sincroniza.",
             },
           ],
           testing: {
             stats: [
-              { value: "86", label: "testes unitários e de propriedade (Vitest)" },
-              { value: "9", label: "testes no navegador (Playwright)" },
+              { value: "105", label: "testes unitários e de propriedade (Vitest)" },
+              { value: "18", label: "testes no navegador (Playwright)" },
             ],
             text: "O CI roda lint, tipos, testes, build e os testes no navegador em todo push e pull request:",
             items: [
@@ -326,11 +331,11 @@ export const pt: Content = {
               "chaves de ordem: sempre existe uma chave entre duas vizinhas, e dois aparelhos inserindo no mesmo lugar recebem chaves diferentes;",
               "o cenário dos dois aparelhos: as dez transferências em ordem de relógio, as regras de cada conflito e os dois quadros iguais no fim;",
               "SHA-256 contra os vetores de teste do padrão FIPS 180-4;",
-              "no navegador: um card novo, um movimento pelo teclado e uma renomeação continuam lá depois de recarregar; os dois aparelhos terminam com quadros idênticos; a troca de idioma é lembrada.",
+              "no navegador: um card novo, um movimento pelo teclado e uma renomeação continuam lá depois de recarregar; os dois aparelhos terminam com quadros idênticos; duas abas e um celular simulado seguem o mesmo quadro ao vivo, inclusive depois de editar offline.",
             ],
           },
           limitations: [
-            "Ainda não sincroniza entre aparelhos de verdade: o notebook e o celular da tela de dois aparelhos vivem na mesma página, com uma conexão simulada. A próxima etapa é um servidor pequeno que guarda e repassa as operações.",
+            "Não há contas nem senha: quem tem o link de um quadro compartilhado pode ver e editar. Cada quadro aceita até 5.000 edições e 20 telas, e é apagado 30 dias depois da última edição.",
             "A posição do card segue a regra do último a escrever: quando duas pessoas movem o mesmo card ao mesmo tempo, um dos movimentos é descartado, de propósito, para o card nunca duplicar.",
             "Os números dos cards (TB-n) são escolhidos localmente, então duas cópias offline podem criar dois cards com o mesmo número. Os cards continuam distintos; só o rótulo se repete.",
             "Sem contas: um espaço de trabalho só, salvo no navegador.",
