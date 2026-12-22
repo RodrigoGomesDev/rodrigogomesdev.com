@@ -125,7 +125,7 @@ export const pt: Content = {
     carousel: { label: "Projetos", prev: "Projeto anterior", next: "Próximo projeto", show: "Mostrar" },
     hobby: {
       link: "fora do expediente",
-      title: "Fora do expediente",
+      title: "Fora do expediente: Larguei a caneta",
       intro: "Projetos que faço por diversão, sem nada a ver com o trabalho.",
       back: "Voltar ao portfólio",
       all: "Fora do expediente",

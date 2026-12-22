@@ -125,7 +125,7 @@ export const en: Content = {
     carousel: { label: "Projects", prev: "Previous project", next: "Next project", show: "Show" },
     hobby: {
       link: "off the clock",
-      title: "Off the clock",
+      title: "Off the clock: Pens down",
       intro: "Projects I make for fun, nothing to do with work.",
       back: "Back to the portfolio",
       all: "Off the clock",
