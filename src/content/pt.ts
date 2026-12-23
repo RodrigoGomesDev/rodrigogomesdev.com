@@ -129,6 +129,7 @@ export const pt: Content = {
       intro: "Projetos que faço por diversão, sem nada a ver com o trabalho.",
       back: "Voltar ao portfólio",
       all: "Fora do expediente",
+      packs: { label: "Escolha um pacote", prev: "Pacote anterior", next: "Próximo pacote", play: "Trocar sozinho", pause: "Parar", series: "Série", cards: "cartas" },
     },
     items: [
       {
