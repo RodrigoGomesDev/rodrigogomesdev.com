@@ -51,11 +51,14 @@ export default async function HobbyPage({ params }: PageProps<"/[lang]/hobby">) 
           </p>
         </div>
 
-        {hobbyProjects(lang).map((project) => {
-          const Scene = scenes[project.slug];
-          if (!Scene) throw new Error(`No hobby scene for ${project.slug}`);
-          return <Scene key={project.slug} project={project} href={projectHref(lang, project.slug)} labels={labels} />;
-        })}
+        {/* Every scene is as tall as the tallest one */}
+        <div className="grid auto-rows-fr grid-cols-[minmax(0,1fr)]">
+          {hobbyProjects(lang).map((project) => {
+            const Scene = scenes[project.slug];
+            if (!Scene) throw new Error(`No hobby scene for ${project.slug}`);
+            return <Scene key={project.slug} project={project} href={projectHref(lang, project.slug)} labels={labels} />;
+          })}
+        </div>
       </main>
 
       <footer>

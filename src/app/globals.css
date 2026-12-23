@@ -167,6 +167,16 @@ body::after {
   initial-value: #d5cdfc;
 }
 
+/* Terrassic: block ground drawn by scripts/terrassic-ground.mjs, 56 rows of it above the line */
+.terrassic-ground::before {
+  content: "";
+  position: absolute;
+  inset: -224px 0 0;
+  background: url("/hobby/terrassic-ground.webp") 50% 0 / 1920px 928px repeat-x;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
 .pony-scene {
   --cx: 50%;
   --cy: 13rem;

@@ -468,7 +468,7 @@ export const en: Content = {
         demoUrl: "https://rodrigogomesdev-com.vercel.app/demos/pony-tcg/index.html?lang=en",
         demoLabel: "Play",
         page: {
-          lead: "A My Little Pony card collecting game with 3D packs you tear open with your finger.",
+          lead: "The My Little Pony TCG only exists on paper. This is the digital game it was missing, for opening packs and collecting the cards.",
           facts: [
             { value: "2,908", label: "cards in the full game" },
             { value: "16", label: "collections" },

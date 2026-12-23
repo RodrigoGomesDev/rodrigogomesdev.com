@@ -83,14 +83,14 @@ export function PonyScene({ project, href, labels }: SceneProps) {
       ref={scene}
       aria-labelledby="pony-tcg"
       data-dark={pack.id === "bp3"}
-      className="pony-scene relative isolate overflow-hidden"
+      className="pony-scene relative isolate grid items-center overflow-hidden"
       style={{ "--sky": pack.sky, "--ink": pack.ink, "--dir": dir } as React.CSSProperties}
     >
       <div aria-hidden className="pony-rays" style={{ animationPlayState: seen ? "running" : "paused" }} />
       <div aria-hidden className="pony-ink" />
       <div aria-hidden className="pony-paper" />
 
-      <div className="mx-auto max-w-4xl px-5 pb-10 pt-6 md:pt-12">
+      <div className="mx-auto w-full min-w-0 max-w-4xl px-5 pb-8 pt-6 md:pt-8">
         <div className="flex flex-col items-center gap-2 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="order-2 w-full md:order-1">
             <h2 id="pony-tcg" className="font-[family-name:var(--font-fredoka)] text-5xl font-semibold leading-[0.95] tracking-tight md:text-[3.5rem]">
@@ -126,7 +126,7 @@ export function PonyScene({ project, href, labels }: SceneProps) {
         </div>
 
         <div className="mt-8 flex items-center justify-between gap-4 md:mt-6">
-          <p aria-live={auto ? "off" : "polite"} className="font-[family-name:var(--font-fredoka)] text-lg font-semibold leading-tight">
+          <p aria-live={auto ? "off" : "polite"} className="font-[family-name:var(--font-fredoka)] text-lg font-semibold leading-tight max-[389px]:min-h-22">
             {nameOf(pack)}
             <span className="block text-sm font-medium">
               {pack.count} {t.cards}

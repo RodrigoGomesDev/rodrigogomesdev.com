@@ -468,7 +468,7 @@ export const pt: Content = {
         demoUrl: "https://rodrigogomesdev-com.vercel.app/demos/pony-tcg/index.html?lang=pt",
         demoLabel: "Jogar",
         page: {
-          lead: "Um jogo de colecionar cartas de My Little Pony, com pacotes 3D que você rasga com o dedo.",
+          lead: "O TCG de My Little Pony só existe em papel. Este é o jogo digital que faltava, para abrir pacotes e colecionar as cartas.",
           facts: [
             { value: "2.908", label: "cartas no jogo completo" },
             { value: "16", label: "coleções" },
