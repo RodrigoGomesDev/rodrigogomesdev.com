@@ -1,0 +1,18 @@
+[
+  {"id": "me1", "title": "Moon Edition", "series": "Série 1", "sky": "#D5CDFC", "ink": "#2E2470", "count": 185},
+  {"id": "fm1", "title": "Fun Moments", "series": "Série 1", "sky": "#FFC2A8", "ink": "#6B2347", "count": 127},
+  {"id": "fb", "title": "Friendships Begin", "series": "TCG", "sky": "#FBBDE2", "ink": "#6E1A55", "count": 194},
+  {"id": "me2", "title": "Moon Edition", "series": "Série 2", "sky": "#A9BCFF", "ink": "#1F2E6E", "count": 189},
+  {"id": "rb1", "title": "Rainbow Edition", "series": "Série 1", "sky": "#9DDCFB", "ink": "#10466E", "count": 146},
+  {"id": "fm2", "title": "Fun Moments", "series": "Série 2", "sky": "#A5E6D6", "ink": "#0F4A44", "count": 136},
+  {"id": "bp1", "title": "Fantasy Wonderland", "series": "Booster", "sky": "#B4EED6", "ink": "#134D3C", "count": 191},
+  {"id": "st1", "title": "Star Edition", "series": "Série 1", "sky": "#FFDD94", "ink": "#4B2A80", "count": 105},
+  {"id": "me3", "title": "Moon Edition", "series": "Série 3", "sky": "#F6BCDF", "ink": "#6B1F5E", "count": 290},
+  {"id": "fm3", "title": "Fun Moments", "series": "Série 3", "sky": "#FFCF7D", "ink": "#5E2C06", "count": 148},
+  {"id": "bp2", "title": "Discord!!!", "series": "Booster", "sky": "#DCC4FF", "ink": "#46207A", "count": 191},
+  {"id": "rb2", "title": "Rainbow Edition", "series": "Série 2", "sky": "#FFC0D8", "ink": "#7A1A4A", "count": 170},
+  {"id": "me4", "title": "Moon Edition", "series": "Série 4", "sky": "#AEEBEA", "ink": "#273A80", "count": 162},
+  {"id": "fm4", "title": "Fun Moments", "series": "Série 4", "sky": "#D3C0FA", "ink": "#3B1C6E", "count": 287},
+  {"id": "bp3", "title": "Nightmare Night", "series": "Booster", "sky": "#3B3087", "ink": "#F3EEFF", "count": 190},
+  {"id": "bp4", "title": "Hearth's Warming Eve", "series": "Booster", "sky": "#C4E3FB", "ink": "#1C3D6E", "count": 197}
+]

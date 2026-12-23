@@ -129,6 +129,7 @@ export const en: Content = {
       intro: "Projects I make for fun, nothing to do with work.",
       back: "Back to the portfolio",
       all: "Off the clock",
+      packs: { label: "Pick a pack", prev: "Previous pack", next: "Next pack", play: "Auto-play", pause: "Stop", series: "Series", cards: "cards" },
     },
     items: [
       {

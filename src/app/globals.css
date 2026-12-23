@@ -157,24 +157,82 @@ body::after {
   }
 }
 
-/* Hobby page: the card game's scene. Rays and colours come from its title screen. */
+/*
+ * Hobby page: the card game's scene. Colours follow the pack on the table; the light is painted
+ * by scripts/pony-texture.mjs and turns slowly under a still layer of ink dots and paper.
+ */
+@property --sky {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d5cdfc;
+}
+
 .pony-scene {
-  background:
-    repeating-conic-gradient(from 4deg at var(--rays, 50% 13rem), #ffffff66 0 7deg, #ffffff00 7deg 20deg),
-    #d9cdfb;
+  --cx: 50%;
+  --cy: 13rem;
+  background: var(--sky);
+  color: var(--ink);
+  transition:
+    --sky 0.7s ease,
+    color 0.5s ease;
+}
+
+.pony-rays,
+.pony-ink,
+.pony-paper {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.pony-rays {
+  left: var(--cx);
+  top: var(--cy);
+  width: max(260%, 1500px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: url("/hobby/pony/rays.webp") center / 100% 100%;
+  animation: pony-turn 160s linear infinite;
+  transition: opacity 0.7s ease;
+}
+
+/* Light text on a dark pack: the rays step back */
+.pony-scene[data-dark="true"] .pony-rays {
+  opacity: 0.38;
+}
+
+/* Halftone, heavier towards the corners */
+.pony-ink {
+  inset: 0;
+  background-image: radial-gradient(circle, var(--ink) 1.5px, transparent 1.9px);
+  background-size: 9px 9px;
+  opacity: 0.2;
+  mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent 18rem, #000 64rem);
+}
+
+.pony-paper {
+  inset: 0;
+  background: url("/hobby/pony/paper.webp") 0 0 / 256px;
+}
+
+@keyframes pony-turn {
+  to {
+    rotate: 360deg;
+  }
 }
 
 .pony-fan {
   container-type: inline-size;
   position: relative;
   width: 116%;
-  aspect-ratio: 10 / 7.8;
+  aspect-ratio: 10 / 7.6;
 }
 
 /* The fan runs past the text column, towards the edge of the screen */
 @media (min-width: 768px) {
   .pony-scene {
-    --rays: 66% 50%;
+    --cx: 66%;
+    --cy: 42%;
   }
 
   .pony-fan {
@@ -196,46 +254,63 @@ body::after {
   height: auto;
 }
 
-/* Two arcs of four, one on each side of the pack */
+/* Seven cards on an arc behind the pack; closed, they wait inside it */
 .pony-card {
-  --side: calc(var(--i) - 3.5);
-  --x: calc(var(--side) * 11cqw);
-  --y: calc(var(--side) * var(--side) * 1.3cqw);
-  --lift: 0cqw;
-  top: 5cqw;
-  width: 22cqw;
+  --side: calc(var(--i) - 3);
+  top: 4cqw;
+  width: 23cqw;
   border-radius: 1.1cqw;
-  box-shadow: 0 0.6cqw 1.8cqw #2b1a5e59;
-  translate: calc(-50% + var(--x)) calc(var(--y) + var(--lift));
-  rotate: calc(var(--side) * 7deg);
-  transition: translate 0.25s ease-out;
+  box-shadow: 0 0.6cqw 1.8cqw #1a0f4059;
+  translate: calc(-50% + var(--side) * 12.4cqw) calc(var(--side) * var(--side) * 1.7cqw);
+  rotate: calc(var(--side) * 8deg);
+  transition:
+    translate 0.55s cubic-bezier(0.2, 1.25, 0.4, 1) calc(var(--i) * 45ms),
+    rotate 0.55s cubic-bezier(0.2, 1.25, 0.4, 1) calc(var(--i) * 45ms),
+    scale 0.25s ease-out;
 }
 
-.pony-card:hover {
-  --lift: -4cqw;
+.pony-fan[data-open="false"] .pony-card {
+  translate: -50% 24cqw;
+  rotate: 0deg;
+  transition:
+    translate 0.26s ease-in,
+    rotate 0.26s ease-in;
+}
+
+.pony-fan[data-open="true"] .pony-card:hover {
+  z-index: 3;
+  scale: 1.22;
 }
 
 .pony-pack {
-  top: 23cqw;
-  width: 29cqw;
+  z-index: 2;
+  top: 21cqw;
+  width: 30cqw;
   translate: -50% 0;
-  filter: drop-shadow(0 1.4cqw 1.8cqw #2b1a5e73);
+  filter: drop-shadow(0 1.4cqw 1.8cqw #1a0f4073);
+  animation: pony-land 0.45s cubic-bezier(0.2, 1.3, 0.4, 1);
 }
 
-/* The cards slide out of the pack as the scene scrolls in */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .pony-card {
-      animation: pony-deal linear backwards;
-      animation-timeline: view();
-      animation-range: entry 35% entry 100%;
-    }
+@keyframes pony-land {
+  from {
+    translate: calc(-50% + var(--dir) * 16cqw) -5cqw;
+    rotate: calc(var(--dir) * 14deg);
+    opacity: 0;
   }
 }
 
-@keyframes pony-deal {
-  from {
-    translate: -50% 22cqw;
-    rotate: 0deg;
+.pony-shelf {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pony-rays,
+  .pony-pack {
+    animation: none;
+  }
+
+  .pony-scene,
+  .pony-fan .pony-card {
+    transition: none !important;
   }
 }

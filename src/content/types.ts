@@ -96,7 +96,15 @@ export type Content = {
     /** Carousel controls. */
     carousel: { label: string; prev: string; next: string; show: string };
     /** The page for projects made for fun, and the quiet link to it under the carousel. */
-    hobby: { link: string; title: string; intro: string; back: string; all: string };
+    hobby: {
+      link: string;
+      title: string;
+      intro: string;
+      back: string;
+      all: string;
+      /** The card game's pack picker. */
+      packs: { label: string; prev: string; next: string; play: string; pause: string; series: string; cards: string };
+    };
     items: Project[];
     page: {
       back: string;
