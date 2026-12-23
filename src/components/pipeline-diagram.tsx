@@ -8,7 +8,7 @@ export function PipelineDiagram({
   frame,
 }: {
   input: string;
-  stages: ProjectPage["pipeline"];
+  stages: NonNullable<ProjectPage["pipeline"]>;
   label: string;
   /** Caption for a dashed frame drawn around the stages (e.g. the job that runs them). */
   frame?: string;

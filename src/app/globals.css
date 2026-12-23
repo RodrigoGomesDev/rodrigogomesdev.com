@@ -299,6 +299,37 @@ body::after {
   }
 }
 
+/* A hobby project's own page keeps the look of its scene */
+.hobby-pony-tcg .hobby-body {
+  background: #efe9ff url("/hobby/pony/paper.webp") 0 0 / 256px;
+  color: #2e2470;
+}
+
+.hobby-pony-tcg .hobby-figure {
+  font-family: var(--font-fredoka);
+  color: #b01f6d;
+}
+
+.hobby-screen {
+  box-shadow:
+    0 0 0 6px #fff,
+    0 18px 36px #2e247038;
+}
+
+.hobby-screens {
+  scrollbar-width: none;
+  padding-top: 6px;
+}
+
+.hobby-terrassic .hobby-body {
+  background: #10150c;
+  color: #e6dfcd;
+}
+
+.hobby-terrassic .hobby-figure {
+  color: #e0a13c;
+}
+
 .pony-shelf {
   scrollbar-width: none;
 }
