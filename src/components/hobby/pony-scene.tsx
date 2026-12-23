@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SmartLink } from "@/components/ui";
+import { HobbyLink } from "./transition";
 import packs from "./pony-packs.json";
 import type { SceneProps } from "./types";
 
@@ -103,9 +104,9 @@ export function PonyScene({ project, href, labels }: SceneProps) {
                 {project.demoLabel ?? labels.demo}
               </SmartLink>
               {href && (
-                <SmartLink href={href} className="py-1 underline decoration-2 underline-offset-[6px]">
+                <HobbyLink href={href} slug={project.slug} className="py-1 underline decoration-2 underline-offset-[6px]">
                   {labels.details}
-                </SmartLink>
+                </HobbyLink>
               )}
             </div>
           </div>
