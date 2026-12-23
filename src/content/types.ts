@@ -56,7 +56,8 @@ export type Project = {
   demoLabel?: string;
   /** Other places the project lives, e.g. a mod's store page. */
   moreLinks?: { label: string; href: string }[];
-  codeUrl: string;
+  /** Left out when the repository is private. */
+  codeUrl?: string;
   /** Short category label shown above the name on the card and the project page. */
   kicker?: string;
   /** Accent color for the kicker and project-page highlights; must keep 4.5:1 contrast on the dark background. */

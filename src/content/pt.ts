@@ -455,6 +455,110 @@ export const pt: Content = {
         },
       },
       {
+        name: "My Little Pony TCG",
+        slug: "pony-tcg",
+        kicker: "Jogo de cartas",
+        accent: "#F58AC6",
+        hobby: true,
+        description: "Um jogo de abrir pacotes e colecionar cartas de My Little Pony, no estilo do Pokémon TCG Pocket. O pacote é 3D: você gira, rasga com o dedo e revela as cartas uma a uma. Tem coleção, missões, loja e conquistas, e roda no Android e no navegador. As cartas são da Kayou.",
+        stack: ["TypeScript", "React", "Three.js", "Capacitor", "Cloudflare D1", "Zustand"],
+        demoUrl: "https://rodrigogomesdev-com.vercel.app/demos/pony-tcg/index.html?lang=pt",
+        demoLabel: "Jogar",
+        page: {
+          lead: "Um jogo de colecionar cartas de My Little Pony, com pacotes 3D que você rasga com o dedo.",
+          facts: [
+            { value: "2.908", label: "cartas no jogo completo" },
+            { value: "16", label: "coleções" },
+            { value: "6 h", label: "para ganhar um pacote" },
+            { value: "1%", label: "de chance de um pacote só com raras" },
+          ],
+          what: [
+            "A cada 6 horas o jogo dá um pacote, e até 4 ficam guardados. Você escolhe a coleção, gira o pacote na mão, rasga na linha de corte e passa as cinco cartas uma por uma. As mais raras mudam a luz, o som e o ritmo da abertura.",
+            "Em volta disso há um álbum com filtros, missões diárias, conquistas, uma loja que troca cartas repetidas, a Escolha Mágica e um perfil em forma de carteirinha. A versão para jogar aqui é o mesmo app, com uma amostra de 373 cartas e o progresso salvo só no seu navegador.",
+          ],
+          gallery: [
+            { src: "/projects/pony-tcg-pack.jpg", caption: "Rasgar o pacote, ver as cartas e tirar uma Imersiva." },
+            { src: "/projects/pony-tcg-album.jpg", caption: "A coleção e o perfil." },
+            { src: "/projects/pony-tcg-missions.jpg", caption: "As missões do dia e a loja." },
+          ],
+          howIntro: "O que acontece entre o toque em Abrir e a última carta.",
+          diagram: {
+            input: "toque em Abrir",
+            label: "Fluxo: ao tocar em Abrir, o jogo sorteia as cinco cartas, guarda na coleção, monta o pacote 3D, acompanha o corte com o dedo e revela as cartas.",
+          },
+          pipeline: [
+            {
+              name: "Sortear",
+              file: "pack.ts",
+              output: "5 cartas",
+              text: "Cada posição do pacote tem sua própria tabela de chances. Depois de 10 pacotes sem uma carta de estrela, a próxima é garantida.",
+            },
+            {
+              name: "Guardar",
+              file: "store.ts",
+              output: "coleção salva",
+              text: "As cartas entram na coleção antes da animação, então fechar o app no meio não perde nada.",
+            },
+            {
+              name: "Montar",
+              file: "studio.ts",
+              output: "pacote 3D",
+              text: "O pacote é uma malha do Three.js com textura, relevo e brilho desenhados na hora para cada coleção.",
+            },
+            {
+              name: "Rasgar",
+              file: "studio.ts",
+              output: "corte",
+              text: "Arrastar no meio gira o pacote; arrastar na linha do topo corta. O rasgo acompanha o dedo.",
+            },
+            {
+              name: "Revelar",
+              file: "fx.ts",
+              output: "cartas na mão",
+              text: "Luz, partículas e som sobem com a raridade, e no fim aparece o resumo.",
+            },
+          ],
+          decisions: [
+            {
+              title: "Rasgar é um gesto, não um botão",
+              text: "Na primeira versão qualquer toque abria o pacote. Separei girar de cortar para dar tempo de brincar com ele antes.",
+            },
+            {
+              title: "O sorteio vem antes do show",
+              text: "A animação só mostra um resultado que já está salvo. Se o 3D falhar no aparelho, uma abertura mais simples assume.",
+            },
+            {
+              title: "Um código para Android e navegador",
+              text: "O mesmo app em React vira APK com o Capacitor e também abre pelo navegador, inclusive no iPhone.",
+            },
+          ],
+          testing: {
+            stats: [
+              { value: "2", label: "motores de navegador testados" },
+              { value: "2", label: "tamanhos de tela: celular e computador" },
+            ],
+            text: "Não há testes automáticos no repositório. A conferência é feita jogando, com um script que controla o navegador:",
+            items: [
+              "abrir um pacote do começo ao fim, em tela de celular e de computador;",
+              "repetir no Chrome e no WebKit, o motor do Safari;",
+              "conferir que a versão pública não acessa a nuvem do app.",
+            ],
+          },
+          limitations: [
+            "A versão pública tem 373 das 2.908 cartas e está só em português.",
+            "O progresso fica no navegador: limpar os dados apaga a coleção.",
+            "O código é fechado por causa das imagens, que não são minhas.",
+          ],
+          attribution: {
+            text: "As cartas são da Kayou e My Little Pony é da Hasbro. Este é um projeto de fã, sem fins comerciais e sem vínculo com nenhuma das duas. Os sons são da Kenney, em domínio público (CC0).",
+            links: [
+              { label: "Kayou", href: "https://www.kayouofficial.com/" },
+              { label: "Kenney", href: "https://kenney.nl/" },
+            ],
+          },
+        },
+      },
+      {
         name: "clima-capitais",
         slug: "clima-capitais",
         kicker: "Engenharia de dados",

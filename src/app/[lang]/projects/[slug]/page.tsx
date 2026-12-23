@@ -91,14 +91,16 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
             >
               {project.demoLabel ?? labels.demo} ↗
             </a>
-            <a
-              href={project.codeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-fg/40"
-            >
-              {labels.code} ↗
-            </a>
+            {project.codeUrl && (
+              <a
+                href={project.codeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-fg/40"
+              >
+                {labels.code} ↗
+              </a>
+            )}
             {project.moreLinks?.map((l) => (
               <a
                 key={l.href}
@@ -241,11 +243,13 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                 {project.demoUrl.replace(/^https:\/\//, "")} ↗
               </a>
             </li>
-            <li>
-              <a href={project.codeUrl} target="_blank" rel="noreferrer" className="text-soft underline-offset-4 hover:text-fg hover:underline">
-                {project.codeUrl.replace(/^https:\/\//, "")} ↗
-              </a>
-            </li>
+            {project.codeUrl && (
+              <li>
+                <a href={project.codeUrl} target="_blank" rel="noreferrer" className="text-soft underline-offset-4 hover:text-fg hover:underline">
+                  {project.codeUrl.replace(/^https:\/\//, "")} ↗
+                </a>
+              </li>
+            )}
           </ul>
         </Section>
       </main>
