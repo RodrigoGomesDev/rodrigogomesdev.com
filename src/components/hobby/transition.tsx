@@ -84,7 +84,10 @@ export function HobbyTransitions({ children }: { children: React.ReactNode }) {
 /** The link from a hobby scene to the project's page, with the project's animation. */
 export function HobbyLink({ href, slug, className, children }: { href: string; slug: string; className?: string; children: React.ReactNode }) {
   const go = useContext(GoContext);
+  const router = useRouter();
   const effect = effectFor[slug];
+  // the page is fetched ahead, so the animation never waits on the network
+  useEffect(() => router.prefetch(href), [router, href]);
   return (
     <Link
       href={href}
