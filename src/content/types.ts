@@ -110,6 +110,8 @@ export type Content = {
       all: string;
       /** The card game's pack picker. */
       packs: { label: string; prev: string; next: string; play: string; pause: string; series: string; cards: string };
+      /** The home app's theme picker: the same wall by day, by night and in pink. */
+      walls: { label: string; dia: string; noite: string; rosa: string };
     };
     items: Project[];
     page: {

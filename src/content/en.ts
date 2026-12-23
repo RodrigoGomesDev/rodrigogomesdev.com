@@ -130,6 +130,7 @@ export const en: Content = {
       back: "Back to the portfolio",
       all: "Off the clock",
       packs: { label: "Pick a pack", prev: "Previous pack", next: "Next pack", play: "Auto-play", pause: "Stop", series: "Series", cards: "cards" },
+      walls: { label: "App theme", dia: "Day", noite: "Night", rosa: "Pink" },
     },
     items: [
       {
@@ -423,6 +424,40 @@ export const en: Content = {
               { label: "Kenney", href: "https://kenney.nl/" },
             ],
           },
+        },
+      },
+      {
+        name: "Toca",
+        slug: "toca",
+        kicker: "Home app",
+        accent: "#F0A12C",
+        hobby: true,
+        description: "An app for running a shared home: pantry and shopping list, each person's weekly menu, packed lunches, chores, bills and pet care, with phone reminders at the right time. It works offline and catches up on its own when the connection returns.",
+        stack: ["TypeScript", "Next.js", "React", "Supabase", "Tailwind CSS", "Web Push"],
+        demoUrl: "https://www.toca.work",
+        demoLabel: "Open app",
+        page: {
+          lead: "The whole home in one app: what is in the pantry, what everyone eats this week, whose turn it is to take out the trash and what is left at the end of the month.",
+          facts: [
+            { value: "64", label: "releases shipped" },
+            { value: "9", label: "modules a home turns on or off" },
+            { value: "3", label: "themes: day, night and pink" },
+            { value: "35", label: "screens" },
+          ],
+          what: [
+            "Each home turns on only what it uses. The pantry knows what is running out and builds the shopping list, the menu plans breakfast, lunch and dinner for each person and warns when an ingredient is missing, chores rotate between housemates and bills show what is left in the month. An assistant understands requests like \"we're out of milk\" or \"chicken for dinner tomorrow\".",
+            "Its newest look is glass. The app sits on a wall with window light and a palm's shadow, and the cards, the bottom bar and the sheets let the wall show through, blurred. In dark mode it is the same wall at night. It installs on a phone, has an Android version and keeps everything on the device so it works without signal.",
+          ],
+          gallery: [
+            { src: "/projects/toca/light-hoje.webp", caption: "Today: what comes next and what needs you." },
+            { src: "/projects/toca/light-despensa.webp", caption: "The pantry, with what is running out." },
+            { src: "/projects/toca/light-folha.webp", caption: "A pantry item, on a glass sheet." },
+            { src: "/projects/toca/light-cardapio.webp", caption: "The weekly menu, per person." },
+            { src: "/projects/toca/dark-hoje.webp", caption: "The same wall, at night." },
+            { src: "/projects/toca/dark-compras.webp", caption: "Things the home wants, with price and priority." },
+            { src: "/projects/toca/pink-despensa.webp", caption: "The pink theme." },
+            { src: "/projects/toca/pink-aparencia.webp", caption: "Picking a theme." },
+          ],
         },
       },
       {

@@ -130,6 +130,7 @@ export const pt: Content = {
       back: "Voltar ao portfólio",
       all: "Fora do expediente",
       packs: { label: "Escolha um pacote", prev: "Pacote anterior", next: "Próximo pacote", play: "Trocar sozinho", pause: "Parar", series: "Série", cards: "cartas" },
+      walls: { label: "Tema do app", dia: "Dia", noite: "Noite", rosa: "Rosa" },
     },
     items: [
       {
@@ -423,6 +424,40 @@ export const pt: Content = {
               { label: "Kenney", href: "https://kenney.nl/" },
             ],
           },
+        },
+      },
+      {
+        name: "Toca",
+        slug: "toca",
+        kicker: "App da casa",
+        accent: "#F0A12C",
+        hobby: true,
+        description: "Um app para organizar a casa de quem mora junto: despensa e lista de compras, cardápio da semana por pessoa, marmita, tarefas, contas e os cuidados do bicho, com aviso no celular na hora certa. Funciona sem internet e se acerta sozinho quando ela volta.",
+        stack: ["TypeScript", "Next.js", "React", "Supabase", "Tailwind CSS", "Web Push"],
+        demoUrl: "https://www.toca.work",
+        demoLabel: "Abrir app",
+        page: {
+          lead: "A casa num app só: o que tem na despensa, o que cada um come na semana, de quem é a vez do lixo e quanto sobra no mês.",
+          facts: [
+            { value: "64", label: "versões publicadas" },
+            { value: "9", label: "módulos que a casa liga ou desliga" },
+            { value: "3", label: "temas: dia, noite e rosa" },
+            { value: "35", label: "telas" },
+          ],
+          what: [
+            "Cada casa liga só o que usa. A despensa sabe o que está acabando e monta a lista de compras, o cardápio planeja café, almoço e janta de cada pessoa e avisa quando falta ingrediente, as tarefas se revezam entre quem mora junto e as contas mostram quanto sobra no mês. Um assistente entende pedidos como \"acabou o leite\" ou \"janta amanhã é frango\".",
+            "O visual mais novo é de vidro. O app fica em cima de uma parede com luz de janela e sombra de palmeira, e os cartões, a barra de baixo e as folhas deixam a parede aparecer desfocada. No tema escuro é a mesma parede à noite. É um app instalável no celular, com uma versão para Android, e guarda tudo no aparelho para funcionar sem sinal.",
+          ],
+          gallery: [
+            { src: "/projects/toca/light-hoje.webp", caption: "Hoje: o que vem a seguir e o que precisa de você." },
+            { src: "/projects/toca/light-despensa.webp", caption: "A despensa, com o que está acabando." },
+            { src: "/projects/toca/light-folha.webp", caption: "Um item da despensa, numa folha de vidro." },
+            { src: "/projects/toca/light-cardapio.webp", caption: "O cardápio da semana, por pessoa." },
+            { src: "/projects/toca/dark-hoje.webp", caption: "A mesma parede, à noite." },
+            { src: "/projects/toca/dark-compras.webp", caption: "Desejos da casa, com preço e prioridade." },
+            { src: "/projects/toca/pink-despensa.webp", caption: "O tema rosa." },
+            { src: "/projects/toca/pink-aparencia.webp", caption: "Escolher o tema." },
+          ],
         },
       },
       {
