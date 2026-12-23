@@ -321,8 +321,52 @@ body::after {
   padding-top: 6px;
 }
 
+/* Old print over the pictures, drawn by scripts/terrassic-texture.mjs */
+.terrassic-print {
+  background:
+    linear-gradient(to top, #10150c, #10150c00 14%),
+    url("/hobby/terrassic-print.webp") 50% calc(100% + 9.5rem) / auto 34rem no-repeat;
+}
+
+.terrassic-paper,
+.hobby-terrassic .hobby-body::before {
+  background: url("/hobby/pony/paper.webp") 0 0 / 256px;
+  opacity: 0.38;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .terrassic-print {
+    background:
+      linear-gradient(to top, #10150c99, #10150c00 55%),
+      url("/hobby/terrassic-print.webp") 50% 100% / cover;
+  }
+}
+
+/* On the plain dark below, the paper shows as pale fibres */
+.hobby-terrassic .hobby-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.13;
+  mix-blend-mode: normal;
+}
+
+/* The last dots of the print, at the sides of the text */
+.hobby-terrassic .hobby-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle, #34432180 2px, transparent 2.5px) 0 0 / 11px 11px;
+  mask-image: linear-gradient(to right, #000, transparent max(3%, calc(50% - 30rem)), transparent min(97%, calc(50% + 30rem)), #000);
+  pointer-events: none;
+}
+
 .hobby-terrassic .hobby-body {
-  background: #10150c;
+  background: #161c10;
   color: #e6dfcd;
 }
 
