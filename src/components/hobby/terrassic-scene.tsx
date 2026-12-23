@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { SmartLink } from "@/components/ui";
+import { SceneLink } from "./transition";
 import wordmark from "../../../public/hobby/terrassic-wordmark.webp";
 import type { SceneProps } from "./types";
 
@@ -43,9 +44,9 @@ export function TerrassicScene({ project, href, labels }: SceneProps) {
               {project.demoLabel ?? labels.demo}
             </SmartLink>
             {[...(href ? [{ label: labels.details, href }] : []), ...(project.moreLinks ?? []), ...(project.codeUrl ? [{ label: labels.code, href: project.codeUrl }] : [])].map((l) => (
-              <SmartLink key={l.href} href={l.href} className="py-1 underline decoration-[#E0A13C] decoration-2 underline-offset-[6px] hover:text-white">
+              <SceneLink key={l.href} href={l.href} details={href} slug={project.slug} className="py-1 underline decoration-[#E0A13C] decoration-2 underline-offset-[6px] hover:text-white">
                 {l.label}
-              </SmartLink>
+              </SceneLink>
             ))}
           </div>
         </div>

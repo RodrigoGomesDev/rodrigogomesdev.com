@@ -489,3 +489,63 @@ body::after {
     background: #2a2330;
   }
 }
+
+/* Opening a hobby project: each one has its own animation (components/hobby/transition-effects.ts). Inside a view
+   transition the browser's own cross-fade is off and the decorations are named layers above the pages. */
+.hobby-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+html.hobby-vt::view-transition-group(*),
+html.hobby-vt::view-transition-old(*),
+html.hobby-vt::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.hobby-vt::view-transition-group(hobby-glare) {
+  mix-blend-mode: screen;
+}
+
+.gota-shadow,
+.gota-caustic {
+  border-radius: 50%;
+}
+
+.gota-spec,
+.gota-spec2 {
+  position: absolute;
+  border-radius: 50%;
+  transform: rotate(-28deg);
+}
+
+.gota-spec {
+  left: 14%;
+  top: 9%;
+  width: 44%;
+  height: 26%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.35) 55%, rgb(255 255 255 / 0));
+  filter: blur(1px);
+}
+
+.gota-spec2 {
+  left: 66%;
+  top: 70%;
+  width: 14%;
+  height: 9%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0));
+}
+
+.gota-caustic {
+  background: radial-gradient(closest-side, rgb(255 246 220 / 0.95), rgb(255 214 140 / 0.55) 45%, rgb(255 214 140 / 0));
+  filter: blur(2px);
+}
+
+.gota-shadow {
+  background: radial-gradient(closest-side, rgb(70 34 6 / 0.38), rgb(70 34 6 / 0));
+  filter: blur(4px);
+}
