@@ -455,6 +455,110 @@ export const en: Content = {
         },
       },
       {
+        name: "My Little Pony TCG",
+        slug: "pony-tcg",
+        kicker: "Card game",
+        accent: "#F58AC6",
+        hobby: true,
+        description: "A game about opening packs and collecting My Little Pony cards, in the style of Pokémon TCG Pocket. The pack is 3D: you spin it, tear it with your finger and reveal the cards one by one. It has a collection, missions, a shop and achievements, and runs on Android and in the browser. The cards are by Kayou.",
+        stack: ["TypeScript", "React", "Three.js", "Capacitor", "Cloudflare D1", "Zustand"],
+        demoUrl: "https://rodrigogomesdev-com.vercel.app/demos/pony-tcg/index.html?lang=en",
+        demoLabel: "Play",
+        page: {
+          lead: "A My Little Pony card collecting game with 3D packs you tear open with your finger.",
+          facts: [
+            { value: "2,908", label: "cards in the full game" },
+            { value: "16", label: "collections" },
+            { value: "6 h", label: "to earn a pack" },
+            { value: "1%", label: "chance of an all-rare pack" },
+          ],
+          what: [
+            "The game gives you a pack every 6 hours and stores up to 4. You pick a collection, spin the pack in your hand, tear it along the cut line and go through the five cards one at a time. The rarer ones change the light, the sound and the pace of the opening.",
+            "Around that there is an album with filters, daily missions, achievements, a shop that takes duplicate cards, the Magic Pick and a profile drawn as a membership card. The version you can play here is the same app, with a sample of 373 cards and progress saved only in your browser.",
+          ],
+          gallery: [
+            { src: "/projects/pony-tcg-pack.jpg", caption: "Tearing the pack, going through the cards and pulling an Immersive." },
+            { src: "/projects/pony-tcg-album.jpg", caption: "The collection and the profile." },
+            { src: "/projects/pony-tcg-missions.jpg", caption: "Daily missions and the shop." },
+          ],
+          howIntro: "What happens between tapping Open and the last card.",
+          diagram: {
+            input: "tap on Open",
+            label: "Flow: when you tap Open, the game draws five cards, saves them to the collection, builds the 3D pack, follows the finger as it cuts and reveals the cards.",
+          },
+          pipeline: [
+            {
+              name: "Draw",
+              file: "pack.ts",
+              output: "5 cards",
+              text: "Each position in the pack has its own odds table. After 10 packs without a star card, the next one is guaranteed.",
+            },
+            {
+              name: "Save",
+              file: "store.ts",
+              output: "saved collection",
+              text: "Cards join the collection before the animation, so closing the app halfway loses nothing.",
+            },
+            {
+              name: "Build",
+              file: "studio.ts",
+              output: "3D pack",
+              text: "The pack is a Three.js mesh with texture, relief and foil drawn on the fly for each collection.",
+            },
+            {
+              name: "Tear",
+              file: "studio.ts",
+              output: "cut",
+              text: "Dragging across the middle spins the pack; dragging along the top line cuts it. The tear follows the finger.",
+            },
+            {
+              name: "Reveal",
+              file: "fx.ts",
+              output: "cards in hand",
+              text: "Light, particles and sound rise with rarity, and a summary closes the opening.",
+            },
+          ],
+          decisions: [
+            {
+              title: "Tearing is a gesture, not a button",
+              text: "In the first version any touch opened the pack. I split spinning from cutting so there is time to play with it first.",
+            },
+            {
+              title: "The draw comes before the show",
+              text: "The animation only shows a result that is already saved. If 3D fails on a device, a simpler opening takes over.",
+            },
+            {
+              title: "One codebase for Android and the browser",
+              text: "The same React app becomes an APK through Capacitor and also opens in the browser, iPhone included.",
+            },
+          ],
+          testing: {
+            stats: [
+              { value: "2", label: "browser engines tested" },
+              { value: "2", label: "screen sizes: phone and desktop" },
+            ],
+            text: "The repository has no automated tests. I check it by playing, with a script that drives the browser:",
+            items: [
+              "open a pack from start to finish, on phone and desktop screens;",
+              "repeat it in Chrome and in WebKit, the engine behind Safari;",
+              "confirm the public version never reaches the app's cloud.",
+            ],
+          },
+          limitations: [
+            "The public version has 373 of the 2,908 cards and is only in Portuguese.",
+            "Progress lives in the browser: clearing its data erases the collection.",
+            "The code is closed because of the images, which are not mine.",
+          ],
+          attribution: {
+            text: "The cards are by Kayou and My Little Pony belongs to Hasbro. This is a non-commercial fan project, not affiliated with either. The sounds are by Kenney, in the public domain (CC0).",
+            links: [
+              { label: "Kayou", href: "https://www.kayouofficial.com/" },
+              { label: "Kenney", href: "https://kenney.nl/" },
+            ],
+          },
+        },
+      },
+      {
         name: "clima-capitais",
         slug: "clima-capitais",
         kicker: "Data engineering",

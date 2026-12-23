@@ -85,7 +85,7 @@ export default async function HobbyPage({ params }: PageProps<"/[lang]/hobby">) 
                         {labels.details} →
                       </SmartLink>
                     )}
-                    {[{ label: project.demoLabel ?? labels.demo, href: project.demoUrl }, ...(project.moreLinks ?? []), { label: labels.code, href: project.codeUrl }].map((l) => (
+                    {[{ label: project.demoLabel ?? labels.demo, href: project.demoUrl }, ...(project.moreLinks ?? []), ...(project.codeUrl ? [{ label: labels.code, href: project.codeUrl }] : [])].map((l) => (
                       <SmartLink key={l.href} href={l.href} className="text-muted underline-offset-4 hover:text-fg hover:underline">
                         {l.label} ↗
                       </SmartLink>
