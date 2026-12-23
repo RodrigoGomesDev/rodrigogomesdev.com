@@ -167,16 +167,6 @@ body::after {
   initial-value: #d5cdfc;
 }
 
-/* Terrassic: block ground drawn by scripts/terrassic-ground.mjs, 56 rows of it above the line */
-.terrassic-ground::before {
-  content: "";
-  position: absolute;
-  inset: -224px 0 0;
-  background: url("/hobby/terrassic-ground.webp") 50% 0 / 1920px 928px repeat-x;
-  image-rendering: pixelated;
-  pointer-events: none;
-}
-
 .pony-scene {
   --cx: 50%;
   --cy: 13rem;
@@ -307,6 +297,37 @@ body::after {
     rotate: calc(var(--dir) * 14deg);
     opacity: 0;
   }
+}
+
+/* A hobby project's own page keeps the look of its scene */
+.hobby-pony-tcg .hobby-body {
+  background: #efe9ff url("/hobby/pony/paper.webp") 0 0 / 256px;
+  color: #2e2470;
+}
+
+.hobby-pony-tcg .hobby-figure {
+  font-family: var(--font-fredoka);
+  color: #b01f6d;
+}
+
+.hobby-screen {
+  box-shadow:
+    0 0 0 6px #fff,
+    0 18px 36px #2e247038;
+}
+
+.hobby-screens {
+  scrollbar-width: none;
+  padding-top: 6px;
+}
+
+.hobby-terrassic .hobby-body {
+  background: #10150c;
+  color: #e6dfcd;
+}
+
+.hobby-terrassic .hobby-figure {
+  color: #e0a13c;
 }
 
 .pony-shelf {

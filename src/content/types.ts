@@ -17,14 +17,24 @@ export type Job = {
 };
 
 /** Long-form content for a project's own page (/[lang]/projects/[slug]). */
-export type ProjectPage = {
+export type ProjectPage = PageBase & (WriteUp | { [K in keyof WriteUp]?: undefined });
+
+type PageBase = {
   /** One-line summary shown under the title. */
   lead: string;
   /** Optional headline figures shown under the lead. */
   facts?: { value: string; label: string }[];
   what: string[];
-  /** Optional 16:9 pictures shown after the description. */
+  /** Optional pictures shown after the description: 16:9, or portrait screens on a hobby project. */
   gallery?: { src: string; caption: string }[];
+  /** Credit for third-party data, shown in its own section. */
+  attribution?: { text: string; links: { label: string; href: string }[] };
+  /** Example queries for the embedded console (tinysql only). */
+  examples?: { title: string; sql: string }[];
+};
+
+/** The engineering half of the page. Hobby projects leave it out. */
+type WriteUp = {
   /** Sentence introducing the pipeline diagram. */
   howIntro: string;
   /** What enters the pipeline (left terminal) and an accessible description of the diagram. */
@@ -40,10 +50,6 @@ export type ProjectPage = {
   decisions: { title: string; text: string }[];
   testing: { stats: { value: string; label: string }[]; text: string; items: string[] };
   limitations: string[];
-  /** Credit for third-party data, shown in its own section. */
-  attribution?: { text: string; links: { label: string; href: string }[] };
-  /** Example queries for the embedded console (tinysql only). */
-  examples?: { title: string; sql: string }[];
 };
 
 export type Project = {

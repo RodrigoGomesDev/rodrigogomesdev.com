@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getContent, hasLocale, hobbyHref, locales, projectHref, projectsWithPages, type Locale } from "@/content";
+import { getContent, hasLocale, locales, projectHref, projectsWithPages, type Locale } from "@/content";
+import { HobbyProject } from "@/components/hobby/hobby-project";
 import { SiteHeader } from "@/components/site-header";
 import { PipelineDiagram } from "@/components/pipeline-diagram";
 import { Scramble } from "@/components/scramble";
@@ -43,6 +44,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
   const found = find(lang, slug);
   if (!found) notFound();
   const { project, page } = found;
+  if (page.howIntro === undefined) return <HobbyProject lang={found.lang} project={project} />;
   const otherLang: Locale = found.lang === "pt" ? "en" : "pt";
   const labels = getContent(found.lang).projects;
   const other = getContent(otherLang).projects;
@@ -57,10 +59,10 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
       >
         <section className="py-16 md:py-20">
           <Link
-            href={project.hobby ? hobbyHref(found.lang) : `/${found.lang}#projects`}
+            href={`/${found.lang}#projects`}
             className="font-mono text-xs text-muted transition-colors hover:text-fg"
           >
-            ← <Scramble to={project.hobby ? other.hobby.all : other.page.back}>{project.hobby ? labels.hobby.all : labels.page.back}</Scramble>
+            ← <Scramble to={other.page.back}>{labels.page.back}</Scramble>
           </Link>
           {project.kicker && (
             <p className="mt-6 font-mono text-xs uppercase tracking-[0.2em] text-(--project-accent,var(--color-muted))">{project.kicker}</p>

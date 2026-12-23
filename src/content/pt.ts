@@ -375,84 +375,11 @@ export const pt: Content = {
             "O Terrassic leva o Cretáceo Superior para o Minecraft: Tyrannosaurus, Triceratops, Spinosaurus, Quetzalcoatlus, Mosasaurus e outros, cada um com modelo, cores, animações, ninho e voz próprios. O tamanho segue o maior fóssil bem documentado de cada espécie, com um bloco valendo um metro.",
             "Eles se comportam como animais. Manadas mantêm um sentinela acordado e fogem juntas, bandos caçam a presa mais fraca, rivais duelam até um recuar e a Maiasaura cobre os ovos com folhas. Dá para nocautear uma criatura com zarabatana ou criá-la desde o ovo, alimentar, pôr a sela e sair andando, nadando ou voando. Em volta disso há construção primitiva, um Caderno de Campo e regras do mundo que se mudam de dentro do jogo.",
           ],
+          attribution: { text: "Projeto independente, sem vínculo com a Mojang ou a Microsoft.", links: [] },
           gallery: [
-            { src: "/projects/terrassic-herd.jpg", caption: "Uma manada de Gallimimus foge de um Carnotaurus." },
-            { src: "/projects/terrassic-nest.jpg", caption: "Um Protoceratops defende o ninho de um Velociraptor." },
-            { src: "/projects/terrassic-beach.jpg", caption: "Um bando de Velociraptors em volta de um Pteranodon caído." },
-          ],
-          howIntro: "Cada dinossauro começa como código em Python e termina como um animal no jogo.",
-          diagram: {
-            input: "espécie",
-            label: "Pipeline: uma espécie descrita em Python vira modelo 3D, recebe textura e animações, passa por checagens automáticas e entra no jogo como entidade Java com comportamento próprio.",
-          },
-          pipeline: [
-            {
-              name: "Modelar",
-              file: "geo.py",
-              output: "modelo 3D",
-              text: "Ossos e cubos são descritos em Python a partir das medidas da espécie e exportados nos formatos do Blockbench e do GeckoLib.",
-            },
-            {
-              name: "Pintar",
-              file: "skin.py",
-              output: "texturas",
-              text: "A pele é pintada por código, com listras e manchas que continuam de um cubo para o outro, e cores diferentes para macho e fêmea.",
-            },
-            {
-              name: "Animar",
-              file: "anims.py",
-              output: "animações",
-              text: "Andar, atacar, dormir, duelar e cair nocauteado são curvas geradas por código e exportadas como animações do GeckoLib.",
-            },
-            {
-              name: "Conferir",
-              file: "check_project.py",
-              output: "recursos válidos",
-              text: "Um script confere modelos, texturas, animações, sons e traduções antes do build: arquivo que falta, osso sem pai ou chave sem tradução reprova.",
-            },
-            {
-              name: "Dar vida",
-              file: "entity/ai",
-              output: "animal no jogo",
-              text: "Em Java, cada animal combina objetivos como seguir a manada, emboscar, duelar, guardar o ninho ou fugir.",
-            },
-          ],
-          decisions: [
-            {
-              title: "Arte gerada por código",
-              text: "Com modelo, pele e animação em Python, corrigir uma proporção ou um passo é mudar um número e gerar de novo, e o histórico de cada animal fica no Git.",
-            },
-            {
-              title: "Qualidade antes de quantidade",
-              text: "O mod tem 59 espécies registradas, mas só as 28 refeitas uma a uma aparecem no mundo. As outras voltam quando ganharem modelo e comportamento novos.",
-            },
-            {
-              title: "Um código, vários carregadores",
-              text: "A lógica fica num módulo comum e só a entrada de cada carregador muda: Fabric e Forge na 1.20.1, Fabric e NeoForge na 1.21.1.",
-            },
-            {
-              title: "Agentes de IA com quadro de coordenação",
-              text: "Desenvolvo com agentes de IA trabalhando em paralelo. Um quadro no repositório diz quem mexe em quê, e a aprovação visual de cada animal é minha.",
-            },
-          ],
-          testing: {
-            stats: [
-              { value: "18", label: "testes das ferramentas de validação" },
-              { value: "59", label: "espécies conferidas a cada build" },
-            ],
-            text: "O CI confere os recursos e compila Fabric e Forge em todo push na main. Fora dele, scripts sobem servidores reais de Minecraft para testar o que só aparece jogando:",
-            items: [
-              "domesticação por nocaute, com cliques reais de alimentação e o progresso conferido depois de reiniciar o servidor;",
-              "dois clientes conectados por rede ao mesmo servidor, com reconexão e dados salvos;",
-              "voo, separação das manadas e movimento medidos dentro do servidor;",
-              "limite de animais por região dividido entre jogadores.",
-            ],
-          },
-          limitations: [
-            "Só o Cretáceo Superior está em jogo. As outras eras e o modo história são planos, e a história vem desligada.",
-            "O desempenho foi medido em servidor com 8 jogadores simulados; servidores cheios ainda não foram testados.",
-            "O código é aberto (LGPL-3.0), mas modelos, texturas, sons e nome não podem ser redistribuídos.",
-            "É um projeto independente, sem vínculo com a Mojang ou a Microsoft.",
+            { src: "/hobby/terrassic-herd.jpg", caption: "Uma manada de Gallimimus foge de um Carnotaurus." },
+            { src: "/hobby/terrassic-nest.jpg", caption: "Um Protoceratops defende o ninho de um Velociraptor." },
+            { src: "/hobby/terrassic-beach.jpg", caption: "Um bando de Velociraptors em volta de um Pteranodon caído." },
           ],
         },
       },
@@ -470,87 +397,24 @@ export const pt: Content = {
         page: {
           lead: "O TCG de My Little Pony só existe em papel. Este é o jogo digital que faltava, para abrir pacotes e colecionar as cartas.",
           facts: [
-            { value: "2.908", label: "cartas no jogo completo" },
+            { value: "2.908", label: "cartas" },
             { value: "16", label: "coleções" },
             { value: "6 h", label: "para ganhar um pacote" },
             { value: "1%", label: "de chance de um pacote só com raras" },
           ],
           what: [
             "A cada 6 horas o jogo dá um pacote, e até 4 ficam guardados. Você escolhe a coleção, gira o pacote na mão, rasga na linha de corte e passa as cinco cartas uma por uma. As mais raras mudam a luz, o som e o ritmo da abertura.",
-            "Em volta disso há um álbum com filtros, missões diárias, conquistas, uma loja que troca cartas repetidas, a Escolha Mágica e um perfil em forma de carteirinha. A versão para jogar aqui é o mesmo app, com uma amostra de 373 cartas e o progresso salvo só no seu navegador.",
+            "Em volta disso há um álbum com filtros, missões diárias, conquistas, uma loja que troca cartas repetidas, a Escolha Mágica e um perfil em forma de carteirinha. A versão para jogar aqui é o mesmo app, com todas as cartas e o progresso salvo no seu navegador.",
           ],
           gallery: [
-            { src: "/projects/pony-tcg-pack.jpg", caption: "Rasgar o pacote, ver as cartas e tirar uma Imersiva." },
-            { src: "/projects/pony-tcg-album.jpg", caption: "A coleção e o perfil." },
-            { src: "/projects/pony-tcg-missions.jpg", caption: "As missões do dia e a loja." },
-          ],
-          howIntro: "O que acontece entre o toque em Abrir e a última carta.",
-          diagram: {
-            input: "toque em Abrir",
-            label: "Fluxo: ao tocar em Abrir, o jogo sorteia as cinco cartas, guarda na coleção, monta o pacote 3D, acompanha o corte com o dedo e revela as cartas.",
-          },
-          pipeline: [
-            {
-              name: "Sortear",
-              file: "pack.ts",
-              output: "5 cartas",
-              text: "Cada posição do pacote tem sua própria tabela de chances. Depois de 10 pacotes sem uma carta de estrela, a próxima é garantida.",
-            },
-            {
-              name: "Guardar",
-              file: "store.ts",
-              output: "coleção salva",
-              text: "As cartas entram na coleção antes da animação, então fechar o app no meio não perde nada.",
-            },
-            {
-              name: "Montar",
-              file: "studio.ts",
-              output: "pacote 3D",
-              text: "O pacote é uma malha do Three.js com textura, relevo e brilho desenhados na hora para cada coleção.",
-            },
-            {
-              name: "Rasgar",
-              file: "studio.ts",
-              output: "corte",
-              text: "Arrastar no meio gira o pacote; arrastar na linha do topo corta. O rasgo acompanha o dedo.",
-            },
-            {
-              name: "Revelar",
-              file: "fx.ts",
-              output: "cartas na mão",
-              text: "Luz, partículas e som sobem com a raridade, e no fim aparece o resumo.",
-            },
-          ],
-          decisions: [
-            {
-              title: "Rasgar é um gesto, não um botão",
-              text: "Na primeira versão qualquer toque abria o pacote. Separei girar de cortar para dar tempo de brincar com ele antes.",
-            },
-            {
-              title: "O sorteio vem antes do show",
-              text: "A animação só mostra um resultado que já está salvo. Se o 3D falhar no aparelho, uma abertura mais simples assume.",
-            },
-            {
-              title: "Um código para Android e navegador",
-              text: "O mesmo app em React vira APK com o Capacitor e também abre pelo navegador, inclusive no iPhone.",
-            },
-          ],
-          testing: {
-            stats: [
-              { value: "2", label: "motores de navegador testados" },
-              { value: "2", label: "tamanhos de tela: celular e computador" },
-            ],
-            text: "Não há testes automáticos no repositório. A conferência é feita jogando, com um script que controla o navegador:",
-            items: [
-              "abrir um pacote do começo ao fim, em tela de celular e de computador;",
-              "repetir no Chrome e no WebKit, o motor do Safari;",
-              "conferir que a versão pública não acessa a nuvem do app.",
-            ],
-          },
-          limitations: [
-            "A versão pública tem 373 das 2.908 cartas e está só em português.",
-            "O progresso fica no navegador: limpar os dados apaga a coleção.",
-            "O código é fechado por causa das imagens, que não são minhas.",
+            { src: "/projects/pony-tcg/title.webp", caption: "A abertura." },
+            { src: "/projects/pony-tcg/home.webp", caption: "Escolher o pacote do dia." },
+            { src: "/projects/pony-tcg/tear.webp", caption: "Rasgar na linha, com o dedo." },
+            { src: "/projects/pony-tcg/card.webp", caption: "Uma carta Coroa, a mais rara." },
+            { src: "/projects/pony-tcg/album.webp", caption: "A coleção." },
+            { src: "/projects/pony-tcg/missions.webp", caption: "Missões do dia." },
+            { src: "/projects/pony-tcg/shop.webp", caption: "Repetidas viram brilhos na loja." },
+            { src: "/projects/pony-tcg/profile.webp", caption: "A carteirinha de colecionador." },
           ],
           attribution: {
             text: "As cartas são da Kayou e My Little Pony é da Hasbro. Este é um projeto de fã, sem fins comerciais e sem vínculo com nenhuma das duas. Os sons são da Kenney, em domínio público (CC0).",

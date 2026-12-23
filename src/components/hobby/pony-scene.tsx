@@ -74,6 +74,7 @@ export function PonyScene({ project, href, labels }: SceneProps) {
     if (row && el) row.scrollTo({ left: el.offsetLeft - (row.clientWidth - el.clientWidth) / 2, behavior: "smooth" });
   }, [active]);
 
+  const Title = href ? "h2" : "h1";
   const pack = packs[active];
   const nameOf = (p: (typeof packs)[number]) => (p.series.startsWith("Série") ? `${p.title}, ${p.series.replace("Série", t.series)}` : p.title);
   const control = "grid size-11 cursor-pointer place-items-center rounded-full border-2 border-current transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current";
@@ -93,17 +94,19 @@ export function PonyScene({ project, href, labels }: SceneProps) {
       <div className="mx-auto w-full min-w-0 max-w-4xl px-5 pb-8 pt-6 md:pt-8">
         <div className="flex flex-col items-center gap-2 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="order-2 w-full md:order-1">
-            <h2 id="pony-tcg" className="font-[family-name:var(--font-fredoka)] text-5xl font-semibold leading-[0.95] tracking-tight md:text-[3.5rem]">
+            <Title id="pony-tcg" className="font-[family-name:var(--font-fredoka)] text-5xl font-semibold leading-[0.95] tracking-tight md:text-[3.5rem]">
               {project.name}
-            </h2>
+            </Title>
             <p className="mt-5 text-lg leading-snug">{project.page?.lead}</p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 font-[family-name:var(--font-fredoka)] font-medium">
               <SmartLink href={project.demoUrl} className="rounded-full bg-[#c2257a] px-8 py-3 text-lg text-white shadow-[0_4px_0_#8a1455] transition-transform hover:-translate-y-0.5 active:translate-y-0.5">
                 {project.demoLabel ?? labels.demo}
               </SmartLink>
-              <SmartLink href={href} className="py-1 underline decoration-2 underline-offset-[6px]">
-                {labels.details}
-              </SmartLink>
+              {href && (
+                <SmartLink href={href} className="py-1 underline decoration-2 underline-offset-[6px]">
+                  {labels.details}
+                </SmartLink>
+              )}
             </div>
           </div>
 
@@ -161,7 +164,7 @@ export function PonyScene({ project, href, labels }: SceneProps) {
           ))}
         </div>
 
-        <p className="mt-6 max-w-xl text-xs leading-relaxed">{project.page?.attribution?.text}</p>
+        {href && <p className="mt-6 max-w-xl text-xs leading-relaxed">{project.page?.attribution?.text}</p>}
       </div>
     </section>
   );
