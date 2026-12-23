@@ -25,11 +25,12 @@ export function TerrassicScene({ project, href, labels }: SceneProps) {
             fill
             priority={i === 0}
             sizes="100vw"
-            className={`object-cover transition-opacity duration-500 motion-reduce:transition-none ${i === shot ? "opacity-100" : "opacity-0"}`}
+            className={`object-cover object-[68%_50%] transition-opacity md:object-center duration-500 motion-reduce:transition-none ${i === shot ? "opacity-100" : "opacity-0"}`}
           />
         ))}
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,#10150c,#10150c00_35%)] md:bg-[linear-gradient(to_top,#10150cf2,#10150cb0_28%,#10150c00_62%)]" />
+        <div aria-hidden className="terrassic-print absolute inset-0" />
       </div>
+      <div aria-hidden className="terrassic-paper absolute inset-0" />
 
       <div className="relative mx-auto flex w-full max-w-4xl flex-col gap-8 px-5 pb-10 md:grow md:flex-row md:items-end md:justify-between md:pb-10">
         <div className="-mt-10 max-w-md md:mt-0">
