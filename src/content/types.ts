@@ -66,6 +66,8 @@ export type Project = {
   featured?: boolean;
   /** Made for fun: listed on /[lang]/hobby instead of the home page. */
   hobby?: boolean;
+  /** Describes the lead picture on the hobby page. */
+  coverCaption?: string;
   page?: ProjectPage;
 };
 

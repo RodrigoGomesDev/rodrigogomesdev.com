@@ -156,3 +156,86 @@ body::after {
     animation: none;
   }
 }
+
+/* Hobby page: the card game's scene. Rays and colours come from its title screen. */
+.pony-scene {
+  background:
+    repeating-conic-gradient(from 4deg at var(--rays, 50% 13rem), #ffffff66 0 7deg, #ffffff00 7deg 20deg),
+    #d9cdfb;
+}
+
+.pony-fan {
+  container-type: inline-size;
+  position: relative;
+  width: 116%;
+  aspect-ratio: 10 / 7.8;
+}
+
+/* The fan runs past the text column, towards the edge of the screen */
+@media (min-width: 768px) {
+  .pony-scene {
+    --rays: 66% 50%;
+  }
+
+  .pony-fan {
+    width: 100%;
+    margin-left: 5%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pony-fan {
+    width: 122%;
+  }
+}
+
+.pony-card,
+.pony-pack {
+  position: absolute;
+  left: 50%;
+  height: auto;
+}
+
+/* Two arcs of four, one on each side of the pack */
+.pony-card {
+  --side: calc(var(--i) - 3.5);
+  --x: calc(var(--side) * 11cqw);
+  --y: calc(var(--side) * var(--side) * 1.3cqw);
+  --lift: 0cqw;
+  top: 5cqw;
+  width: 22cqw;
+  border-radius: 1.1cqw;
+  box-shadow: 0 0.6cqw 1.8cqw #2b1a5e59;
+  translate: calc(-50% + var(--x)) calc(var(--y) + var(--lift));
+  rotate: calc(var(--side) * 7deg);
+  transition: translate 0.25s ease-out;
+}
+
+.pony-card:hover {
+  --lift: -4cqw;
+}
+
+.pony-pack {
+  top: 23cqw;
+  width: 29cqw;
+  translate: -50% 0;
+  filter: drop-shadow(0 1.4cqw 1.8cqw #2b1a5e73);
+}
+
+/* The cards slide out of the pack as the scene scrolls in */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pony-card {
+      animation: pony-deal linear backwards;
+      animation-timeline: view();
+      animation-range: entry 35% entry 100%;
+    }
+  }
+}
+
+@keyframes pony-deal {
+  from {
+    translate: -50% 22cqw;
+    rotate: 0deg;
+  }
+}
