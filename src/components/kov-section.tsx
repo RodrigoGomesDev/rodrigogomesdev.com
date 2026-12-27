@@ -32,7 +32,7 @@ export function KovCard({ lang, k }: { lang: Locale; k: Content["kov"] }) {
           </Link>
         </h3>
         <div className="mt-2 flex-1">
-          <p className="line-clamp-3 text-sm leading-relaxed text-soft">{k.description}</p>
+          <p className="line-clamp-6 text-sm leading-relaxed text-soft sm:line-clamp-3">{k.description}</p>
         </div>
         <div className="mt-4">
           <Tags items={k.stack} />

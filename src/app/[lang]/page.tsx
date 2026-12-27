@@ -265,7 +265,7 @@ function ProjectCard({
           )}
         </h3>
         <div className="mt-2 flex-1">
-          <p className="line-clamp-3 text-sm leading-relaxed text-soft">{project.description}</p>
+          <p className="line-clamp-6 text-sm leading-relaxed text-soft sm:line-clamp-3">{project.description}</p>
         </div>
         <div className="mt-4">
           <Tags items={project.stack} />
