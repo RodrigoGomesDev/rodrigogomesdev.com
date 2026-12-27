@@ -269,7 +269,7 @@ export const en: Content = {
         name: "KIEV",
         slug: "kiev",
         kicker: "My own language model",
-        accent: "#6E9BFF",
+        accent: "#E3BD8E",
         featured: true,
         wip: true,
         description:

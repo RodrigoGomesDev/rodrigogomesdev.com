@@ -268,7 +268,7 @@ export const pt: Content = {
         name: "KIEV",
         slug: "kiev",
         kicker: "Modelo de linguagem próprio",
-        accent: "#6E9BFF",
+        accent: "#E3BD8E",
         featured: true,
         wip: true,
         description:
