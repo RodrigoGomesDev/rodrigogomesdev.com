@@ -71,6 +71,8 @@ export type Project = {
   accent?: string;
   /** Drawn as a wide card spanning the whole Projects grid. */
   featured?: boolean;
+  /** Card picture, when this language has its own; /projects/<slug>.jpg otherwise. */
+  image?: string;
   /** Still being built: the card says so. */
   wip?: boolean;
   /** Made for fun: listed on /[lang]/hobby instead of the home page. */

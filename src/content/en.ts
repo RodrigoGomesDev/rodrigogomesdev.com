@@ -141,6 +141,7 @@ export const en: Content = {
       {
         name: "Koklo",
         slug: "koklo",
+        image: "/projects/koklo-en.jpg",
         kicker: "Mac browser",
         accent: "#5FB7C9",
         featured: true,

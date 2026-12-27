@@ -237,7 +237,7 @@ function ProjectCard({
     >
       <div className="relative aspect-[2/1] overflow-hidden border-b border-line">
         <Image
-          src={`/projects/${project.slug}.jpg`}
+          src={project.image ?? `/projects/${project.slug}.jpg`}
           alt=""
           fill
           sizes="(min-width: 640px) 464px, 78vw"
