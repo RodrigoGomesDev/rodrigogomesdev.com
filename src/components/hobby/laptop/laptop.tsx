@@ -39,7 +39,7 @@ const loaded = (slide: HTMLElement) =>
 type Stop = { name: string; href: string };
 
 /**
- * A laptop whose screen goes through the hobby projects. Clicking it turns the camera to the screen, gets close until
+ * A laptop on a black desk, whose screen goes through the hobby projects. Clicking it turns the camera to the screen, gets close until
  * it fills the window, and opens that project's page. The slides are the children, in the same order as the stops.
  */
 export function HobbyLaptop({ stops, openLabel, children }: { stops: Stop[]; openLabel: string; children: React.ReactNode }) {
@@ -129,7 +129,7 @@ export function HobbyLaptop({ stops, openLabel, children }: { stops: Stop[]; ope
     zooming.current = true;
     await busy.current;
     const box = stage.current!;
-    const { left, top, width } = box.getBoundingClientRect();
+    const { left, top, width } = world.current!.getBoundingClientRect();
     const scale = width / WORLD.w;
     // the window, or its width on a phone held upright, in the screen's own proportion
     const vw = document.documentElement.clientWidth, vh = innerHeight, ratio = SCREEN.w / SCREEN.h;
@@ -141,7 +141,7 @@ export function HobbyLaptop({ stops, openLabel, children }: { stops: Stop[]; ope
     box.style.containerType = "normal";
     box.style.zIndex = "50";
     box.setAttribute("data-zooming", "");
-    Object.assign(world.current!.style, { position: "fixed", left: `${left}px`, top: `${top}px`, transform: `scale(${scale})` });
+    Object.assign(world.current!.style, { position: "fixed", left: `${left}px`, top: `${top}px`, right: "auto", bottom: "auto", transformOrigin: "0 0", transform: `scale(${scale})` });
     backdrop.current!.style.background = slidesOf(screen.current!)[at.current].dataset.ground!;
     const fading = box.querySelectorAll<HTMLElement>("[data-away]");
     await tween(1050, (t) => {
@@ -157,6 +157,27 @@ export function HobbyLaptop({ stops, openLabel, children }: { stops: Stop[]; ope
       <div ref={backdrop} aria-hidden className="lap-backdrop" />
       <div ref={world} className="lap-world">
         <div ref={rig} className="lap-rig">
+          {/*
+           * The desk runs past the picture's box, as far as the window goes. Its edges follow the laptop's own
+           * perspective: the far one closes in with the hinge, the near one with the front of the base.
+           */}
+          <svg data-away aria-hidden viewBox={`0 0 ${WORLD.w} ${WORLD.h}`} className="lap-desk">
+            <defs>
+              <linearGradient id="lap-top" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#151517" />
+                <stop offset="1" stopColor="#0b0b0c" />
+              </linearGradient>
+              <radialGradient id="lap-light">
+                <stop offset="0" stopColor="#fff" stopOpacity="0.07" />
+                <stop offset="1" stopColor="#fff" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <path d="M-1600 727 2900 808V1138L-1600 874Z" fill="url(#lap-top)" />
+            <path d="M-1600 874 2900 1138V1196L-1600 926Z" fill="#09090a" />
+            <path d="M-1600 727 2900 808" className="lap-edge" />
+            <path d="M-1600 874 2900 1138" className="lap-edge" />
+            <ellipse cx="800" cy="925" rx="800" ry="120" transform="rotate(3 800 925)" fill="url(#lap-light)" />
+          </svg>
           <svg data-away aria-hidden viewBox={`0 0 ${WORLD.w} ${WORLD.h}`} className="lap-shadow">
             <path d="M70 952 645 980 1110 1000 1420 962 1535 936" />
           </svg>

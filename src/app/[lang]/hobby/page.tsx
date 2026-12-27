@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/hobby">): 
 const MOCKUP = "https://www.figma.com/community/file/1241073564943997468/edefers-macbook-mockups";
 const CC_BY = "https://creativecommons.org/licenses/by/4.0/";
 
-/** Projects made for fun, kept apart from the home page. A laptop goes through them, each drawn from its own world. */
+/** Projects made for fun, kept apart from the home page. A laptop on a desk goes through them, each drawn from its own world. */
 export default async function HobbyPage({ params }: PageProps<"/[lang]/hobby">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
@@ -40,37 +40,42 @@ export default async function HobbyPage({ params }: PageProps<"/[lang]/hobby">) 
       <SiteHeader lang={lang} home={false} switchHref={hobbyHref(otherLang)} />
 
       <main>
-        <div className="mx-auto max-w-4xl px-5 pb-8 pt-10">
-          <Link href={`/${lang}#projects`} className="font-mono text-xs text-muted transition-colors hover:text-fg">
-            ← <Scramble to={o.back}>{h.back}</Scramble>
-          </Link>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
-            <Scramble to={o.title}>{h.title}</Scramble>
-          </h1>
-          <p className="mt-2 text-soft">
-            <Scramble to={o.intro}>{h.intro}</Scramble>
-          </p>
-        </div>
-
-        <div className="mx-auto max-w-6xl px-3 pb-6">
+        <div className="lap-scene">
+          <div className="lap-intro">
+            <Link href={`/${lang}#projects`} className="font-mono text-xs text-muted transition-colors hover:text-fg">
+              ← <Scramble to={o.back}>{h.back}</Scramble>
+            </Link>
+            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance md:text-4xl">
+              <Scramble to={o.title}>{h.title}</Scramble>
+            </h1>
+            <p className="mt-3 text-soft">
+              <Scramble to={o.intro}>{h.intro}</Scramble>
+            </p>
+          </div>
           <HobbyLaptop stops={projects.map((p) => ({ name: p.name, href: projectHref(lang, p.slug) }))} openLabel={h.open}>
             <LaptopScreens lang={lang} projects={projects} />
           </HobbyLaptop>
-          <p className="mx-auto mt-6 max-w-4xl px-2 text-center text-xs leading-relaxed text-muted">
-            <a href={MOCKUP} target="_blank" rel="noreferrer" className="underline underline-offset-4">
-              {h.credit.mockup}
-            </a>{" "}
-            (
-            <a href={CC_BY} target="_blank" rel="noreferrer" className="underline underline-offset-4">
-              CC BY 4.0
-            </a>
-            ). {h.credit.cards}.
-          </p>
         </div>
       </main>
 
       <footer>
-        <div className="mx-auto max-w-4xl px-5 py-8 text-sm text-muted">{c.footer}</div>
+        <div className="mx-auto flex max-w-4xl items-start justify-between gap-6 px-5 py-8 text-sm text-muted">
+          <span>{c.footer}</span>
+          {/* the mockup's licence asks for its author to be named: kept one click away */}
+          <details className="text-right text-xs">
+            <summary className="cursor-pointer list-none">{h.credit.label}</summary>
+            <p className="mt-2">
+              <a href={MOCKUP} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+                {h.credit.mockup}
+              </a>{" "}
+              (
+              <a href={CC_BY} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+                CC BY 4.0
+              </a>
+              )
+            </p>
+          </details>
+        </div>
       </footer>
     </>
   );

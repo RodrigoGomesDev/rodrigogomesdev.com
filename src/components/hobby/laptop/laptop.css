@@ -1,34 +1,91 @@
-/* The hobby page's laptop (laptop.tsx) and what its screen shows (screens.tsx). Screen sizes are in its 1280 x 832. */
+/* The hobby page's desk and laptop (laptop.tsx) and what its screen shows (screens.tsx). Screen sizes are in its 1280 x 832. */
+
+/* the desk fills the window under the header, with the title over the empty corner above the keyboard */
+.lap-scene {
+  position: relative;
+  height: calc(100svh - 65px);
+  min-height: 540px;
+}
+
+.lap-intro {
+  position: absolute;
+  left: max(20px, 4vw);
+  top: clamp(24px, 9%, 96px);
+  z-index: 1;
+  width: min(24rem, 30vw);
+}
 
 .lap-stage {
-  position: relative;
-  /* as wide as fits under the title without scrolling, when the window allows */
-  width: min(100%, max(34rem, (100svh - 17rem) * 1.54));
-  margin-inline: auto;
-  aspect-ratio: 1600 / 1040;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  container-type: inline-size;
+  container-type: size;
 }
 
 .lap-world {
   position: absolute;
-  left: 0;
-  top: 0;
+  right: 0;
+  bottom: 0;
   width: 1600px;
   height: 1040px;
-  transform-origin: 0 0;
-  /* the stage's width over 1600px, as a plain number */
-  transform: scale(tan(atan2(100cqw, 1600px)));
+  transform-origin: 100% 100%;
+  /* as big as the room allows with the whole laptop in it: plain numbers out of the stage's size */
+  transform: scale(min(tan(atan2(100cqw, 1540px)), tan(atan2(100cqh, 1040px)))) translateY(-20px);
+}
+
+/* held upright: the title first, then the desk close around the laptop's screen */
+@media (max-width: 767px), (max-aspect-ratio: 1 / 1) {
+  .lap-scene {
+    height: auto;
+    min-height: 0;
+  }
+
+  .lap-intro {
+    position: static;
+    width: auto;
+    padding: 32px 20px 16px;
+  }
+
+  .lap-stage {
+    position: relative;
+    aspect-ratio: 1080 / 1060;
+    container-type: inline-size;
+  }
+
+  .lap-world {
+    left: 0;
+    top: 0;
+    right: auto;
+    bottom: auto;
+    transform-origin: 0 0;
+    transform: scale(tan(atan2(100cqw, 1080px))) translate(-510px, -20px);
+  }
 }
 
 .lap-rig,
+.lap-desk,
 .lap-shadow {
   position: absolute;
   inset: 0;
   transform-origin: 0 0;
 }
 
+.lap-desk {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lap-edge {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.2);
+  stroke-width: 2.5px;
+}
+
 .lap-shadow {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   fill: none;
   stroke: rgb(0 0 0 / 0.5);
   stroke-width: 30px;
