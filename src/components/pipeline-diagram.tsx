@@ -24,7 +24,7 @@ export function PipelineDiagram({
   ));
 
   return (
-    <figure role="img" aria-label={label} className="rounded-2xl border border-line bg-surface/80 p-5 backdrop-blur-sm lg:px-4">
+    <figure role="img" aria-label={label} className="rounded-2xl border border-line bg-surface/80 p-5 backdrop-blur-sm lg:px-2">
       <div aria-hidden className="flex flex-col items-stretch lg:flex-row lg:items-center">
         <Terminal>{input}</Terminal>
         <Arrow short />

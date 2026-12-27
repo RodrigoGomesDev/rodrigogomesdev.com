@@ -2,9 +2,9 @@ import type { Content } from "./types";
 
 export const en: Content = {
   meta: {
-    title: "Rodrigo Gomes · AI Engineer, Data",
+    title: "Rodrigo Gomes · AI Engineer · Data",
     description:
-      "AI Engineer in São Paulo, Brazil, applying AI to data: structured data from messy sources, plain-language questions over databases, and the quality and cost of LLM pipelines. Background in data engineering and full-stack development with TypeScript, Python and PostgreSQL.",
+      "AI Engineer in São Paulo: LLMs in production data pipelines, a language model trained from scratch, and a background in data engineering and full stack.",
   },
   nav: {
     experience: "Experience",
@@ -18,8 +18,8 @@ export const en: Content = {
     role: "AI Engineer · Data",
     location: "São Paulo, Brazil",
     summary: [
-      "I apply AI to data: getting structured data out of messy sources, answering questions about a database in plain language, and measuring the quality and cost of LLM pipelines.",
-      "My background is data engineering and full-stack development with TypeScript, Python, Node.js, React and PostgreSQL. As a Data Engineer, I added LLMs and web search to company matching.",
+      "I apply AI to data: getting structured data out of messy sources, answering questions about a database in plain language, and measuring the quality and cost of LLM pipelines. My background is full stack, with TypeScript, Python, Node.js, React and PostgreSQL.",
+      "As a Data Engineer, I used LLMs and web search to raise brand-to-company matching from 47% to 80%. On my own, I trained a 97.5M-parameter language model from scratch.",
     ],
     cta: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
   },
@@ -39,9 +39,9 @@ export const en: Content = {
         role: "Data Engineer",
         period: "Nov 2025 – Nov 2026",
         highlights: [
+          "Added web search and OpenAI LLMs to company matching, raising brand-to-CNPJ identification from 47% to 80%.",
           "Built and operated the company's data platform: 133 public data sources integrated and 982 million records.",
           "Automated collection with 141 GitHub Actions workflows and Slack alerts that point to the cause of each failure; 17 CAPTCHA-protected sources are now collected with Browserbase.",
-          "Added web search and OpenAI LLMs to company matching, raising brand-to-CNPJ identification from 47% to 80%.",
           "Built ETL pipelines in C# (.NET 9) and TypeScript for Brazil's federal company registry: 69 million companies with autocomplete search.",
           "Set up Kubernetes deployments on DigitalOcean with GitOps via ArgoCD, mandatory CI and 6,996 automated tests.",
         ],
@@ -118,7 +118,7 @@ export const en: Content = {
   projects: {
     title: "Projects",
     intro:
-      "Personal projects. The main one is Kov, the IDE I use every day. I build the others from scratch to understand how the tools I use work inside; the finished ones have a live demo.",
+      "A language model, a browser, a SQL engine and a compiler, written from scratch to understand every part. Kov is the IDE I work in every day, and the finished projects have a live demo.",
     demo: "Live demo",
     code: "Code",
     details: "Details",
@@ -147,14 +147,14 @@ export const en: Content = {
         featured: true,
         wip: true,
         description:
-          "A Mac browser built from scratch that remembers what you read and shows the way back to it. Tabs in a sidebar, spaces, split view and search across what you have read, all kept on the computer. Written in Swift on the WebKit that ships with macOS, with no third-party dependencies.",
+          "A native Mac browser that remembers what you read: it finds any sentence, even offline, and shows the way back to the page. Swift, no dependencies.",
         stack: ["Swift", "SwiftUI", "AppKit", "WebKit", "SQLite"],
         codeUrl: "https://github.com/RodrigoGomesDev/koklo",
         page: {
           lead: "A Mac browser that remembers what you read and shows the way back to it.",
           facts: [
             {
-              value: "13k",
+              value: "15k",
               label: "lines of Swift",
             },
             {
@@ -162,18 +162,18 @@ export const en: Content = {
               label: "third-party dependencies",
             },
             {
-              value: "93",
+              value: "96",
               label: "tests of the data rules",
             },
             {
-              value: "1",
-              label: "local SQLite file",
+              value: "100%",
+              label: "of the memory kept on the Mac",
             },
           ],
           what: [
             "Koklo is a native Mac browser. The engine that draws pages is the WebKit that ships with macOS; everything else, from the sidebar to the memory, is written here with no third-party libraries. The name comes from the Greek kokhlos, a spiral shell.",
             "It starts from a common problem: you read something, close the tab and never find it again. Koklo keeps the text of what you read, finds any sentence offline, opens the page at that paragraph and says why it came first. It also draws the way to the current page, from the search to the last link.",
-            "For daily use: tabs in a sidebar, folders, spaces, split view, one field for everything and idle tabs that give the computer its memory back. The project is in development.",
+            "For daily use: tabs in a sidebar, folders, spaces, themes, split view, one field for everything and idle tabs that give the computer its memory back. The project is in development.",
           ],
           gallery: [
             {
@@ -242,7 +242,7 @@ export const en: Content = {
           testing: {
             stats: [
               {
-                value: "93",
+                value: "96",
                 label: "automated tests",
               },
               {
@@ -269,15 +269,15 @@ export const en: Content = {
         name: "KIEV",
         slug: "kiev",
         image: "/projects/kiev-en.jpg",
-        kicker: "My own language model",
+        kicker: "Machine learning from scratch",
         accent: "#E3BD8E",
         featured: true,
         wip: true,
         description:
-          "A language model written from scratch, with no weights from any other model: tokenizer, transformer and training. It has 97.5 million parameters, read Portuguese and English text on free Kaggle GPUs, took conversation lessons and runs on a Mac with no internet.",
-        stack: ["Python", "MLX", "PyTorch", "Transformer", "BPE"],
+          "A 97.5M-parameter language model built from scratch: tokenizer, transformer, pretraining on 1.9 billion tokens, fine-tuning and evaluation.",
+        stack: ["Python", "PyTorch", "MLX", "Transformer", "BPE", "Fine-tuning"],
         page: {
-          lead: "A language model written from scratch that runs on my Mac with no internet.",
+          lead: "A 97.5M-parameter language model, written from scratch and trained until it could hold a conversation. It runs on my Mac, with no internet.",
           facts: [
             {
               value: "97.5M",
@@ -285,7 +285,7 @@ export const en: Content = {
             },
             {
               value: "1.9B",
-              label: "tokens read",
+              label: "tokens read in pretraining",
             },
             {
               value: "0",
@@ -293,18 +293,18 @@ export const en: Content = {
             },
             {
               value: "$0",
-              label: "spent on GPUs, on Kaggle",
+              label: "on GPUs, free on Kaggle",
             },
           ],
           what: [
-            "KIEV is a small GPT-style model whose tokenizer, transformer, training and chat are code from this project. Nothing comes from another model: no weights and no answers generated by another AI.",
-            "It learns in two stages. First it reads a lot of text, in Portuguese and English, to learn the language. Then it takes conversation lessons from examples written by people, to learn to answer and to have a voice of its own. The chat runs entirely on the computer.",
-            "It is an alpha, still in development: it holds a conversation but still gets facts wrong. The goal is to understand every part of a language model by building one.",
+            "KIEV is a GPT-style language model where every part is code from this project: the tokenizer, the transformer, the training loop, the fine-tuning, the exam and the chat. It uses no weights from another model and has no teacher model.",
+            "Training has two stages. In pretraining it reads 1.9 billion tokens of web and Wikipedia text in Portuguese (71%) and English (26%), plus books, and learns to predict the next piece. Then comes fine-tuning, on conversations and lessons from open datasets written by people, so it learns to answer. The chat runs entirely on the computer.",
+            "It is an alpha, still in development: it holds a conversation and answers direct questions, but still gets facts and sums wrong. Each new version is measured on a fixed exam, not only by its training loss.",
           ],
           howIntro: "From raw text to an answer in the chat.",
           diagram: {
             input: "text",
-            label: "From raw text to the chat: gathering, tokenizer, reading, conversation lessons and chat.",
+            label: "From raw text to the chat: gathering, tokenizer, pretraining, fine-tuning and chat.",
           },
           pipeline: [
             {
@@ -317,39 +317,39 @@ export const en: Content = {
               name: "tokenizer",
               file: "bpe.py",
               output: "16k tokens",
-              text: "Learns which pairs of pieces most often appear together and joins them. Any new word can still be written with smaller pieces.",
+              text: "A byte-level BPE written from scratch: it learns which pairs most often appear together and merges them. It encodes and decodes any text without losing anything.",
             },
             {
-              name: "reading",
+              name: "pretrain",
               file: "train.py",
               output: "base model",
-              text: "A 12-layer transformer learns to guess the next piece. The large run used two free T4 GPUs on Kaggle.",
+              text: "A 12-layer transformer, width 768 and a 1,024-token context, with RoPE, SwiGLU and RMSNorm. Trained with AdamW on a cosine schedule: about 30 hours on a free Kaggle T4, in three sessions.",
             },
             {
-              name: "lessons",
+              name: "finetune",
               file: "conversa.py",
               output: "model that answers",
-              text: "A short training run on conversations written by people. Only KIEV's lines count towards the error, and it learns where to stop.",
+              text: "Short training runs on open conversation datasets and 30,000 lessons of questions, reading and sums. Only KIEV's lines count towards the loss, and it learns where to stop.",
             },
             {
               name: "chat",
               file: "chat.py",
               output: "answer",
-              text: "A local page with versions, source reading and a notebook where you can teach it the right answer.",
+              text: "A local page with versions, source reading, a repetition brake and a notebook where you can teach it the right answer.",
             },
           ],
           decisions: [
             {
               title: "No teacher model",
-              text: "Using another AI to generate examples would be faster, but the voice and the answers would no longer be its own.",
+              text: "Distilling another AI would be faster, but the voice and the answers would no longer be its own. It studies open datasets, plus a small personality seed written for the project.",
             },
             {
-              title: "Two versions of the same model",
-              text: "MLX on the Mac and PyTorch on NVIDIA cards, with the same names and the same weights file. Tests check that both produce the same numbers.",
+              title: "Two implementations, one model",
+              text: "MLX on the Mac and PyTorch on NVIDIA cards, with the same names and the same weights file. Tests check that both produce the same numbers, and training on two cards reaches the same weights as on one, to the seventh decimal.",
             },
             {
-              title: "An exam on top of the error",
-              text: "60 questions in 6 subjects. The reading ones are about made-up things, so the answer is only in the text given.",
+              title: "Evaluation beyond the loss",
+              text: "A fixed exam on facts, reading, sums, identity and English. The reading questions are about made-up things, so the answer is only in the text given. In the first round of lessons, correct facts went from 10 to 16 out of 27.",
             },
             {
               title: "No experiment deleted",
@@ -359,15 +359,15 @@ export const en: Content = {
           testing: {
             stats: [
               {
-                value: "43",
+                value: "44",
                 label: "automated tests",
               },
               {
-                value: "2.9",
-                label: "error on unseen text, reading stage",
+                value: "2.905",
+                label: "validation loss in pretraining",
               },
             ],
-            text: "Tests cover the model's arithmetic and the path of the data.",
+            text: "Tests cover the model's math and the path of the data:",
             items: [
               "the tokenizer encodes and decodes any text without losing anything;",
               "the hand-written attention matches the optimised version;",
@@ -375,7 +375,7 @@ export const en: Content = {
             ],
           },
           limitations: [
-            "It often gets facts wrong and sometimes repeats itself.",
+            "It often gets facts and sums wrong and sometimes repeats itself.",
             "It is small next to commercial models, which have hundreds of billions of parameters.",
             "The code is not public yet.",
           ],
@@ -388,7 +388,7 @@ export const en: Content = {
         accent: "#E8590C",
         featured: true,
         description:
-          "A public page that shows, live, what I am building on GitHub: commits, pull requests, CI runs and deploys from all my public projects. It works like a terminal dashboard in the spirit of htop, keyboard included, and the space bar replays the whole day in 60 seconds. A TypeScript collector on GitHub Actions and a React front end, with no server of its own.",
+          "A live, htop-style dashboard of what I am building on GitHub: commits, PRs, CI and deploys, with the whole day replayed in 60 seconds. No server.",
         stack: ["TypeScript", "React", "GitHub GraphQL", "GitHub Actions", "Vite", "Vitest"],
         demoUrl: "https://rodrigogomesdev.github.io/workbench/",
         codeUrl: "https://github.com/RodrigoGomesDev/workbench",
@@ -413,7 +413,7 @@ export const en: Content = {
           pipeline: [
             {
               name: "Query",
-              file: "src/collector",
+              file: "collector/",
               output: "GraphQL + REST",
               text: "One GraphQL query, with an aliased field per repository, fetches commits on the main branch, the latest pull requests and deployments with their latest status. Actions runs come from the REST API, filtered by date. A repository that does not resolve is reported and skipped without failing the run.",
             },
@@ -470,7 +470,7 @@ export const en: Content = {
           ],
           testing: {
             stats: [
-              { value: "47", label: "tests (Vitest)" },
+              { value: "51", label: "tests (Vitest)" },
               { value: "0", label: "real API calls in the tests" },
             ],
             text: "The tests use real API responses recorded as fixtures:",
@@ -494,10 +494,10 @@ export const en: Content = {
       {
         name: "twinboard",
         slug: "twinboard",
-        kicker: "Offline-first and CRDT",
+        kicker: "Distributed systems",
         accent: "#EF476F",
         featured: true,
-        description: "A Trello-style board that keeps working with the network off. Every change is saved in the browser first, and sync runs on a CRDT written from scratch, with no library. One screen shows two devices that edited the same board offline coming back together, one change at a time, with every clash explained in a sentence. A link or QR code opens the same board on a phone, live. TypeScript, React, IndexedDB and Cloudflare Workers, in English and Portuguese.",
+        description: "A Trello-style board that works offline, synced by a CRDT written from scratch. One screen shows two devices converging, with every conflict explained.",
         stack: ["TypeScript", "React", "IndexedDB", "CRDT", "Cloudflare Workers", "Vite", "Vitest", "Playwright"],
         demoUrl: "https://rodrigogomesdev.github.io/twinboard/",
         codeUrl: "https://github.com/RodrigoGomesDev/twinboard",
@@ -507,7 +507,7 @@ export const en: Content = {
             { value: "0", label: "dependencies in the merge package" },
             { value: "6", label: "merge rules, one per kind of data" },
             { value: "1,000", label: "random histories per property test" },
-            { value: "123", label: "tests, 18 of them in the browser" },
+            { value: "166", label: "tests, 23 of them in the browser" },
           ],
           what: [
             "twinboard is a team board: lists, cards, labels, members, points and comments. You can add cards and lists, drag cards between lists or move them with the keyboard, and open a card to edit it. Every edit is an operation saved in IndexedDB, so the board works offline and comes back the same after a reload.",
@@ -579,8 +579,8 @@ export const en: Content = {
           ],
           testing: {
             stats: [
-              { value: "105", label: "unit and property tests (Vitest)" },
-              { value: "18", label: "browser tests (Playwright)" },
+              { value: "143", label: "unit and property tests (Vitest)" },
+              { value: "23", label: "browser tests (Playwright)" },
             ],
             text: "CI runs lint, types, tests, the build and the browser tests on every push and pull request:",
             items: [
@@ -715,7 +715,7 @@ export const en: Content = {
         accent: "#6cb4e4",
         featured: true,
         description:
-          "A daily data pipeline in TypeScript: weather and air quality for Brazil's 27 state capitals from Open-Meteo, checked against zod contracts and 18 quality checks, then loaded idempotently into Hive-partitioned Parquet with DuckDB. The dashboard queries the files with DuckDB-WASM, right in the browser.",
+          "A daily pipeline for Brazil's 27 state capitals: weather and air quality gated by contracts and 18 checks, stored as Parquet and queried in the browser.",
         stack: ["TypeScript", "DuckDB", "Parquet", "Zod", "GitHub Actions"],
         demoUrl: "https://rodrigogomesdev.github.io/clima-capitais/",
         codeUrl: "https://github.com/RodrigoGomesDev/clima-capitais",
@@ -810,7 +810,7 @@ export const en: Content = {
           ],
           testing: {
             stats: [
-              { value: "49", label: "tests (Vitest)" },
+              { value: "60", label: "tests (Vitest)" },
               { value: "0", label: "real HTTP calls: the APIs are mocked" },
             ],
             text: "The tests cover every layer, including the idempotency guarantees:",
@@ -844,8 +844,9 @@ export const en: Content = {
       {
         name: "tinysql",
         slug: "tinysql",
+        kicker: "Databases",
         description:
-          "A SQL engine written from scratch: lexer, parser, planner, optimizer (predicate pushdown, hash joins) and executor. Load a CSV and query it with JOINs, GROUP BY and aggregates.",
+          "A SQL engine written from scratch in TypeScript: parser, planner, optimizer with predicate pushdown and hash joins, and executor. Queries CSVs in the browser.",
         stack: ["TypeScript", "React", "Vitest"],
         demoUrl: "https://rodrigogomesdev.github.io/tinysql/",
         codeUrl: "https://github.com/RodrigoGomesDev/tinysql",
@@ -970,8 +971,9 @@ WHERE genre = 'Drama';`,
       {
         name: "kiwi",
         slug: "kiwi-lang",
+        kicker: "Compiler",
         description:
-          "A small statically typed language that compiles to WebAssembly. The compiler emits the .wasm binary byte by byte, with a type checker and error messages that suggest fixes.",
+          "A typed language whose hand-written compiler emits WebAssembly byte by byte, with a type checker and errors that suggest the fix.",
         stack: ["TypeScript", "WebAssembly", "CodeMirror"],
         demoUrl: "https://rodrigogomesdev.github.io/kiwi-lang/",
         codeUrl: "https://github.com/RodrigoGomesDev/kiwi-lang",
@@ -1069,8 +1071,9 @@ WHERE genre = 'Drama';`,
       {
         name: "regex-automata",
         slug: "regex-automata",
+        kicker: "Automata",
         description:
-          "Compiles regular expressions into a Thompson NFA, a DFA and a minimal DFA, then animates the automaton matching the input step by step.",
+          "A regex compiler that builds an NFA, a DFA and a minimal DFA, draws all three and animates the match step by step.",
         stack: ["TypeScript", "React", "SVG"],
         demoUrl: "https://rodrigogomesdev.github.io/regex-automata/",
         codeUrl: "https://github.com/RodrigoGomesDev/regex-automata",
@@ -1166,8 +1169,9 @@ WHERE genre = 'Drama';`,
       {
         name: "json2types",
         slug: "json2types",
+        kicker: "Developer tool",
         description:
-          "Paste JSON samples and get TypeScript types, Zod schemas and JSON Schema. Samples are merged, so missing fields become optional and conflicting types become unions or enums.",
+          "TypeScript types, Zod schemas and JSON Schema inferred from many JSON samples, with optionals, unions and enums. Tests compile what it emits.",
         stack: ["TypeScript", "Zod", "React"],
         demoUrl: "https://rodrigogomesdev.github.io/json2types/",
         codeUrl: "https://github.com/RodrigoGomesDev/json2types",
@@ -1296,7 +1300,7 @@ WHERE genre = 'Drama';`,
     title: "Kov",
     kicker: "My IDE",
     description:
-      "The IDE I use every day to code with AI agents: several conversations at once, each in its own project, with the diff, terminal, database, HTTP client and browser in the same window. The visual identity is mine too.",
+      "The IDE I code in with AI agents, built on T3 Code: my own database panel, HTTP client, MCP server for the agents, account switching and visual identity.",
     stack: ["TypeScript", "React", "Effect", "Electron", "PostgreSQL", "MCP"],
     accent: "#A56BE0",
     details: "Details",
@@ -1305,7 +1309,7 @@ WHERE genre = 'Drama';`,
       back: "Back",
       tagline: "My IDE for coding with AI agents.",
       lead: "I use Kov every day. Several conversations with agents run at once, each in its own project and branch, with the diff, the terminal, the database and the APIs next to them.",
-      origin: "I designed and built Kov around my own workflow, from the architecture and the interface to the visual identity.",
+      origin: "Kov starts from T3 Code, an open-source project. On top of it I built the database panel with AI, the HTTP client, the MCP server that gives agents access to the data, mid-conversation account switching and the visual identity.",
       shotsTitle: "Inside",
       heroAlt: "Kov screens in perspective (chat with a diff, database and HTTP client) over a violet plate with the logo.",
       shots: [
@@ -1315,13 +1319,13 @@ WHERE genre = 'Drama';`,
       ],
       builtTitle: "What Kov does",
       features: [
-        { title: "Parallel conversations", text: "Several conversations with agents at once, each in its own project and worktree, so they don't get in each other's way." },
+        { title: "Database with AI", text: "A Postgres panel per project: tables, a SQL editor with suggestions from the schema, AI that writes and fixes queries, history and Excel export." },
+        { title: "Agents that read the data", text: "Its own MCP server lets agents query the project's databases, APIs and logs, read-only by default." },
+        { title: "HTTP client", text: "Requests in the panel next to the chat, saved per project and sent through the server." },
         { title: "Many models and accounts", text: "Claude, Codex, Cursor, OpenCode and others in the same interface. You can switch LLM accounts mid-conversation without losing context, and usage shows up after every reply." },
+        { title: "Parallel conversations", text: "Several conversations with agents at once, each in its own project and worktree, so they don't get in each other's way." },
         { title: "Diffs, reviews and pull requests", text: "The diff of every change next to the chat, pull request reviews and integration with GitHub, GitLab, Bitbucket and Azure DevOps." },
         { title: "Terminal and browser", text: "A terminal in every conversation and a built-in browser to see the page the agent is working on." },
-        { title: "Database with AI", text: "A Postgres panel per project: tables, a SQL editor with suggestions from the schema, AI that writes and fixes queries, history and Excel export." },
-        { title: "HTTP client", text: "Requests in the panel next to the chat, saved per project and sent through the server." },
-        { title: "Agents that read the data", text: "Its own MCP server lets agents query the project's databases, APIs and logs, read-only by default." },
         { title: "Agents that delegate", text: "An agent can split a task with other agents, and tasks can be scheduled to run on their own." },
         { title: "Notifications and voice", text: "A notice when a conversation finishes or needs you, and voice dictation in the message box." },
         { title: "Themes and shortcuts", text: "Themes in Kov's palette and configurable keyboard shortcuts." },
@@ -1333,7 +1337,7 @@ WHERE genre = 'Drama';`,
       ],
       identity: {
         title: "Visual identity",
-        text: "The visual identity is mine too: the mark, the type, the colors and the interface's design system. Below is the guide I made to keep it all consistent.",
+        text: "The visual identity is mine: the mark, the type, the interface colors and the icons. Below is the guide I made to keep it all consistent.",
         boards: [
           { id: "capa", label: "Cover" },
           { id: "cores", label: "Colors" },
@@ -1373,11 +1377,22 @@ WHERE genre = 'Drama';`,
   skills: {
     title: "Skills",
     groups: [
-      { name: "AI", items: ["OpenAI API", "Structured output", "Web search in LLM pipelines", "DuckDB-WASM"] },
-      { name: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL", "C# (.NET)", "PHP"] },
+      {
+        name: "AI",
+        items: [
+          "LLMs in production (OpenAI API)",
+          "Structured output",
+          "Web search in LLM pipelines",
+          "Agents and MCP",
+          "Model training (PyTorch, MLX)",
+          "Transformers and tokenization",
+          "Fine-tuning and evaluation",
+        ],
+      },
+      { name: "Languages", items: ["TypeScript", "Python", "SQL", "JavaScript", "C# (.NET)", "Swift", "PHP"] },
       { name: "Front-end", items: ["React", "Next.js", "Tailwind CSS", "tRPC", "React Query", "Zustand", "Storybook"] },
       { name: "Back-end", items: ["Node.js", "NestJS", "Supabase", "Laravel", "OAuth 2.0 / JWT"] },
-      { name: "Data", items: ["PostgreSQL", "DuckDB", "MotherDuck", "ETL pipelines"] },
+      { name: "Data", items: ["PostgreSQL", "DuckDB", "Parquet", "DuckDB-WASM", "MotherDuck", "ETL pipelines"] },
       { name: "Infrastructure", items: ["AWS", "Docker", "Kubernetes", "ArgoCD", "GitHub Actions", "GitLab CI", "Vercel"] },
       { name: "Testing", items: ["Jest", "Vitest", "Playwright"] },
     ],
@@ -1395,7 +1410,7 @@ WHERE genre = 'Drama';`,
   },
   contact: {
     title: "Contact",
-    note: "Programming is the most fun part of my day. I like to understand a problem in depth, build the solution and see someone use what I made, and I take every delivery seriously, because my work is an important part of who I am.",
+    note: "Programming is the most fun part of my day. I like to understand a problem in depth, build the solution and see someone use what I made. I take every delivery seriously, because my work is an important part of who I am.",
     text: "Want to talk about a role or a project? Send me an email or a message on LinkedIn.",
   },
   footer: "Rodrigo Gomes",
