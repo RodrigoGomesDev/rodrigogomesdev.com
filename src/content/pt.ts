@@ -131,6 +131,8 @@ export const pt: Content = {
       all: "Fora do expediente",
       open: "Abrir",
       scroll: "Role para abrir",
+      prev: "Projeto anterior",
+      next: "Próximo projeto",
       packs: { label: "Escolha um pacote", prev: "Pacote anterior", next: "Próximo pacote", play: "Trocar sozinho", pause: "Parar", series: "Série", cards: "cartas" },
       walls: { label: "Tema do app", dia: "Dia", noite: "Noite", rosa: "Rosa" },
     },

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { usePageFade } from "../transition";
+import { usePageMorph } from "../transition";
 import { easeInOut, effects, tween, type Effect } from "./effects";
 import { facing, onto, SCREEN, type Quad } from "./geometry";
 import type { createLaptop, Pose } from "./model";
@@ -51,18 +51,35 @@ function flat(room: HTMLElement): Quad {
   return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 }
 
+/**
+ * What on the screen has a counterpart on the project's page, under the names globals.css gives that side. Only while
+ * opening it: two things with one name, even on two slides, would call the whole movement off.
+ */
+function name(screen: HTMLElement, slide: HTMLElement, on: boolean) {
+  const parts: [Element | null | undefined, string][] = [
+    [screen, "hobby-stage"],
+    [slide.querySelector("h2, .lap-word"), "hobby-title"],
+    [slide.querySelector(":scope > p"), "hobby-lead"],
+    [slide.querySelector(".lap-btn"), "hobby-button"],
+    [slide.querySelector(".lap-fan[data-dealt]"), "hobby-fan"],
+    [slide.querySelector(".lap-thumbs, .lap-shelf"), "hobby-strip"],
+    ...["despensa", "hoje", "cardapio"].map((phone, i): [Element | null, string] => [slide.querySelector(`.lap-phone-${phone}`), `hobby-phone-${i + 1}`]),
+  ];
+  for (const [el, id] of parts) if (el) (el as HTMLElement).style.viewTransitionName = on ? id : "";
+}
+
 type Stop = { name: string; href: string };
 
-type Props = { stops: Stop[]; openLabel: string; intro: React.ReactNode; children: React.ReactNode };
+type Props = { stops: Stop[]; openLabel: string; arrows: { prev: string; next: string }; intro: React.ReactNode; children: React.ReactNode };
 
 /**
  * A laptop that stays on the window while the page scrolls under it: the lid opens, the screen lights up and goes
  * through the hobby projects. Clicking the screen gets close until it fills the window and opens that project's page.
  * The slides are the children, in the same order as the stops.
  */
-export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
+export function HobbyLaptop({ stops, openLabel, arrows, intro, children }: Props) {
   const router = useRouter();
-  const openPage = usePageFade();
+  const openPage = usePageMorph();
   const [index, setIndex] = useState(0);
   const at = useRef(0);
   const want = useRef(0);
@@ -76,7 +93,6 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const words = useRef<HTMLDivElement>(null);
-  const backdrop = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLDivElement>(null);
   const sleep = useRef<HTMLDivElement>(null);
@@ -84,6 +100,8 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
   const halo = useRef<HTMLDivElement>(null);
   const gloss = useRef<HTMLDivElement>(null);
   const painted = useRef("");
+  const prev = useRef<HTMLButtonElement>(null);
+  const next = useRef<HTMLButtonElement>(null);
   const inkCanvas = useRef<HTMLCanvasElement>(null);
   const band = useRef<HTMLDivElement>(null);
   const drop = useRef<HTMLDivElement>(null);
@@ -132,6 +150,17 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
     // moved and stretched, never resized: the soft shape is drawn once
     halo.current!.style.transform = `translate(${x0 - (x1 - x0) * 0.45}px, ${y0 - (y2 - y0) * 0.45}px) scale(${((x1 - x0) * 1.9) / 1000}, ${((y2 - y0) * 1.8) / 640})`;
     halo.current!.style.opacity = String(0.14 * lit);
+    // the arrows stand beside the lid; held upright there is no room there, so they go under the laptop
+    const beside = x0 > 100 && room.clientWidth - x1 > 100;
+    const at = beside
+      ? [[x0 - 92, (y0 + y2) / 2], [x1 + 92, (y0 + y2) / 2]]
+      : [[room.clientWidth / 2 - 52, Math.min(room.clientHeight - 44, y2 + (y2 - y0) * 0.75)], [room.clientWidth / 2 + 52, Math.min(room.clientHeight - 44, y2 + (y2 - y0) * 0.75)]];
+    [prev, next].forEach((button, i) => {
+      const el = button.current!;
+      el.style.translate = `${at[i][0]}px ${at[i][1]}px`;
+      el.style.opacity = String(lit);
+      el.style.visibility = lit > 0.05 ? "visible" : "hidden";
+    });
   }, []);
 
   // The scroll drives the lid, the camera, the title and which project is on. Everything eases towards where the
@@ -216,10 +245,7 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
     /** Back to how it is drawn, for when the page is put away with the camera still close (Next keeps it alive). */
     function rest() {
       zooming.current = false;
-      world.current?.removeAttribute("style");
       painted.current = "";
-      backdrop.current?.removeAttribute("style");
-      scene.current?.removeAttribute("data-zooming");
       for (const el of scene.current?.querySelectorAll<HTMLElement>("[data-away]") ?? []) el.style.opacity = "";
     }
   }, [change, paint, stops.length]);
@@ -228,12 +254,31 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
     for (const { href } of stops) router.prefetch(href);
   }, [router, stops]);
 
-  /** Scrolls to where the laptop is open with that project on. */
-  function goTo(i: number) {
-    const room = track.current!.offsetHeight - scene.current!.offsetHeight;
-    const start = track.current!.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(scene.current!).top);
-    scrollTo({ top: start + room * (OPENING + ((1 - OPENING) / stops.length) * (i + 0.5)), behavior: calm() ? "auto" : "smooth" });
-  }
+  /**
+   * Jumps to where the laptop is open with that project on. The scene does not move while the projects go by, so
+   * the jump cannot be seen: only the screen changes, at once.
+   */
+  const goTo = useCallback(
+    (i: number) => {
+      const room = track.current!.offsetHeight - scene.current!.offsetHeight;
+      const start = track.current!.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(scene.current!).top);
+      scrollTo({ top: start + room * (OPENING + ((1 - OPENING) / stops.length) * (i + 0.5)), behavior: "instant" });
+    },
+    [stops.length],
+  );
+  const turn = useCallback((by: number) => goTo((want.current + by + stops.length) % stops.length), [goTo, stops.length]);
+
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      // only while the laptop is on the window, and nobody is typing
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || !scene.current?.checkVisibility()) return;
+      if (e.target instanceof Element && e.target.closest("input, textarea, [role=dialog]")) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      turn(e.key === "ArrowRight" ? 1 : -1);
+    };
+    addEventListener("keydown", key);
+    return () => removeEventListener("keydown", key);
+  }, [turn]);
 
   async function zoom(e: React.MouseEvent) {
     // new tab, or less motion: the link does what links do
@@ -242,40 +287,23 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
     if (zooming.current) return;
     zooming.current = true;
     await busy.current;
-    const room = scene.current!;
-    const { left, top: above, width, height } = room.getBoundingClientRect();
     const from = now.current;
-    const end: Pose = { angle: OPEN, open: 1 };
-    // the window, or its width on a phone held upright, in the screen's own proportion
-    const vw = document.documentElement.clientWidth, vh = innerHeight, ratio = SCREEN.w / SCREEN.h;
-    const w = vw > vh ? Math.max(vw, vh * ratio) : vw, h = w / ratio;
-
-    // fixed while it grows, so the page never gains scrollbars
-    room.setAttribute("data-zooming", "");
-    Object.assign(world.current!.style, { position: "fixed", left: `${left}px`, top: `${above}px`, width: `${width}px`, height: `${height}px` });
-    backdrop.current!.style.background = slidesOf(screen.current!)[at.current].dataset.ground!;
-    const fading = room.querySelectorAll<HTMLElement>("[data-away]");
     const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-    await tween(1100, (t) => {
-      // first it opens all the way and turns square, then we get close
-      const k = clamp(t * 2.5);
-      paint({ angle: mix(from.angle, end.angle, k), open: mix(from.open, end.open, k) });
-      const [[x0, y0], [x1], [, y2]] = model.current?.place(now.current) ?? flat(room);
-      const cx = (x0 + x1) / 2, cy = (y0 + y2) / 2;
-      const s = mix(1, w / (x1 - x0), t);
-      const tx = mix(cx, (vw - w) / 2 + w / 2 - left, t) - cx * s;
-      const ty = mix(cy, (vh - h) / 2 + h / 2 - above, t) - cy * s;
-      world.current!.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
-      backdrop.current!.style.opacity = String(t);
-      for (const el of fading) el.style.opacity = String(1 - clamp((t - 0.62) / 0.36));
-    }, easeInOut);
-    if (alive.current) openPage(stops[at.current].href);
+    if (from.open < 0.995 || from.angle < OPEN - 1) await tween(420, (t) => paint({ angle: mix(from.angle, OPEN, t), open: mix(from.open, 1, t) }), easeInOut);
+    if (!alive.current) return;
+    const el = screen.current!;
+    const slide = slidesOf(el)[at.current];
+    name(el, slide, true);
+    el.setAttribute("data-leaving", "");
+    await openPage(stops[at.current].href);
+    name(el, slide, false);
+    el.removeAttribute("data-leaving");
+    zooming.current = false;
   }
 
   return (
     <div ref={track} className="lap-track">
       <div ref={scene} className="lap-scene">
-        <div ref={backdrop} aria-hidden className="lap-backdrop" />
         <div ref={words} className="lap-intro">
           {intro}
         </div>
@@ -311,6 +339,15 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
             </div>
           </Link>
         </div>
+        {([[prev, -1, arrows.prev, "M15 5 8 12l7 7"], [next, 1, arrows.next, "m9 5 7 7-7 7"]] as const).map(([ref, by, label, path]) => (
+          <button key={by} ref={ref} data-away type="button" aria-label={label} onClick={() => turn(by)} className="lap-arrow" data-side={by}>
+            <span>
+              <svg aria-hidden viewBox="0 0 24 24">
+                <path d={path} />
+              </svg>
+            </span>
+          </button>
+        ))}
         <div data-away className="lap-dotsnav">
           {stops.map((s, i) => (
             <button key={s.href} type="button" aria-label={s.name} aria-current={i === index || undefined} onClick={() => goTo(i)} />

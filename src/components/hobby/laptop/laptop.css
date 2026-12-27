@@ -13,21 +13,12 @@
   overflow: hidden;
 }
 
-.lap-scene[data-zooming] {
-  overflow: visible;
-  z-index: 50;
-}
-
 .lap-intro {
   position: absolute;
   inset: clamp(20px, 7%, 80px) 0 auto;
   z-index: 1;
   padding: 0 20px;
   text-align: center;
-}
-
-.lap-scene[data-zooming] .lap-intro {
-  z-index: 0;
 }
 
 .lap-world {
@@ -83,11 +74,109 @@
   background: radial-gradient(#27405c, #07090d 70%);
 }
 
-.lap-backdrop {
-  position: fixed;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
+/* two keys standing beside the laptop, turned towards it, that sink when pressed */
+.lap-arrow {
+  position: absolute;
+  left: -32px;
+  top: -32px;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  cursor: pointer;
+  visibility: hidden;
+  perspective: 420px;
+}
+
+.lap-arrow span {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #4a4b52, #2a2b30 45%, #1c1d21);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 -2px 4px rgb(0 0 0 / 0.5),
+    0 7px 0 #0c0c0e,
+    0 8px 0 rgb(255 255 255 / 0.12),
+    0 18px 26px rgb(0 0 0 / 0.65);
+  transform: rotateY(var(--turn)) rotateX(10deg);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, translate 0.12s ease;
+}
+
+.lap-arrow[data-side="-1"] {
+  --turn: 24deg;
+}
+
+.lap-arrow[data-side="1"] {
+  --turn: -24deg;
+}
+
+.lap-arrow svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lap-arrow:hover span {
+  translate: 0 -2px;
+  transform: rotateY(0deg) rotateX(10deg);
+}
+
+.lap-arrow:active span {
+  translate: 0 5px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 2px 0 #0c0c0e,
+    0 6px 12px rgb(0 0 0 / 0.6);
+}
+
+.lap-arrow:focus-visible span {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* which project is on */
+.lap-dotsnav {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  translate: 0 -50%;
+}
+
+.lap-dotsnav button {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  cursor: pointer;
+}
+
+.lap-dotsnav button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.28);
+  transition: height 0.3s, background 0.3s;
+}
+
+.lap-dotsnav button[aria-current]::before {
+  height: 20px;
+  background: #fff;
+}
+
+/* on a phone the screen reaches the edges, and the arrows under it are enough */
+@media (max-width: 767px) {
+  .lap-dotsnav {
+    display: none;
+  }
 }
 
 /* the screen's light on the wall behind the lid */
@@ -118,6 +207,11 @@
   text-align: left;
   line-height: 1.3;
   backface-visibility: hidden;
+}
+
+/* what the page it becomes does not have */
+.lap-screen[data-leaving] :is(.lap-glass, .lap-notch, .lap-sleep, .lap-focus) {
+  visibility: hidden;
 }
 
 .lap-glass,

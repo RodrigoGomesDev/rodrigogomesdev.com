@@ -131,6 +131,8 @@ export const en: Content = {
       all: "Off the clock",
       open: "Open",
       scroll: "Scroll to open",
+      prev: "Previous project",
+      next: "Next project",
       packs: { label: "Pick a pack", prev: "Previous pack", next: "Next pack", play: "Auto-play", pause: "Stop", series: "Series", cards: "cards" },
       walls: { label: "App theme", dia: "Day", noite: "Night", rosa: "Pink" },
     },

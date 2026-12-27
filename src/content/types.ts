@@ -112,6 +112,9 @@ export type Content = {
       open: string;
       /** Under the title, while the laptop is still shut. */
       scroll: string;
+      /** The arrows beside the laptop. */
+      prev: string;
+      next: string;
       /** The card game's pack picker. */
       packs: { label: string; prev: string; next: string; play: string; pause: string; series: string; cards: string };
       /** The home app's theme picker: the same wall by day, by night and in pink. */

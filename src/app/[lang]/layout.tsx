@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getContent, hasLocale, locales, siteUrl } from "@/content";
 import { DotField } from "@/components/dot-field";
-import { PageFade } from "@/components/hobby/transition";
+import { PageMorph } from "@/components/hobby/transition";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
@@ -43,7 +43,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html lang={lang === "pt" ? "pt-BR" : "en"} data-scroll-behavior="smooth" className={`${fontVariables} antialiased`}>
       <body>
         <DotField />
-        <PageFade>{children}</PageFade>
+        <PageMorph>{children}</PageMorph>
       </body>
     </html>
   );

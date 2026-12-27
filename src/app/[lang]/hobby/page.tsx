@@ -40,6 +40,7 @@ export default async function HobbyPage({ params }: PageProps<"/[lang]/hobby">) 
         <HobbyLaptop
           stops={projects.map((p) => ({ name: p.name, href: projectHref(lang, p.slug) }))}
           openLabel={h.open}
+          arrows={{ prev: h.prev, next: h.next }}
           intro={
             <>
               <Link href={`/${lang}#projects`} className="font-mono text-xs text-muted transition-colors hover:text-fg">
