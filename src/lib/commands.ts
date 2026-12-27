@@ -45,7 +45,9 @@ export function getCommands(lang: Locale): Command[] {
       keywords: project.stack.join(" "),
       action: project.page
         ? { type: "link", href: projectHref(lang, project.slug) }
-        : { type: "link", href: project.demoUrl, external: true },
+        : project.demoUrl || project.codeUrl
+          ? { type: "link", href: (project.demoUrl ?? project.codeUrl)!, external: true }
+          : { type: "section", id: "projects" },
     })),
     { id: "copy-email", group: "actions", label: p.copyEmail, keywords: email, action: { type: "copy", text: email } },
     {

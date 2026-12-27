@@ -38,7 +38,7 @@ export function TerrassicScene({ project, labels }: SceneProps) {
           </h1>
           <p className="mt-5 text-lg leading-snug text-[#f1ead9]">{project.page?.lead}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm font-medium text-[#f1ead9]">
-            <SmartLink href={project.demoUrl} className="bg-[#E0A13C] px-5 py-3 font-semibold text-[#1c1406] transition-colors hover:bg-[#f0b655]">
+            <SmartLink href={project.demoUrl!} className="bg-[#E0A13C] px-5 py-3 font-semibold text-[#1c1406] transition-colors hover:bg-[#f0b655]">
               {project.demoLabel ?? labels.demo}
             </SmartLink>
             {[...(project.moreLinks ?? []), ...(project.codeUrl ? [{ label: labels.code, href: project.codeUrl }] : [])].map((l) => (

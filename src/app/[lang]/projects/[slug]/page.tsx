@@ -86,7 +86,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href={project.demoUrl}
+              href={project.demoUrl!}
               target="_blank"
               rel="noreferrer"
               className="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
@@ -241,8 +241,8 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         <Section id="links" title={labels.page.links} to={other.page.links}>
           <ul className="space-y-2 font-mono text-sm">
             <li>
-              <a href={project.demoUrl} target="_blank" rel="noreferrer" className="text-fg underline-offset-4 hover:underline">
-                {project.demoUrl.replace(/^https:\/\//, "")} ↗
+              <a href={project.demoUrl!} target="_blank" rel="noreferrer" className="text-fg underline-offset-4 hover:underline">
+                {project.demoUrl!.replace(/^https:\/\//, "")} ↗
               </a>
             </li>
             {project.codeUrl && (
