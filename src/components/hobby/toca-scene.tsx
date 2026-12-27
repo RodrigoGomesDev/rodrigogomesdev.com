@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useState } from "react";
 import { SmartLink } from "@/components/ui";
-import { SceneLink } from "./transition";
 import type { SceneProps } from "./types";
 
 /** The app's three themes. Each one is a wall (scripts/toca-wall.mjs) and a set of screens taken with it. */
@@ -25,10 +24,9 @@ function Mark({ className }: { className?: string }) {
 }
 
 /** The wall the app sits on, with real glass over it: the text panel and the phones blur the window light behind them. */
-export function TocaScene({ project, href, labels }: SceneProps) {
+export function TocaScene({ project, labels }: SceneProps) {
   const t = labels.hobby.walls;
   const [wall, setWall] = useState(0);
-  const Title = href ? "h2" : "h1";
   const theme = WALLS[wall].theme;
   const shots = project.page?.gallery ?? [];
   const caption = (name: string) => shots.find((g) => g.src.endsWith(`/${theme}-${name}.webp`))?.caption ?? "";
@@ -49,10 +47,10 @@ export function TocaScene({ project, href, labels }: SceneProps) {
 
       <div className="mx-auto flex w-full max-w-5xl grow flex-col items-center justify-center gap-10 px-5 py-10 md:flex-row md:justify-between md:gap-6">
         <div className="toca-glass w-full max-w-md rounded-[2rem] p-6 md:p-8">
-          <Title id="toca" className="flex items-center gap-3 text-4xl font-semibold tracking-tight">
+          <h1 id="toca" className="flex items-center gap-3 text-4xl font-semibold tracking-tight">
             <Mark className="h-11 w-11" />
             {project.name}
-          </Title>
+          </h1>
           <p className="mt-4 text-lg leading-snug">{project.page?.lead}</p>
 
           <div role="radiogroup" aria-label={t.label} className="toca-track relative mt-6 grid h-11 grid-cols-3 rounded-full p-1">
@@ -68,10 +66,10 @@ export function TocaScene({ project, href, labels }: SceneProps) {
             <SmartLink href={project.demoUrl} className="toca-drop rounded-full px-5 py-3 font-semibold">
               {project.demoLabel ?? labels.demo}
             </SmartLink>
-            {[...(href ? [{ label: labels.details, href }] : []), ...(project.moreLinks ?? [])].map((l) => (
-              <SceneLink key={l.href} href={l.href} details={href} slug={project.slug} className="py-1 underline decoration-[#f0a12c] decoration-2 underline-offset-[6px]">
+            {(project.moreLinks ?? []).map((l) => (
+              <SmartLink key={l.href} href={l.href} className="py-1 underline decoration-[#f0a12c] decoration-2 underline-offset-[6px]">
                 {l.label}
-              </SceneLink>
+              </SmartLink>
             ))}
           </div>
         </div>

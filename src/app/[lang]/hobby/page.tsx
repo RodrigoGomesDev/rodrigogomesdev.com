@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { getContent, hasLocale, hobbyHref, hobbyProjects, projectHref, type Locale } from "@/content";
 import { Scramble } from "@/components/scramble";
 import { SiteHeader } from "@/components/site-header";
-import { HobbyScene } from "@/components/hobby/scenes";
+import { HobbyLaptop } from "@/components/hobby/laptop/laptop";
+import { LaptopScreens } from "@/components/hobby/laptop/screens";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/hobby">): Promise<Metadata> {
   const { lang } = await params;
@@ -20,7 +21,10 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/hobby">): 
   };
 }
 
-/** Projects made for fun, kept apart from the home page. Each one gets a scene drawn from its own world. */
+const MOCKUP = "https://www.figma.com/community/file/1241073564943997468/edefers-macbook-mockups";
+const CC_BY = "https://creativecommons.org/licenses/by/4.0/";
+
+/** Projects made for fun, kept apart from the home page. A laptop goes through them, each drawn from its own world. */
 export default async function HobbyPage({ params }: PageProps<"/[lang]/hobby">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
@@ -29,6 +33,7 @@ export default async function HobbyPage({ params }: PageProps<"/[lang]/hobby">) 
   const labels = c.projects;
   const h = labels.hobby;
   const o = getContent(otherLang).projects.hobby;
+  const projects = hobbyProjects(lang);
 
   return (
     <>
@@ -47,11 +52,20 @@ export default async function HobbyPage({ params }: PageProps<"/[lang]/hobby">) 
           </p>
         </div>
 
-        {/* Every scene is as tall as the tallest one */}
-        <div className="grid auto-rows-fr grid-cols-[minmax(0,1fr)]">
-          {hobbyProjects(lang).map((project) => (
-            <HobbyScene key={project.slug} project={project} href={projectHref(lang, project.slug)} labels={labels} />
-          ))}
+        <div className="mx-auto max-w-6xl px-3 pb-6">
+          <HobbyLaptop stops={projects.map((p) => ({ name: p.name, href: projectHref(lang, p.slug) }))} openLabel={h.open}>
+            <LaptopScreens lang={lang} projects={projects} />
+          </HobbyLaptop>
+          <p className="mx-auto mt-6 max-w-4xl px-2 text-center text-xs leading-relaxed text-muted">
+            <a href={MOCKUP} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+              {h.credit.mockup}
+            </a>{" "}
+            (
+            <a href={CC_BY} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+              CC BY 4.0
+            </a>
+            ). {h.credit.cards}.
+          </p>
         </div>
       </main>
 

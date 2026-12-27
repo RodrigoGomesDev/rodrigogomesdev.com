@@ -1,0 +1,583 @@
+/* The hobby page's laptop (laptop.tsx) and what its screen shows (screens.tsx). Screen sizes are in its 1280 x 832. */
+
+.lap-stage {
+  position: relative;
+  /* as wide as fits under the title without scrolling, when the window allows */
+  width: min(100%, max(34rem, (100svh - 17rem) * 1.54));
+  margin-inline: auto;
+  aspect-ratio: 1600 / 1040;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.lap-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1600px;
+  height: 1040px;
+  transform-origin: 0 0;
+  /* the stage's width over 1600px, as a plain number */
+  transform: scale(tan(atan2(100cqw, 1600px)));
+}
+
+.lap-rig,
+.lap-shadow {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+
+.lap-shadow {
+  fill: none;
+  stroke: rgb(0 0 0 / 0.5);
+  stroke-width: 30px;
+  stroke-linecap: round;
+  filter: blur(17px);
+}
+
+.lap-picture {
+  position: absolute;
+  left: 0;
+  top: 23px;
+  width: 1600px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.lap-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lap-backdrop {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lap-stage[data-zooming] {
+  overflow: visible;
+  cursor: default;
+}
+
+.lap-screen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  transform-origin: 0 0;
+  overflow: hidden;
+  background: #000;
+  outline: none;
+  text-align: left;
+  line-height: 1.3;
+  backface-visibility: hidden;
+}
+
+.lap-glare,
+.lap-focus {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.lap-glare {
+  background: linear-gradient(118deg, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.02) 34%, transparent 35%);
+}
+
+.lap-screen:focus-visible .lap-focus {
+  box-shadow: inset 0 0 0 8px #fff, inset 0 0 0 14px #000;
+}
+
+.lap-slide {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 832px;
+  overflow: hidden;
+  visibility: hidden;
+  /* so nothing inside a slide shows through the one coming over it */
+  isolation: isolate;
+}
+
+.lap-slide[data-on] {
+  visibility: visible;
+}
+
+.lap-slide > p {
+  position: absolute;
+  margin: 0;
+}
+
+.lap-slide h2 {
+  position: absolute;
+  margin: 0;
+}
+
+.lap-actions {
+  position: absolute;
+  left: 66px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  white-space: nowrap;
+}
+
+.lap-btn {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.lap-link {
+  padding-bottom: 5px;
+  border-bottom: 3px solid;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+/* Terrassic */
+
+.lap-terra {
+  background: #10150c;
+  color: #f1ead9;
+}
+
+.lap-cover {
+  object-fit: cover;
+}
+
+.lap-dots,
+.lap-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.lap-dots {
+  background: radial-gradient(circle, #10150c 2.6px, transparent 3.2px) 0 0 / 10px 10px;
+  mask-image: linear-gradient(transparent 34%, #000 66%);
+}
+
+.lap-shade {
+  background: linear-gradient(transparent 38%, rgb(16 21 12 / 0.82) 64%, #10150c 90%);
+}
+
+.lap-word {
+  position: absolute;
+  left: 62px;
+  top: 440px;
+  width: 540px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.lap-terra > p {
+  left: 66px;
+  top: 558px;
+  width: 620px;
+  font-size: 25px;
+  line-height: 1.36;
+}
+
+.lap-terra .lap-actions {
+  top: 706px;
+}
+
+.lap-terra .lap-btn {
+  padding: 16px 30px;
+  background: #e0a13c;
+  color: #1c1406;
+}
+
+.lap-terra .lap-link {
+  border-color: #e0a13c;
+}
+
+.lap-thumbs {
+  position: absolute;
+  right: 60px;
+  top: 708px;
+  display: flex;
+  gap: 14px;
+}
+
+.lap-thumbs img {
+  width: 112px;
+  height: 70px;
+  object-fit: cover;
+  outline: 2px solid rgb(255 255 255 / 0.16);
+}
+
+.lap-thumbs img:first-child {
+  outline: 3px solid #e0a13c;
+}
+
+/* My Little Pony TCG: the same painted rays, ink dots and paper as the game's banner */
+
+.lap-pony {
+  background: var(--sky);
+  color: var(--ink);
+  font-family: var(--font-fredoka), ui-rounded, sans-serif;
+}
+
+.lap-rays {
+  position: absolute;
+  left: -120px;
+  top: -710px;
+  width: 2100px;
+  height: 2100px;
+  background: url("/hobby/pony/rays.webp") center / 100% 100%;
+}
+
+.lap-pony[data-on] .lap-rays {
+  animation: lap-turn 160s linear infinite;
+}
+
+.lap-half,
+.lap-paper {
+  position: absolute;
+  inset: 0;
+}
+
+.lap-half {
+  background-image: radial-gradient(circle, var(--ink) 1.6px, transparent 2px);
+  background-size: 10px 10px;
+  opacity: 0.2;
+  mask-image: radial-gradient(circle at 930px 390px, transparent 330px, #000 920px);
+}
+
+.lap-paper {
+  background: url("/hobby/pony/paper.webp") 0 0 / 320px;
+}
+
+.lap-fan {
+  position: absolute;
+  left: 546px;
+  top: 52px;
+  display: none;
+  width: 768px;
+  height: 580px;
+}
+
+.lap-fan[data-dealt] {
+  display: block;
+}
+
+.lap-card {
+  position: absolute;
+  left: 298px;
+  top: 30px;
+  width: 172px;
+  height: 241px;
+  border-radius: 9px;
+  box-shadow: 0 5px 14px rgb(26 15 64 / 0.35);
+  translate: calc(var(--i) * 88px) calc(var(--i) * var(--i) * 11px);
+  rotate: calc(var(--i) * 8deg);
+}
+
+.lap-pack {
+  position: absolute;
+  left: 269px;
+  top: 150px;
+  z-index: 2;
+  width: 230px;
+  height: auto;
+  filter: drop-shadow(0 12px 16px rgb(26 15 64 / 0.45));
+}
+
+.lap-pony h2 {
+  left: 62px;
+  top: 108px;
+  width: 420px;
+  font-size: 74px;
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+
+.lap-pony > p {
+  left: 66px;
+  top: 282px;
+  width: 430px;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.lap-pony .lap-actions {
+  top: 448px;
+}
+
+.lap-pony .lap-btn {
+  padding: 15px 42px;
+  border-radius: 99px;
+  background: #c2257a;
+  color: #fff;
+  font-size: 24px;
+  box-shadow: 0 6px 0 #8a1455;
+}
+
+.lap-pony .lap-link {
+  font-size: 21px;
+}
+
+.lap-packname {
+  position: absolute;
+  left: 66px;
+  top: 578px;
+  display: none;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.lap-packname[data-dealt] {
+  display: block;
+}
+
+.lap-packname small {
+  display: block;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.lap-shelf {
+  position: absolute;
+  left: 62px;
+  top: 688px;
+  display: flex;
+  gap: 9px;
+}
+
+.lap-shelf img {
+  width: 64px;
+  height: 112px;
+  border-radius: 4px;
+  box-shadow: 0 6px 10px rgb(26 15 64 / 0.25);
+}
+
+.lap-shelf img[data-dealt] {
+  translate: 0 -12px;
+  outline: 4px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Toca: the app's wall by day, with its phones */
+
+.lap-toca {
+  background: #d9b38c;
+  color: #3a2414;
+}
+
+.lap-wall {
+  object-fit: cover;
+}
+
+.lap-phone {
+  position: absolute;
+  padding: 9px;
+  border-radius: 40px;
+  background: #1d1511;
+  box-shadow: 0 30px 50px rgb(80 40 10 / 0.38), inset 0 0 0 1.5px rgb(255 255 255 / 0.18);
+}
+
+.lap-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 31px;
+}
+
+.lap-phone-despensa {
+  left: 628px;
+  top: 194px;
+  width: 222px;
+  rotate: -6deg;
+}
+
+.lap-phone-cardapio {
+  left: 1026px;
+  top: 194px;
+  width: 222px;
+  rotate: 6deg;
+}
+
+.lap-phone-hoje {
+  left: 808px;
+  top: 120px;
+  width: 262px;
+}
+
+.lap-toca h2 {
+  left: 60px;
+  top: 180px;
+  font-size: 124px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.lap-toca > p {
+  left: 66px;
+  top: 332px;
+  width: 470px;
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.38;
+}
+
+.lap-toca .lap-actions {
+  top: 560px;
+}
+
+.lap-toca .lap-btn {
+  padding: 17px 34px;
+  border: 1.5px solid rgb(255 255 255 / 0.95);
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 10px 24px rgb(120 70 20 / 0.22), inset 0 -6px 14px rgb(255 255 255 / 0.55);
+}
+
+.lap-toca .lap-link {
+  border-color: #f0a12c;
+}
+
+/* Each screen arrives with a small move of its own */
+
+.lap-terra[data-on] .lap-cover {
+  animation: lap-settle 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.lap-terra[data-on] .lap-word {
+  animation: lap-rise 0.7s 0.1s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.lap-pony[data-on] [data-dealt] .lap-pack {
+  animation: lap-land 0.55s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+.lap-pony[data-on] [data-dealt] .lap-card {
+  animation: lap-deal 0.7s calc((var(--i) + 3) * 45ms + 0.2s) cubic-bezier(0.2, 1.25, 0.4, 1) both;
+}
+
+.lap-toca[data-on] .lap-phone {
+  animation: lap-up 0.9s cubic-bezier(0.2, 1.2, 0.3, 1) both;
+}
+
+.lap-toca[data-on] .lap-phone-despensa {
+  animation-delay: 0.12s;
+}
+
+.lap-toca[data-on] .lap-phone-cardapio {
+  animation-delay: 0.2s;
+}
+
+@keyframes lap-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes lap-settle {
+  from {
+    transform: scale(1.09);
+  }
+}
+
+@keyframes lap-rise {
+  from {
+    transform: translateY(34px);
+    opacity: 0;
+  }
+}
+
+@keyframes lap-land {
+  from {
+    translate: 120px -40px;
+    rotate: 14deg;
+    opacity: 0;
+  }
+}
+
+@keyframes lap-deal {
+  from {
+    translate: 0 180px;
+    rotate: 0deg;
+  }
+}
+
+@keyframes lap-up {
+  from {
+    translate: 0 130px;
+    opacity: 0;
+  }
+}
+
+/* What the screen changes are made of (effects.ts) */
+
+.lap-ink {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.lap-band {
+  position: absolute;
+  left: 0;
+  top: -190px;
+  z-index: 7;
+  width: 230px;
+  height: 1220px;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: linear-gradient(90deg, transparent, rgb(110 255 238 / 0.62) 24%, rgb(255 255 255 / 0.95) 50%, rgb(255 128 220 / 0.7) 66%, rgb(255 232 128 / 0.55) 82%, transparent);
+}
+
+.lap-spark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 8;
+  width: 34px;
+  height: 34px;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+
+.lap-drop {
+  position: absolute;
+  left: 878px;
+  top: 0;
+  z-index: 8;
+  width: 44px;
+  height: 60px;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 50% 50% 50% 50% / 68% 68% 38% 38%;
+  background: radial-gradient(circle at 34% 62%, #fff 0 9%, rgb(255 255 255 / 0.55) 26%, rgb(255 226 190 / 0.5) 70%, rgb(255 255 255 / 0.9));
+  box-shadow: 0 8px 18px rgb(90 40 0 / 0.35), inset 0 -5px 10px rgb(255 255 255 / 0.8);
+}
+
+.lap-ring {
+  position: absolute;
+  z-index: 7;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px rgb(255 255 255 / 0.92), inset 0 0 46px 14px rgb(255 255 255 / 0.6), 0 0 30px 6px rgb(255 200 140 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lap-slide,
+  .lap-slide * {
+    animation: none !important;
+  }
+}

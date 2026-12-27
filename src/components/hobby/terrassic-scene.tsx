@@ -3,16 +3,14 @@
 import Image from "next/image";
 import { useState } from "react";
 import { SmartLink } from "@/components/ui";
-import { SceneLink } from "./transition";
 import wordmark from "../../../public/hobby/terrassic-wordmark.webp";
 import type { SceneProps } from "./types";
 
 const SHOTS = ["cover", "herd", "nest", "beach"] as const;
 
 /** The mod's own renders fill the screen; the small ones swap the big one. */
-export function TerrassicScene({ project, href, labels }: SceneProps) {
+export function TerrassicScene({ project, labels }: SceneProps) {
   const [shot, setShot] = useState(0);
-  const Title = href ? "h2" : "h1";
   const captions = [project.coverCaption ?? "", ...(project.page?.gallery ?? []).map((g) => g.caption)];
 
   return (
@@ -35,18 +33,18 @@ export function TerrassicScene({ project, href, labels }: SceneProps) {
 
       <div className="relative mx-auto flex w-full max-w-4xl flex-col gap-8 px-5 pb-10 md:grow md:flex-row md:items-end md:justify-between md:pb-10">
         <div className="-mt-10 max-w-md md:mt-0">
-          <Title id="terrassic">
+          <h1 id="terrassic">
             <Image src={wordmark} alt={project.name} sizes="(min-width: 768px) 460px, 80vw" className="h-auto w-[min(80vw,460px)] [image-rendering:pixelated]" />
-          </Title>
+          </h1>
           <p className="mt-5 text-lg leading-snug text-[#f1ead9]">{project.page?.lead}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm font-medium text-[#f1ead9]">
             <SmartLink href={project.demoUrl} className="bg-[#E0A13C] px-5 py-3 font-semibold text-[#1c1406] transition-colors hover:bg-[#f0b655]">
               {project.demoLabel ?? labels.demo}
             </SmartLink>
-            {[...(href ? [{ label: labels.details, href }] : []), ...(project.moreLinks ?? []), ...(project.codeUrl ? [{ label: labels.code, href: project.codeUrl }] : [])].map((l) => (
-              <SceneLink key={l.href} href={l.href} details={href} slug={project.slug} className="py-1 underline decoration-[#E0A13C] decoration-2 underline-offset-[6px] hover:text-white">
+            {[...(project.moreLinks ?? []), ...(project.codeUrl ? [{ label: labels.code, href: project.codeUrl }] : [])].map((l) => (
+              <SmartLink key={l.href} href={l.href} className="py-1 underline decoration-[#E0A13C] decoration-2 underline-offset-[6px] hover:text-white">
                 {l.label}
-              </SceneLink>
+              </SmartLink>
             ))}
           </div>
         </div>
