@@ -50,7 +50,7 @@ export function TerrassicScene({ project, labels }: SceneProps) {
         </div>
 
         <div className="md:w-[340px] md:shrink-0">
-          <div className="grid grid-cols-4 gap-2">
+          <div className="hobby-strip grid grid-cols-4 gap-2">
             {SHOTS.map((name, i) => (
               <button
                 key={name}

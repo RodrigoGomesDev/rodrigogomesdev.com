@@ -93,7 +93,7 @@ export function PonyScene({ project, labels }: SceneProps) {
       <div className="mx-auto w-full min-w-0 max-w-4xl px-5 pb-8 pt-6 md:pt-8">
         <div className="flex flex-col items-center gap-2 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="order-2 w-full md:order-1">
-            <h1 id="pony-tcg" className="font-[family-name:var(--font-fredoka)] text-5xl font-semibold leading-[0.95] tracking-tight md:text-[3.5rem]">
+            <h1 id="pony-tcg" className="font-[family-name:var(--font-fredoka)] text-5xl font-semibold leading-[0.95] tracking-tight text-balance md:text-[3.5rem]">
               {project.name}
             </h1>
             <p className="mt-5 text-lg leading-snug">{project.page?.lead}</p>
@@ -142,7 +142,7 @@ export function PonyScene({ project, labels }: SceneProps) {
           </div>
         </div>
 
-        <div ref={shelf} role="group" aria-label={t.label} className="pony-shelf relative -mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-2 pt-3">
+        <div ref={shelf} role="group" aria-label={t.label} className="hobby-strip pony-shelf relative -mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-2 pt-3">
           {packs.map((p, i) => (
             <button
               key={p.id}

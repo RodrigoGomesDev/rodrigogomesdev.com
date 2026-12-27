@@ -1,126 +1,201 @@
 /* The hobby page's desk and laptop (laptop.tsx) and what its screen shows (screens.tsx). Screen sizes are in its 1280 x 832. */
 
-/* the desk fills the window under the header, with the title over the empty corner above the keyboard */
-.lap-scene {
+/* the scroll: the scene stays on the window while this goes by */
+.lap-track {
   position: relative;
+  height: 300svh;
+}
+
+.lap-scene {
+  position: sticky;
+  top: 65px;
   height: calc(100svh - 65px);
-  min-height: 540px;
+  overflow: hidden;
 }
 
 .lap-intro {
   position: absolute;
-  left: max(20px, 4vw);
-  top: clamp(24px, 9%, 96px);
+  inset: clamp(20px, 7%, 80px) 0 auto;
   z-index: 1;
-  width: min(24rem, 30vw);
-}
-
-.lap-stage {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  container-type: size;
+  padding: 0 20px;
+  text-align: center;
 }
 
 .lap-world {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 1600px;
-  height: 1040px;
-  transform-origin: 100% 100%;
-  /* as big as the room allows with the whole laptop in it: plain numbers out of the stage's size */
-  transform: scale(min(tan(atan2(100cqw, 1540px)), tan(atan2(100cqh, 1040px)))) translateY(-20px);
-}
-
-/* held upright: the title first, then the desk close around the laptop's screen */
-@media (max-width: 767px), (max-aspect-ratio: 1 / 1) {
-  .lap-scene {
-    height: auto;
-    min-height: 0;
-  }
-
-  .lap-intro {
-    position: static;
-    width: auto;
-    padding: 32px 20px 16px;
-  }
-
-  .lap-stage {
-    position: relative;
-    aspect-ratio: 1080 / 1060;
-    container-type: inline-size;
-  }
-
-  .lap-world {
-    left: 0;
-    top: 0;
-    right: auto;
-    bottom: auto;
-    transform-origin: 0 0;
-    transform: scale(tan(atan2(100cqw, 1080px))) translate(-510px, -20px);
-  }
-}
-
-.lap-rig,
-.lap-desk,
-.lap-shadow {
-  position: absolute;
   inset: 0;
   transform-origin: 0 0;
+  opacity: 0;
 }
 
-.lap-desk {
+/* drawn once the laptop is in place */
+.lap-scene[data-ready] .lap-world {
+  opacity: 1;
+}
+
+.lap-canvas,
+.lap-canvas canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
+  pointer-events: none;
 }
 
-.lap-edge {
-  fill: none;
-  stroke: rgb(255 255 255 / 0.2);
-  stroke-width: 2.5px;
+.lap-sleep {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  /* a display that is off is still glass */
+  background: linear-gradient(112deg, #030304 34%, #24252c 47%, #0e0f12 52%, #040405 66%);
 }
 
-.lap-shadow {
+.lap-notch {
+  position: absolute;
+  left: 568px;
+  top: 0;
+  z-index: 10;
+  width: 144px;
+  height: 25px;
+  border-radius: 0 0 10px 10px;
+  background: #030304;
+  pointer-events: none;
+}
+
+.lap-notch::after {
+  content: "";
+  position: absolute;
+  left: 67px;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(#27405c, #07090d 70%);
+}
+
+/* two keys standing beside the laptop, turned towards it, that sink when pressed */
+.lap-arrow {
+  position: absolute;
+  left: -32px;
+  top: -32px;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  cursor: pointer;
+  visibility: hidden;
+  perspective: 420px;
+}
+
+.lap-arrow span {
+  display: grid;
   width: 100%;
   height: 100%;
-  overflow: visible;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #4a4b52, #2a2b30 45%, #1c1d21);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 -2px 4px rgb(0 0 0 / 0.5),
+    0 7px 0 #0c0c0e,
+    0 8px 0 rgb(255 255 255 / 0.12),
+    0 18px 26px rgb(0 0 0 / 0.65);
+  transform: rotateY(var(--turn)) rotateX(10deg);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, translate 0.12s ease;
+}
+
+.lap-arrow[data-side="-1"] {
+  --turn: 24deg;
+}
+
+.lap-arrow[data-side="1"] {
+  --turn: -24deg;
+}
+
+.lap-arrow svg {
+  width: 28px;
+  height: 28px;
   fill: none;
-  stroke: rgb(0 0 0 / 0.5);
-  stroke-width: 30px;
+  stroke: #fff;
+  stroke-width: 2.4;
   stroke-linecap: round;
-  filter: blur(17px);
+  stroke-linejoin: round;
 }
 
-.lap-picture {
+.lap-arrow:hover span {
+  translate: 0 -2px;
+  transform: rotateY(0deg) rotateX(10deg);
+}
+
+.lap-arrow:active span {
+  translate: 0 5px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 2px 0 #0c0c0e,
+    0 6px 12px rgb(0 0 0 / 0.6);
+}
+
+.lap-arrow:focus-visible span {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* which project is on */
+.lap-dotsnav {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  translate: 0 -50%;
+}
+
+.lap-dotsnav button {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  cursor: pointer;
+}
+
+.lap-dotsnav button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.28);
+  transition: height 0.3s, background 0.3s;
+}
+
+.lap-dotsnav button[aria-current]::before {
+  height: 20px;
+  background: #fff;
+}
+
+/* on a phone the screen reaches the edges, and the arrows under it are enough */
+@media (max-width: 767px) {
+  .lap-dotsnav {
+    display: none;
+  }
+}
+
+/* the screen's light on the wall behind the lid */
+.lap-halo {
   position: absolute;
   left: 0;
-  top: 23px;
-  width: 1600px;
+  top: 0;
+  width: 1000px;
+  height: 640px;
+  transform-origin: 0 0;
   pointer-events: none;
-  user-select: none;
-}
-
-.lap-picture img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.lap-backdrop {
-  position: fixed;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.lap-stage[data-zooming] {
-  overflow: visible;
-  cursor: default;
+  will-change: transform, opacity;
+  background-color: var(--glow, #b4c98f);
+  transition: background-color 0.4s ease;
+  mask-image: radial-gradient(closest-side, #000 20%, rgb(0 0 0 / 0.45) 62%, transparent);
 }
 
 .lap-screen {
+  border-radius: 20px 20px 3px 3px;
   position: absolute;
   left: 0;
   top: 0;
@@ -134,7 +209,12 @@
   backface-visibility: hidden;
 }
 
-.lap-glare,
+/* what the page it becomes does not have */
+.lap-screen[data-leaving] :is(.lap-glass, .lap-notch, .lap-sleep, .lap-focus) {
+  visibility: hidden;
+}
+
+.lap-glass,
 .lap-focus {
   position: absolute;
   inset: 0;
@@ -142,11 +222,26 @@
   pointer-events: none;
 }
 
-.lap-glare {
-  background: linear-gradient(118deg, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.02) 34%, transparent 35%);
+/* the glass over the display: the dark of the edges, and a soft reflection that slides as the lid comes up */
+.lap-glass {
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.7), inset 0 0 40px rgb(0 0 0 / 0.3), inset 0 2px 0 2px rgb(255 255 255 / 0.1);
+  border-radius: inherit;
+}
+
+.lap-gloss {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / 0.04) 44%, rgb(255 255 255 / 0.1) 50%, rgb(255 255 255 / 0.03) 57%, transparent 63%);
+}
+
+/* the film grain over the site would turn the display into paper */
+body.lap-page::after {
+  display: none;
 }
 
 .lap-screen:focus-visible .lap-focus {
+  z-index: 10;
   box-shadow: inset 0 0 0 8px #fff, inset 0 0 0 14px #000;
 }
 
@@ -208,15 +303,9 @@
   object-fit: cover;
 }
 
-.lap-dots,
 .lap-shade {
   position: absolute;
   inset: 0;
-}
-
-.lap-dots {
-  background: radial-gradient(circle, #10150c 2.6px, transparent 3.2px) 0 0 / 10px 10px;
-  mask-image: linear-gradient(transparent 34%, #000 66%);
 }
 
 .lap-shade {
@@ -288,27 +377,6 @@
   width: 2100px;
   height: 2100px;
   background: url("/hobby/pony/rays.webp") center / 100% 100%;
-}
-
-.lap-pony[data-on] .lap-rays {
-  animation: lap-turn 160s linear infinite;
-}
-
-.lap-half,
-.lap-paper {
-  position: absolute;
-  inset: 0;
-}
-
-.lap-half {
-  background-image: radial-gradient(circle, var(--ink) 1.6px, transparent 2px);
-  background-size: 10px 10px;
-  opacity: 0.2;
-  mask-image: radial-gradient(circle at 930px 390px, transparent 330px, #000 920px);
-}
-
-.lap-paper {
-  background: url("/hobby/pony/paper.webp") 0 0 / 320px;
 }
 
 .lap-fan {
@@ -530,12 +598,6 @@
 
 .lap-toca[data-on] .lap-phone-cardapio {
   animation-delay: 0.2s;
-}
-
-@keyframes lap-turn {
-  to {
-    rotate: 1turn;
-  }
 }
 
 @keyframes lap-settle {
