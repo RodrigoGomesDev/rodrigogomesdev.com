@@ -129,6 +129,8 @@ export const en: Content = {
       intro: "Projects I make for fun, nothing to do with work.",
       back: "Back to the portfolio",
       all: "Off the clock",
+      open: "Open",
+      credit: { mockup: "Laptop mockup by Edefer, adapted", cards: "Cards by Kayou; My Little Pony is owned by Hasbro" },
       packs: { label: "Pick a pack", prev: "Previous pack", next: "Next pack", play: "Auto-play", pause: "Stop", series: "Series", cards: "cards" },
       walls: { label: "App theme", dia: "Day", noite: "Night", rosa: "Pink" },
     },
