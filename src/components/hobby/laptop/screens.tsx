@@ -9,16 +9,15 @@ import wordmark from "../../../../public/hobby/terrassic-wordmark.webp";
 type Props = { project: Project; content: Content; first: boolean };
 
 // the pictures are only as wide as their part of the screen
-const size = (part: number) => `(min-width: 1200px) ${Math.ceil(700 * part)}px, ${Math.ceil(62 * part)}vw`;
+const size = (part: number) => `(min-width: 1200px) ${Math.ceil(900 * part)}px, ${Math.ceil(90 * part)}vw`;
 
 const SHOTS = ["cover", "herd", "nest", "beach"];
 
 function Terrassic({ project, content, first }: Props) {
   const labels = content.projects;
   return (
-    <section data-slide data-effect="ink" data-ground="#10150c" data-on={first || undefined} className="lap-slide lap-terra">
+    <section data-slide data-effect="ink" data-ground="#10150c" data-glow="#b4c98f" data-on={first || undefined} className="lap-slide lap-terra">
       <Image src="/hobby/terrassic-cover.jpg" alt="" fill sizes={size(1)} loading="eager" fetchPriority="high" className="lap-cover" />
-      <div className="lap-dots" />
       <div className="lap-shade" />
       <Image src={wordmark} alt="" sizes={size(0.45)} loading="eager" className="lap-word" />
       <p>{project.page?.lead}</p>
@@ -57,8 +56,6 @@ function Pony({ project, content, first }: Props) {
       style={{ "--sky": DEALT[0].sky, "--ink": DEALT[0].ink } as React.CSSProperties}
     >
       <div className="lap-rays" />
-      <div className="lap-half" />
-      <div className="lap-paper" />
       {DEALT.map((pack, n) => (
         <div key={pack.id} data-version data-deal={n} data-dealt={n === 0 || undefined} data-sky={pack.sky} data-ink={pack.ink} className="lap-fan">
           {CARDS.map((card) => (
@@ -121,7 +118,7 @@ const PHONES = ["despensa", "cardapio", "hoje"];
 function Toca({ project, content, first }: Props) {
   const labels = content.projects;
   return (
-    <section data-slide data-effect="drop" data-ground="#d9b38c" data-on={first || undefined} className="lap-slide lap-toca">
+    <section data-slide data-effect="drop" data-ground="#d9b38c" data-glow="#f3c590" data-on={first || undefined} className="lap-slide lap-toca">
       <Image src="/hobby/toca-dia.webp" alt="" fill sizes={size(1)} loading="eager" fetchPriority="low" className="lap-wall" />
       {PHONES.map((name) => (
         <div key={name} className={`lap-phone lap-phone-${name}`}>

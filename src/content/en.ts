@@ -130,7 +130,7 @@ export const en: Content = {
       back: "Back to the portfolio",
       all: "Off the clock",
       open: "Open",
-      credit: { label: "Credits", mockup: "Laptop mockup by Edefer, adapted" },
+      scroll: "Scroll to open",
       packs: { label: "Pick a pack", prev: "Previous pack", next: "Next pack", play: "Auto-play", pause: "Stop", series: "Series", cards: "cards" },
       walls: { label: "App theme", dia: "Day", noite: "Night", rosa: "Pink" },
     },
