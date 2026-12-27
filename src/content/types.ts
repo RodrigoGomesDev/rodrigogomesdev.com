@@ -110,8 +110,8 @@ export type Content = {
       all: string;
       /** Read out on the laptop screen, before the project's name. */
       open: string;
-      /** Small print under the laptop: whose mockup it is, and whose cards are on its screen. */
-      credit: { mockup: string; cards: string };
+      /** Whose laptop mockup it is, folded away in the footer. */
+      credit: { label: string; mockup: string };
       /** The card game's pack picker. */
       packs: { label: string; prev: string; next: string; play: string; pause: string; series: string; cards: string };
       /** The home app's theme picker: the same wall by day, by night and in pink. */
