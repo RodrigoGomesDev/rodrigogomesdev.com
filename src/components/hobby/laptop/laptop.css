@@ -3,7 +3,7 @@
 /* the scroll: the scene stays on the window while this goes by */
 .lap-track {
   position: relative;
-  height: 420svh;
+  height: 300svh;
 }
 
 .lap-scene {
@@ -93,9 +93,15 @@
 /* the screen's light on the wall behind the lid */
 .lap-halo {
   position: absolute;
+  left: 0;
+  top: 0;
+  width: 1000px;
+  height: 640px;
+  transform-origin: 0 0;
   pointer-events: none;
+  will-change: transform, opacity;
   background-color: var(--glow, #b4c98f);
-  transition: background-color 0.7s ease;
+  transition: background-color 0.4s ease;
   mask-image: radial-gradient(closest-side, #000 20%, rgb(0 0 0 / 0.45) 62%, transparent);
 }
 
@@ -114,7 +120,7 @@
   backface-visibility: hidden;
 }
 
-.lap-gloss,
+.lap-glass,
 .lap-focus {
   position: absolute;
   inset: 0;
@@ -122,16 +128,17 @@
   pointer-events: none;
 }
 
-/* the glass over the display: a soft reflection that slides with the scroll, and the dark of the edges */
-.lap-gloss {
-  background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / 0.05) 43%, rgb(255 255 255 / 0.13) 49%, rgb(255 255 255 / 0.03) 56%, transparent 62%) var(--shine, 50%) 0 / 260% 100% no-repeat;
-  box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.7), inset 0 0 46px rgb(0 0 0 / 0.32), inset 0 2px 0 2px rgb(255 255 255 / 0.1);
+/* the glass over the display: the dark of the edges, and a soft reflection that slides as the lid comes up */
+.lap-glass {
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.7), inset 0 0 40px rgb(0 0 0 / 0.3), inset 0 2px 0 2px rgb(255 255 255 / 0.1);
   border-radius: inherit;
 }
 
-/* a display gives light: richer than a print of the same page */
-.lap-screen [data-slide] {
-  filter: saturate(1.14) contrast(1.07) brightness(1.05);
+.lap-gloss {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / 0.04) 44%, rgb(255 255 255 / 0.1) 50%, rgb(255 255 255 / 0.03) 57%, transparent 63%);
 }
 
 /* the film grain over the site would turn the display into paper */
@@ -276,10 +283,6 @@ body.lap-page::after {
   width: 2100px;
   height: 2100px;
   background: url("/hobby/pony/rays.webp") center / 100% 100%;
-}
-
-.lap-pony[data-on] .lap-rays {
-  animation: lap-turn 160s linear infinite;
 }
 
 .lap-fan {
@@ -501,12 +504,6 @@ body.lap-page::after {
 
 .lap-toca[data-on] .lap-phone-cardapio {
   animation-delay: 0.2s;
-}
-
-@keyframes lap-turn {
-  to {
-    rotate: 1turn;
-  }
 }
 
 @keyframes lap-settle {

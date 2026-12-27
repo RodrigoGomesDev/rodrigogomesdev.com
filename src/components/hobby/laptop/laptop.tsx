@@ -10,7 +10,7 @@ import type { createLaptop, Pose } from "./model";
 import "./laptop.css";
 
 /** The part of the scroll the lid takes to open; the projects share the rest. */
-const OPENING = 0.34;
+const OPENING = 0.4;
 /** How far the lid comes up by itself when the page opens, before any scrolling. */
 const PEEK = 30;
 const OPEN = 90;
@@ -69,7 +69,7 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
   const busy = useRef<Promise<void> | null>(null);
   const zooming = useRef(false);
   const alive = useRef(true);
-  const now = useRef<Pose>({ angle: 0, open: 0, close: 0 });
+  const now = useRef<Pose>({ angle: 0, open: 0 });
   const model = useRef<ReturnType<typeof createLaptop> | null>(null);
   const wake = useRef(() => {});
 
@@ -82,6 +82,8 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
   const sleep = useRef<HTMLDivElement>(null);
   const screen = useRef<HTMLAnchorElement>(null);
   const halo = useRef<HTMLDivElement>(null);
+  const gloss = useRef<HTMLDivElement>(null);
+  const painted = useRef("");
   const inkCanvas = useRef<HTMLCanvasElement>(null);
   const band = useRef<HTMLDivElement>(null);
   const drop = useRef<HTMLDivElement>(null);
@@ -111,18 +113,25 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
   const paint = useCallback((pose: Pose) => {
     const room = scene.current!;
     now.current = pose;
+    // while the projects go by nothing moves: no reason to draw it all again
+    const glowing = room.style.getPropertyValue("--glow") || "#ffffff";
+    const key = [pose.angle.toFixed(2), pose.open.toFixed(4), glowing, room.clientWidth, room.clientHeight, !!model.current].join();
+    if (key === painted.current) return;
+    painted.current = key;
     const lit = smooth(clamp((pose.angle - 34) / 44));
-    const quad = model.current?.draw(pose, room.style.getPropertyValue("--glow") || "#ffffff", lit) ?? flat(room);
+    const quad = model.current?.draw(pose, glowing, lit) ?? flat(room);
     const el = screen.current!;
     el.style.transform = onto(quad);
     // not `visibility`: the slide that is on declares itself visible, and would show through
     el.style.opacity = facing(quad) ? "1" : "0";
     el.style.pointerEvents = facing(quad) ? "" : "none";
     sleep.current!.style.opacity = String(1 - lit);
-    // the reflection crosses the glass as the lid turns, and drifts on while the projects go by
-    el.style.setProperty("--shine", `${100 - (pose.angle / OPEN) * 45 - pose.close * 40}%`);
+    // the reflection crosses the glass as the lid turns
+    gloss.current!.style.transform = `translateX(${(1 - pose.angle / OPEN) * 60}%)`;
     const [[x0, y0], [x1], [, y2]] = quad;
-    Object.assign(halo.current!.style, { left: `${x0 - (x1 - x0) * 0.45}px`, top: `${y0 - (y2 - y0) * 0.45}px`, width: `${(x1 - x0) * 1.9}px`, height: `${(y2 - y0) * 1.8}px`, opacity: String(0.14 * lit) });
+    // moved and stretched, never resized: the soft shape is drawn once
+    halo.current!.style.transform = `translate(${x0 - (x1 - x0) * 0.45}px, ${y0 - (y2 - y0) * 0.45}px) scale(${((x1 - x0) * 1.9) / 1000}, ${((y2 - y0) * 1.8) / 640})`;
+    halo.current!.style.opacity = String(0.14 * lit);
   }, []);
 
   // The scroll drives the lid, the camera, the title and which project is on. Everything eases towards where the
@@ -134,6 +143,7 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
     let peek = still ? OPEN : 0;
     let frame = 0;
     let started = 0;
+    let before = 0;
     document.body.classList.add("lap-page");
     light(scene.current!, slidesOf(screen.current!)[at.current]);
     const read = () => {
@@ -142,8 +152,7 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
     };
     const draw = () => {
       const open = still ? 1 : smooth(clamp(shown / OPENING));
-      const close = still ? 0 : clamp((shown - OPENING) / (1 - OPENING));
-      paint({ angle: peek + (OPEN - peek) * open, open, close });
+      paint({ angle: peek + (OPEN - peek) * open, open });
       // the title leaves as the lid gets to it
       const gone = still ? clamp(shown / OPENING) : clamp(shown / (OPENING * 0.55));
       words.current!.style.opacity = String(1 - gone);
@@ -154,9 +163,11 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
       frame = 0;
       if (zooming.current) return;
       started ||= time;
-      if (!still) peek = PEEK * smooth(clamp((time - started - 350) / 1100));
+      if (!still) peek = PEEK * smooth(clamp((time - started - 100) / 700));
       const goal = read();
-      shown = shown < 0 || still ? goal : shown + (goal - shown) * 0.14;
+      // follows the scroll closely, by the clock, so a slower machine does not also lag behind
+      shown = shown < 0 || still ? goal : shown + (goal - shown) * (1 - Math.exp(-Math.min(time - before, 100) / 55));
+      before = time;
       if (Math.abs(goal - shown) < 0.0005) shown = goal;
       const each = (1 - OPENING) / stops.length;
       want.current = Math.min(stops.length - 1, Math.max(0, Math.floor((goal - OPENING) / each)));
@@ -167,20 +178,26 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
     const again = () => void (frame ||= requestAnimationFrame(step));
     wake.current = again;
     shown = read();
+    // resizing wipes the canvas and a picture that has just arrived is not on it yet: either way, draw again
+    const redraw = () => {
+      painted.current = "";
+      again();
+    };
     const size = () => {
       model.current?.resize(scene.current!.clientWidth, scene.current!.clientHeight);
-      again();
+      redraw();
     };
     const start = () => {
       scene.current!.setAttribute("data-ready", "");
       size();
       draw();
+      for (const slide of slidesOf(screen.current!)) void loaded(slide);
     };
     // the 3D library only loads on this page; without WebGL the screen is still there, flat
     import("./model")
       .then(({ createLaptop }) => {
         if (!alive.current || !canvas.current) return;
-        model.current = createLaptop(canvas.current, () => again());
+        model.current = createLaptop(canvas.current, redraw);
         start();
       })
       .catch(() => alive.current && start());
@@ -200,6 +217,7 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
     function rest() {
       zooming.current = false;
       world.current?.removeAttribute("style");
+      painted.current = "";
       backdrop.current?.removeAttribute("style");
       scene.current?.removeAttribute("data-zooming");
       for (const el of scene.current?.querySelectorAll<HTMLElement>("[data-away]") ?? []) el.style.opacity = "";
@@ -227,7 +245,7 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
     const room = scene.current!;
     const { left, top: above, width, height } = room.getBoundingClientRect();
     const from = now.current;
-    const end: Pose = { angle: OPEN, open: 1, close: from.close };
+    const end: Pose = { angle: OPEN, open: 1 };
     // the window, or its width on a phone held upright, in the screen's own proportion
     const vw = document.documentElement.clientWidth, vh = innerHeight, ratio = SCREEN.w / SCREEN.h;
     const w = vw > vh ? Math.max(vw, vh * ratio) : vw, h = w / ratio;
@@ -241,7 +259,7 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
     await tween(1100, (t) => {
       // first it opens all the way and turns square, then we get close
       const k = clamp(t * 2.5);
-      paint({ angle: mix(from.angle, end.angle, k), open: mix(from.open, end.open, k), close: from.close });
+      paint({ angle: mix(from.angle, end.angle, k), open: mix(from.open, end.open, k) });
       const [[x0, y0], [x1], [, y2]] = model.current?.place(now.current) ?? flat(room);
       const cx = (x0 + x1) / 2, cy = (y0 + y2) / 2;
       const s = mix(1, w / (x1 - x0), t);
@@ -284,7 +302,9 @@ export function HobbyLaptop({ stops, openLabel, intro, children }: Props) {
                 <div className="lap-ring" />
                 <div className="lap-ring" />
               </div>
-              <div data-away className="lap-gloss" />
+              <div data-away className="lap-glass">
+                <div ref={gloss} className="lap-gloss" />
+              </div>
               <div ref={sleep} className="lap-sleep" />
               <div data-away className="lap-notch" />
               <div className="lap-focus" />

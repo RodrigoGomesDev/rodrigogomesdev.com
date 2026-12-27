@@ -35,8 +35,6 @@ export type Pose = {
   angle: number;
   /** 0 is the opening shot, turned to show the laptop's side; 1 is square to the screen. */
   open: number;
-  /** 0 to 1 while the projects go by: a slow push in. */
-  close: number;
 };
 
 const LID_H = 6.77;
@@ -80,7 +78,8 @@ function shade() {
 
 export function createLaptop(host: HTMLElement, onChange: () => void) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  // past this the eye gains little and every frame costs a lot more
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   host.append(renderer.domElement);
 
   const scene = new Scene();
@@ -173,12 +172,12 @@ export function createLaptop(host: HTMLElement, onChange: () => void) {
   const corner = new Vector3();
 
   /** Puts everything where the pose says, and returns where the screen's corners fall, in the scene's pixels. */
-  function place({ angle, open, close }: Pose): Quad {
+  function place({ angle, open }: Pose): Quad {
     const upright = height > width;
     const full = Math.min(width / (upright ? 10.25 : 12.8), height / 10.25);
     // turned, it is wider and reaches nearer: held upright it has to start smaller still
     const from = upright ? 0.74 : 0.8;
-    const s = full * (from + (1 - from) * open) * (1 + (upright ? 0 : 0.08) * close);
+    const s = full * (from + (1 - from) * open);
     const eye = 13 + 4.5 * (1 - open);
     const focal = s * FAR;
     const cx = width / 2;

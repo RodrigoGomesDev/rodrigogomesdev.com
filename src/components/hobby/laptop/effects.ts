@@ -65,9 +65,9 @@ async function ink(parts: Parts, from: HTMLElement, to: HTMLElement) {
       }
     }
   };
-  await tween(520, (t) => dots(t, false));
+  await tween(280, (t) => dots(t, false));
   swap(from, to);
-  await tween(620, (t) => dots(t, true));
+  await tween(340, (t) => dots(t, true));
   g.clearRect(0, 0, w, h);
 }
 
@@ -81,7 +81,7 @@ async function holo({ screen, band }: Parts, from: HTMLElement, to: HTMLElement)
     screen.appendChild(el);
     return { el, y: 40 + ((i * 271) % 760), off: ((i * 97) % 150) - 75, at: (i % 5) / 9 };
   });
-  await tween(1050, (t) => {
+  await tween(650, (t) => {
     // fades at both ends, so it never pops in at the corner
     band.style.opacity = String(Math.min(1, t * 5, (1 - t) * 5));
     const a = t * 136;
@@ -102,7 +102,7 @@ async function holo({ screen, band }: Parts, from: HTMLElement, to: HTMLElement)
 async function glass({ drop, rings }: Parts, from: HTMLElement, to: HTMLElement) {
   const cx = 900, cy = 430;
   drop.style.opacity = "1";
-  await tween(430, (t) => {
+  await tween(240, (t) => {
     drop.style.transform = `translateY(${-70 + (cy - 30 + 70) * t * t}px) scale(${1 - 0.18 * t}, ${1 + 0.35 * t})`;
   });
   drop.style.opacity = "0";
@@ -114,7 +114,7 @@ async function glass({ drop, rings }: Parts, from: HTMLElement, to: HTMLElement)
     el.style.top = `${cy - r}px`;
     el.style.opacity = String(opacity);
   };
-  await tween(1000, (t) => {
+  await tween(600, (t) => {
     const r = easeOut(t) * 1120;
     to.style.clipPath = `circle(${r}px at ${cx}px ${cy}px)`;
     ring(rings[0], r + 8, 1 - t * t);

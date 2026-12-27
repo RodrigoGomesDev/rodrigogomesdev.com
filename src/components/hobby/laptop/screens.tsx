@@ -9,7 +9,7 @@ import wordmark from "../../../../public/hobby/terrassic-wordmark.webp";
 type Props = { project: Project; content: Content; first: boolean };
 
 // the pictures are only as wide as their part of the screen
-const size = (part: number) => `(min-width: 1200px) ${Math.ceil(900 * part)}px, ${Math.ceil(90 * part)}vw`;
+const size = (part: number) => `(min-width: 1200px) ${Math.ceil(760 * part)}px, ${Math.ceil(70 * part)}vw`;
 
 const SHOTS = ["cover", "herd", "nest", "beach"];
 
