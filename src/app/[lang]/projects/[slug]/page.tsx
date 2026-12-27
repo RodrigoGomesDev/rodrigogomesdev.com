@@ -64,6 +64,12 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
           >
             ← <Scramble to={other.page.back}>{labels.page.back}</Scramble>
           </Link>
+          {project.wip && (
+            <p className="mt-6 flex w-fit items-center gap-2 rounded-full border border-[#f5b942]/40 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#f5b942]">
+              <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-current motion-reduce:animate-none" />
+              {labels.wip}
+            </p>
+          )}
           {project.kicker && (
             <p className="mt-6 font-mono text-xs uppercase tracking-[0.2em] text-(--project-accent,var(--color-muted))">{project.kicker}</p>
           )}
@@ -85,14 +91,16 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
             <Tags items={project.stack} />
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={project.demoUrl!}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
-            >
-              {project.demoLabel ?? labels.demo} ↗
-            </a>
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+              >
+                {project.demoLabel ?? labels.demo} ↗
+              </a>
+            )}
             {project.codeUrl && (
               <a
                 href={project.codeUrl}
@@ -115,9 +123,9 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
               </a>
             ))}
           </div>
-          <div className="relative mt-12 aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-surface">
+          <div className={`relative mt-12 ${project.wip ? "aspect-[2/1]" : "aspect-[16/10]"} overflow-hidden rounded-2xl border border-line bg-surface`}>
             <Image
-              src={`/projects/${project.slug}.jpg`}
+              src={project.image ?? `/projects/${project.slug}.jpg`}
               alt={`${project.name}: ${project.description}`}
               fill
               priority
@@ -238,22 +246,26 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
           </Section>
         )}
 
-        <Section id="links" title={labels.page.links} to={other.page.links}>
-          <ul className="space-y-2 font-mono text-sm">
-            <li>
-              <a href={project.demoUrl!} target="_blank" rel="noreferrer" className="text-fg underline-offset-4 hover:underline">
-                {project.demoUrl!.replace(/^https:\/\//, "")} ↗
-              </a>
-            </li>
-            {project.codeUrl && (
-              <li>
-                <a href={project.codeUrl} target="_blank" rel="noreferrer" className="text-soft underline-offset-4 hover:text-fg hover:underline">
-                  {project.codeUrl.replace(/^https:\/\//, "")} ↗
-                </a>
-              </li>
-            )}
-          </ul>
-        </Section>
+        {(project.demoUrl || project.codeUrl) && (
+          <Section id="links" title={labels.page.links} to={other.page.links}>
+            <ul className="space-y-2 font-mono text-sm">
+              {project.demoUrl && (
+                <li>
+                  <a href={project.demoUrl} target="_blank" rel="noreferrer" className="text-fg underline-offset-4 hover:underline">
+                    {project.demoUrl.replace(/^https:\/\//, "")} ↗
+                  </a>
+                </li>
+              )}
+              {project.codeUrl && (
+                <li>
+                  <a href={project.codeUrl} target="_blank" rel="noreferrer" className="text-soft underline-offset-4 hover:text-fg hover:underline">
+                    {project.codeUrl.replace(/^https:\/\//, "")} ↗
+                  </a>
+                </li>
+              )}
+            </ul>
+          </Section>
+        )}
       </main>
 
       <footer className="mt-24 border-t border-line">

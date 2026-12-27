@@ -150,6 +150,120 @@ export const en: Content = {
           "A Mac browser built from scratch that remembers what you read and shows the way back to it. Tabs in a sidebar, spaces, split view and search across what you have read, all kept on the computer. Written in Swift on the WebKit that ships with macOS, with no third-party dependencies.",
         stack: ["Swift", "SwiftUI", "AppKit", "WebKit", "SQLite"],
         codeUrl: "https://github.com/RodrigoGomesDev/koklo",
+        page: {
+          lead: "A Mac browser that remembers what you read and shows the way back to it.",
+          facts: [
+            {
+              value: "13k",
+              label: "lines of Swift",
+            },
+            {
+              value: "0",
+              label: "third-party dependencies",
+            },
+            {
+              value: "93",
+              label: "tests of the data rules",
+            },
+            {
+              value: "1",
+              label: "local SQLite file",
+            },
+          ],
+          what: [
+            "Koklo is a native Mac browser. The engine that draws pages is the WebKit that ships with macOS; everything else, from the sidebar to the memory, is written here with no third-party libraries. The name comes from the Greek kokhlos, a spiral shell.",
+            "It starts from a common problem: you read something, close the tab and never find it again. Koklo keeps the text of what you read, finds any sentence offline, opens the page at that paragraph and says why it came first. It also draws the way to the current page, from the search to the last link.",
+            "For daily use: tabs in a sidebar, folders, spaces, split view, one field for everything and idle tabs that give the computer its memory back. The project is in development.",
+          ],
+          gallery: [
+            {
+              src: "/projects/koklo/new-tab.jpg",
+              caption: "The new tab: most opened sites, today's way, what to pick up from yesterday and what was left for later. The interface is in Portuguese.",
+            },
+            {
+              src: "/projects/koklo/memory.jpg",
+              caption: "Memory finds a sentence you have read and says why that page came first.",
+            },
+            {
+              src: "/projects/koklo/field.jpg",
+              caption: "One field for addresses, search, what you have read and commands.",
+            },
+          ],
+          howIntro: "What you read goes through four steps, all on the computer.",
+          diagram: {
+            input: "open page",
+            label: "From an open page to an answer: reading, index, search and question.",
+            frame: "all on the Mac",
+          },
+          pipeline: [
+            {
+              name: "reading",
+              file: "Scripts.swift",
+              output: "paragraphs",
+              text: "A page counts as read after 15 seconds on screen or past half of its scroll. The text is kept paragraph by paragraph.",
+            },
+            {
+              name: "index",
+              file: "Store.swift",
+              output: "SQLite + FTS5",
+              text: "Paragraphs go into a SQLite full-text index that ignores accents. Addresses that differ only after the # count as one page.",
+            },
+            {
+              name: "search",
+              file: "Memory.swift",
+              output: "ranked pages",
+              text: "Ranking weighs the whole phrase, reading time, how far you scrolled, how often you came back and how recently you read it. Each result shows those reasons.",
+            },
+            {
+              name: "question",
+              file: "Asking.swift",
+              output: "answer with sources",
+              text: "The model that ships with macOS answers only from passages you read and says which one each sentence came from. If it cannot find it, it says so.",
+            },
+          ],
+          decisions: [
+            {
+              title: "WebKit rather than an engine of its own",
+              text: "A page engine is years of work. The system's WebKit is fast and kept up to date by Apple, which leaves the effort for what makes this browser different.",
+            },
+            {
+              title: "Memory stays on the computer",
+              text: "No account and no telemetry. Private windows, form fields, passwords and excluded sites are never kept, and you can erase a page, a site or a day.",
+            },
+            {
+              title: "Tabs that sleep carefully",
+              text: "An idle tab gives its memory back, unless it is making sound, using camera or microphone, has something typed, or is pinned mail or chat.",
+            },
+            {
+              title: "Answers without making things up",
+              text: "An answer has to point to the passages it used. Orders written inside a page are treated as text, not as instructions.",
+            },
+          ],
+          testing: {
+            stats: [
+              {
+                value: "93",
+                label: "automated tests",
+              },
+              {
+                value: "0",
+                label: "dependencies to install",
+              },
+            ],
+            text: "The data rules are kept apart from the interface and tested on their own. The debug app also tests itself, browsing a local site.",
+            items: [
+              "memory, path, search and the single field are covered by tests;",
+              "a self-test mode that opens pages, splits the view and checks the result;",
+              "a mode that takes a picture of every screen, always with made-up data.",
+            ],
+          },
+          limitations: [
+            "Mac only, macOS 26 or newer; the interface is in Portuguese.",
+            "The app is signed on the machine that builds it, so there is no ready-made download.",
+            "Becoming the default browser, signing in to services and protected video have not been checked.",
+            "Part of the tab handling calls private WebKit functions, which a macOS update may change.",
+          ],
+        },
       },
       {
         name: "KIEV",
@@ -159,8 +273,112 @@ export const en: Content = {
         featured: true,
         wip: true,
         description:
-          "A language model written from scratch, with no weights from any other model: tokenizer, transformer and training. It has 97.5 million parameters, learned Portuguese from public-domain books on a MacBook Air and on free Kaggle GPUs, and is now learning to hold a conversation.",
+          "A language model written from scratch, with no weights from any other model: tokenizer, transformer and training. It has 97.5 million parameters, read Portuguese and English text on free Kaggle GPUs, took conversation lessons and runs on a Mac with no internet.",
         stack: ["Python", "MLX", "PyTorch", "Transformer", "BPE"],
+        page: {
+          lead: "A language model written from scratch that runs on my Mac with no internet.",
+          facts: [
+            {
+              value: "97.5M",
+              label: "parameters",
+            },
+            {
+              value: "1.9B",
+              label: "tokens read",
+            },
+            {
+              value: "0",
+              label: "weights from other models",
+            },
+            {
+              value: "$0",
+              label: "spent on GPUs, on Kaggle",
+            },
+          ],
+          what: [
+            "KIEV is a small GPT-style model whose tokenizer, transformer, training and chat are code from this project. Nothing comes from another model: no weights and no answers generated by another AI.",
+            "It learns in two stages. First it reads a lot of text, in Portuguese and English, to learn the language. Then it takes conversation lessons from examples written by people, to learn to answer and to have a voice of its own. The chat runs entirely on the computer.",
+            "It is an alpha, still in development: it holds a conversation but still gets facts wrong. The goal is to understand every part of a language model by building one.",
+          ],
+          howIntro: "From raw text to an answer in the chat.",
+          diagram: {
+            input: "text",
+            label: "From raw text to the chat: gathering, tokenizer, reading, conversation lessons and chat.",
+          },
+          pipeline: [
+            {
+              name: "gathering",
+              file: "data.py",
+              output: "corpus",
+              text: "Collects public-domain books, web pages and Wikipedia, cleans them and holds part out that the model never sees, used only to measure error.",
+            },
+            {
+              name: "tokenizer",
+              file: "bpe.py",
+              output: "16k tokens",
+              text: "Learns which pairs of pieces most often appear together and joins them. Any new word can still be written with smaller pieces.",
+            },
+            {
+              name: "reading",
+              file: "train.py",
+              output: "base model",
+              text: "A 12-layer transformer learns to guess the next piece. The large run used two free T4 GPUs on Kaggle.",
+            },
+            {
+              name: "lessons",
+              file: "conversa.py",
+              output: "model that answers",
+              text: "A short training run on conversations written by people. Only KIEV's lines count towards the error, and it learns where to stop.",
+            },
+            {
+              name: "chat",
+              file: "chat.py",
+              output: "answer",
+              text: "A local page with versions, source reading and a notebook where you can teach it the right answer.",
+            },
+          ],
+          decisions: [
+            {
+              title: "No teacher model",
+              text: "Using another AI to generate examples would be faster, but the voice and the answers would no longer be its own.",
+            },
+            {
+              title: "Two versions of the same model",
+              text: "MLX on the Mac and PyTorch on NVIDIA cards, with the same names and the same weights file. Tests check that both produce the same numbers.",
+            },
+            {
+              title: "An exam on top of the error",
+              text: "60 questions in 6 subjects. The reading ones are about made-up things, so the answer is only in the text given.",
+            },
+            {
+              title: "No experiment deleted",
+              text: "Each run becomes a file with its goal, data, result and conclusion, including the ones that failed.",
+            },
+          ],
+          testing: {
+            stats: [
+              {
+                value: "43",
+                label: "automated tests",
+              },
+              {
+                value: "2.9",
+                label: "error on unseen text, reading stage",
+              },
+            ],
+            text: "Tests cover the model's arithmetic and the path of the data.",
+            items: [
+              "the tokenizer encodes and decodes any text without losing anything;",
+              "the hand-written attention matches the optimised version;",
+              "one training step on the Mac and on NVIDIA reaches the same weights.",
+            ],
+          },
+          limitations: [
+            "It often gets facts wrong and sometimes repeats itself.",
+            "It is small next to commercial models, which have hundreds of billions of parameters.",
+            "The code is not public yet.",
+          ],
+        },
       },
       {
         name: "workbench",

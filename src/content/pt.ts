@@ -149,6 +149,120 @@ export const pt: Content = {
           "Um navegador para Mac feito do zero que lembra o que você leu e mostra o caminho de volta. Abas em uma barra lateral, espaços, tela dividida e busca no que já foi lido, tudo guardado só no computador. Escrito em Swift sobre o WebKit do macOS, sem dependências de terceiros.",
         stack: ["Swift", "SwiftUI", "AppKit", "WebKit", "SQLite"],
         codeUrl: "https://github.com/RodrigoGomesDev/koklo",
+        page: {
+          lead: "Um navegador para Mac que lembra o que você leu e mostra o caminho de volta.",
+          facts: [
+            {
+              value: "13 mil",
+              label: "linhas de Swift",
+            },
+            {
+              value: "0",
+              label: "dependências de terceiros",
+            },
+            {
+              value: "93",
+              label: "testes das regras de dados",
+            },
+            {
+              value: "1",
+              label: "banco local, em SQLite",
+            },
+          ],
+          what: [
+            "O Koklo é um navegador nativo para Mac. O motor que desenha as páginas é o WebKit que já vem no macOS; todo o resto, da barra lateral à memória, é escrito aqui, sem bibliotecas de terceiros. O nome vem do grego kokhlos, uma concha em espiral.",
+            "Ele parte de um problema comum: você lê uma coisa, fecha a aba e nunca mais acha. O Koklo guarda o texto do que foi lido, encontra qualquer frase sem internet, abre a página naquele parágrafo e diz por que ela veio primeiro. Também desenha o caminho até a página atual, da busca ao último link.",
+            "Para o dia a dia: abas em uma barra lateral, pastas, espaços, tela dividida, um campo só para tudo e abas paradas que devolvem a memória do computador. O projeto está em desenvolvimento.",
+          ],
+          gallery: [
+            {
+              src: "/projects/koklo/new-tab.jpg",
+              caption: "A nova aba: os sites mais abertos, o rastro do dia, o que continuar de ontem e o que ficou para depois.",
+            },
+            {
+              src: "/projects/koklo/memory.jpg",
+              caption: "A Memória acha uma frase já lida e explica por que aquela página veio primeiro.",
+            },
+            {
+              src: "/projects/koklo/field.jpg",
+              caption: "Um campo só para endereço, busca, o que já foi lido e comandos.",
+            },
+          ],
+          howIntro: "O que você lê passa por quatro passos, todos dentro do computador.",
+          diagram: {
+            input: "página aberta",
+            label: "Da página aberta até a resposta: leitura, índice, busca e pergunta.",
+            frame: "tudo no Mac",
+          },
+          pipeline: [
+            {
+              name: "leitura",
+              file: "Scripts.swift",
+              output: "parágrafos",
+              text: "Uma página conta como lida depois de 15 segundos na tela ou de passar da metade da rolagem. O texto é guardado parágrafo por parágrafo.",
+            },
+            {
+              name: "índice",
+              file: "Store.swift",
+              output: "SQLite + FTS5",
+              text: "Os parágrafos vão para um índice de texto do SQLite que ignora acentos. Partes de endereço depois do # contam como a mesma página.",
+            },
+            {
+              name: "busca",
+              file: "Memory.swift",
+              output: "páginas em ordem",
+              text: "A ordem considera a frase inteira, o tempo de leitura, até onde você rolou, quantas vezes voltou e há quanto tempo leu. Cada resultado mostra esses motivos.",
+            },
+            {
+              name: "pergunta",
+              file: "Asking.swift",
+              output: "resposta com fontes",
+              text: "O modelo que vem no macOS responde só com trechos do que você leu e aponta de qual veio cada frase. Se não achar, diz que não achou.",
+            },
+          ],
+          decisions: [
+            {
+              title: "WebKit em vez de um motor próprio",
+              text: "Escrever um motor de páginas é trabalho de anos. O WebKit do sistema é rápido, atualizado pela Apple, e deixa o esforço no que o navegador tem de diferente.",
+            },
+            {
+              title: "Memória só no computador",
+              text: "Sem conta e sem telemetria. Janelas privadas, campos de formulário, senhas e sites que você excluir nunca são guardados, e dá para apagar uma página, um site ou um dia.",
+            },
+            {
+              title: "Abas que dormem com cuidado",
+              text: "Uma aba parada devolve a memória, menos quando está tocando som, usando câmera ou microfone, com algo digitado, ou quando é um e-mail ou mensagem fixados.",
+            },
+            {
+              title: "Perguntar sem inventar",
+              text: "A resposta precisa apontar os trechos usados. Ordens escritas dentro de uma página são tratadas como texto, não como instrução.",
+            },
+          ],
+          testing: {
+            stats: [
+              {
+                value: "93",
+                label: "testes automatizados",
+              },
+              {
+                value: "0",
+                label: "dependências para instalar",
+              },
+            ],
+            text: "As regras de dados ficam separadas da interface e são testadas sozinhas. O app de desenvolvimento também se testa, navegando num site local.",
+            items: [
+              "memória, caminho, busca e campo único cobertos por testes;",
+              "um modo de autoteste que abre páginas, divide a tela e confere o resultado;",
+              "um modo que fotografa cada tela, sempre com dados de mentira.",
+            ],
+          },
+          limitations: [
+            "Só para Mac com macOS 26 ou mais novo; a interface é em português.",
+            "O app é assinado na própria máquina que o compila, então não há um instalador pronto para baixar.",
+            "Virar o navegador padrão, entrar em serviços e tocar vídeo protegido ainda não foram verificados.",
+            "Parte do controle de abas usa funções internas do WebKit, que uma atualização do macOS pode mudar.",
+          ],
+        },
       },
       {
         name: "KIEV",
@@ -158,8 +272,112 @@ export const pt: Content = {
         featured: true,
         wip: true,
         description:
-          "Um modelo de linguagem escrito do zero, sem usar pesos de outro modelo: tokenizador, transformer e treino. Tem 97,5 milhões de parâmetros, aprendeu português lendo livros em domínio público, num MacBook Air e em GPUs gratuitas do Kaggle, e agora está aprendendo a conversar.",
+          "Um modelo de linguagem escrito do zero, sem usar pesos de outro modelo: tokenizador, transformer e treino. Tem 97,5 milhões de parâmetros, leu textos em português e inglês em GPUs gratuitas do Kaggle, teve aula de conversa e roda no Mac sem internet.",
         stack: ["Python", "MLX", "PyTorch", "Transformer", "BPE"],
+        page: {
+          lead: "Um modelo de linguagem escrito do zero, que roda no meu Mac sem internet.",
+          facts: [
+            {
+              value: "97,5M",
+              label: "parâmetros",
+            },
+            {
+              value: "1,9 bi",
+              label: "pedaços de texto lidos",
+            },
+            {
+              value: "0",
+              label: "pesos de outros modelos",
+            },
+            {
+              value: "R$ 0",
+              label: "de placa de vídeo, no Kaggle",
+            },
+          ],
+          what: [
+            "O KIEV é um modelo pequeno no estilo GPT em que o tokenizador, o transformer, o treino e o chat são código deste projeto. Nada vem de outro modelo: nem pesos, nem respostas geradas por outra IA.",
+            "Ele aprende em duas etapas. Primeiro lê muito texto, em português e em inglês, para aprender a língua. Depois tem aula de conversa com exemplos escritos por pessoas, para aprender a responder e a ter um jeito próprio. O chat roda inteiro no computador.",
+            "É uma versão alpha, em desenvolvimento: já conversa, mas ainda erra fatos. O objetivo é entender cada parte de um modelo de linguagem construindo uma.",
+          ],
+          howIntro: "Do texto cru até a resposta no chat.",
+          diagram: {
+            input: "texto",
+            label: "Do texto cru até o chat: coleta, tokenizador, leitura, aula de conversa e chat.",
+          },
+          pipeline: [
+            {
+              name: "coleta",
+              file: "data.py",
+              output: "corpus",
+              text: "Junta livros em domínio público, páginas da web e Wikipédia, limpa e separa uma parte que o modelo nunca vê, usada só para medir o erro.",
+            },
+            {
+              name: "tokenizador",
+              file: "bpe.py",
+              output: "16 mil pedaços",
+              text: "Aprende quais pares de pedaços aparecem juntos com mais frequência e os une. Qualquer palavra nova ainda pode ser escrita com pedaços menores.",
+            },
+            {
+              name: "leitura",
+              file: "train.py",
+              output: "cérebro",
+              text: "Um transformer de 12 camadas aprende a adivinhar o próximo pedaço. O treino grande rodou em duas placas T4 gratuitas do Kaggle.",
+            },
+            {
+              name: "aula",
+              file: "conversa.py",
+              output: "modelo que responde",
+              text: "Um treino curto com conversas escritas por pessoas. Só as falas do KIEV contam no erro, e ele aprende onde parar.",
+            },
+            {
+              name: "chat",
+              file: "chat.py",
+              output: "resposta",
+              text: "Uma página local com versões, leitura de fontes e um caderno onde dá para ensinar a resposta certa.",
+            },
+          ],
+          decisions: [
+            {
+              title: "Sem modelo professor",
+              text: "Usar outra IA para gerar os exemplos seria mais rápido, mas a personalidade e as respostas deixariam de ser dele.",
+            },
+            {
+              title: "Duas versões do mesmo modelo",
+              text: "MLX no Mac e PyTorch nas placas NVIDIA, com os mesmos nomes e o mesmo arquivo de pesos. Testes conferem que os dois dão os mesmos números.",
+            },
+            {
+              title: "Uma prova além do erro",
+              text: "60 perguntas em 6 matérias. As de leitura falam de coisas inventadas, então a resposta só está no texto dado.",
+            },
+            {
+              title: "Nenhum experimento apagado",
+              text: "Cada treino vira um arquivo com objetivo, dados, resultado e conclusão, inclusive os que deram errado.",
+            },
+          ],
+          testing: {
+            stats: [
+              {
+                value: "43",
+                label: "testes automatizados",
+              },
+              {
+                value: "2,9",
+                label: "erro em texto nunca visto, na leitura",
+              },
+            ],
+            text: "Os testes cobrem as contas do modelo e o caminho dos dados.",
+            items: [
+              "o tokenizador codifica e decodifica qualquer texto sem perder nada;",
+              "a atenção escrita à mão dá o mesmo resultado da versão otimizada;",
+              "um passo de treino no Mac e na NVIDIA chega aos mesmos pesos.",
+            ],
+          },
+          limitations: [
+            "Erra fatos com frequência e às vezes repete frases.",
+            "É pequeno perto dos modelos comerciais, que têm centenas de bilhões de parâmetros.",
+            "O código ainda não é público.",
+          ],
+        },
       },
       {
         name: "workbench",
