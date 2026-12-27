@@ -118,7 +118,7 @@ export const pt: Content = {
   projects: {
     title: "Projetos",
     intro:
-      "Um modelo de linguagem, um motor SQL e um compilador implementados do zero, um navegador nativo para macOS e o Kov, IDE de uso diário.",
+      "Um modelo de linguagem, um motor SQL e um compilador implementados do zero, um navegador com memória local e o Kov, IDE de uso diário.",
     demo: "Abrir demo",
     code: "Código",
     details: "Detalhes",
@@ -141,12 +141,12 @@ export const pt: Content = {
       {
         name: "Koklo",
         slug: "koklo",
-        kicker: "Navegador para Mac",
+        kicker: "Navegador web",
         accent: "#5FB7C9",
         featured: true,
         wip: true,
         description:
-          "Navegador nativo para macOS, em Swift sobre WebKit, com indexação full-text local, histórico em árvore e zero dependências externas.",
+          "Navegador com indexação full-text local das páginas lidas, histórico em árvore e zero dependências externas.",
         stack: ["Swift", "SwiftUI", "AppKit", "WebKit", "SQLite"],
         codeUrl: "https://github.com/RodrigoGomesDev/koklo",
         page: {
@@ -166,11 +166,11 @@ export const pt: Content = {
             },
             {
               value: "100%",
-              label: "da memória guardada no Mac",
+              label: "da memória guardada no dispositivo",
             },
           ],
           what: [
-            "Koklo é um navegador nativo para macOS, em Swift (SwiftUI e AppKit) sobre o WebKit do sistema. Interface, gerenciamento de abas e camada de memória são implementação própria, sem bibliotecas de terceiros. O nome vem do grego kokhlos, concha em espiral.",
+            "Koklo é um navegador com memória local das páginas lidas. A versão atual é escrita em Swift (SwiftUI e AppKit) sobre o WebKit do sistema. Interface, gerenciamento de abas e camada de memória são implementação própria, sem bibliotecas de terceiros. O nome vem do grego kokhlos, concha em espiral.",
             "A camada de memória persiste o texto lido por parágrafo e o recupera offline: a busca abre a página no trecho correspondente e expõe os sinais que definiram o ranking. O histórico de navegação é mantido em árvore, da busca ao último link.",
             "Inclui abas verticais, pastas, espaços, temas, split view, barra de comando unificada e suspensão de abas inativas para liberar memória. Em desenvolvimento.",
           ],
@@ -217,7 +217,7 @@ export const pt: Content = {
               name: "pergunta",
               file: "Asking.swift",
               output: "resposta com fontes",
-              text: "O modelo on-device do macOS responde apenas a partir dos trechos recuperados, cita a origem de cada frase e declara quando não há evidência.",
+              text: "O modelo on-device do sistema responde apenas a partir dos trechos recuperados, cita a origem de cada frase e declara quando não há evidência.",
             },
           ],
           decisions: [
@@ -257,10 +257,10 @@ export const pt: Content = {
             ],
           },
           limitations: [
-            "Requer macOS 26 ou superior; interface apenas em português.",
+            "A versão atual requer macOS 26 ou superior e tem interface apenas em português.",
             "Assinatura local, sem binário distribuído.",
             "Ainda não verificados: uso como navegador padrão, login em serviços e reprodução de vídeo com DRM.",
-            "Parte do controle de abas depende de APIs privadas do WebKit, sujeitas a mudanças em atualizações do macOS.",
+            "Parte do controle de abas depende de APIs privadas do WebKit, sujeitas a mudanças em atualizações do sistema.",
           ],
         },
       },

@@ -118,7 +118,7 @@ export const en: Content = {
   projects: {
     title: "Projects",
     intro:
-      "A language model, a SQL engine and a compiler implemented from scratch, a native macOS browser and Kov, my everyday IDE.",
+      "A language model, a SQL engine and a compiler implemented from scratch, a browser with local memory and Kov, my everyday IDE.",
     demo: "Live demo",
     code: "Code",
     details: "Details",
@@ -142,12 +142,12 @@ export const en: Content = {
         name: "Koklo",
         slug: "koklo",
         image: "/projects/koklo-en.jpg",
-        kicker: "Mac browser",
+        kicker: "Web browser",
         accent: "#5FB7C9",
         featured: true,
         wip: true,
         description:
-          "Native macOS browser in Swift on WebKit, with local full-text indexing, tree-structured history and zero external dependencies.",
+          "Browser with local full-text indexing of read pages, tree-structured history and zero external dependencies.",
         stack: ["Swift", "SwiftUI", "AppKit", "WebKit", "SQLite"],
         codeUrl: "https://github.com/RodrigoGomesDev/koklo",
         page: {
@@ -167,11 +167,11 @@ export const en: Content = {
             },
             {
               value: "100%",
-              label: "of the memory kept on the Mac",
+              label: "of the memory kept on the device",
             },
           ],
           what: [
-            "Koklo is a native macOS browser, written in Swift (SwiftUI and AppKit) on the system's WebKit. Interface, tab management and memory layer are its own code, with no third-party libraries. The name comes from the Greek kokhlos, a spiral shell.",
+            "Koklo is a browser with a local memory of read pages. The current version is written in Swift (SwiftUI and AppKit) on the system's WebKit. Interface, tab management and memory layer are its own code, with no third-party libraries. The name comes from the Greek kokhlos, a spiral shell.",
             "The memory layer stores read text paragraph by paragraph and retrieves it offline: search opens the page at the matching passage and exposes the ranking signals. Browsing history is kept as a tree, from the search to the last link.",
             "Also includes vertical tabs, folders, spaces, themes, split view, a unified command bar and suspension of idle tabs to free memory. In development.",
           ],
@@ -218,7 +218,7 @@ export const en: Content = {
               name: "question",
               file: "Asking.swift",
               output: "answer with sources",
-              text: "The on-device macOS model answers only from retrieved passages, cites the source of each sentence and says when there is no evidence.",
+              text: "The system's on-device model answers only from retrieved passages, cites the source of each sentence and says when there is no evidence.",
             },
           ],
           decisions: [
@@ -258,10 +258,10 @@ export const en: Content = {
             ],
           },
           limitations: [
-            "Requires macOS 26 or later; Portuguese interface only.",
+            "The current version requires macOS 26 or later and has a Portuguese interface only.",
             "Locally signed; no distributed binary.",
             "Not yet verified: default-browser use, service sign-ins and DRM video playback.",
-            "Part of tab handling relies on private WebKit APIs, which macOS updates may change.",
+            "Part of tab handling relies on private WebKit APIs, which system updates may change.",
           ],
         },
       },
