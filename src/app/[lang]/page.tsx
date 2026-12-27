@@ -224,17 +224,18 @@ function ProjectCard({
 }: {
   lang: Locale;
   project: Project;
-  labels: { demo: string; code: string; details: string };
+  labels: { demo: string; code: string; details: string; wip: string };
 }) {
   const page = project.page ? projectHref(lang, project.slug) : null;
-  const main = page ?? project.demoUrl;
+  // a project still being built may have nowhere to go yet
+  const main = page ?? project.demoUrl ?? project.codeUrl;
 
   return (
     <article
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_50px_-20px_rgb(0_0_0/.8)] transition-colors hover:border-[#333]"
       style={project.accent ? ({ "--project-accent": project.accent } as React.CSSProperties) : undefined}
     >
-      <SmartLink href={main} tabIndex={-1} aria-hidden className="relative block aspect-[2/1] overflow-hidden border-b border-line">
+      <div className="relative aspect-[2/1] overflow-hidden border-b border-line">
         <Image
           src={`/projects/${project.slug}.jpg`}
           alt=""
@@ -242,15 +243,26 @@ function ProjectCard({
           sizes="(min-width: 640px) 464px, 78vw"
           className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
         />
-      </SmartLink>
+        {main && <SmartLink href={main} tabIndex={-1} aria-hidden className="absolute inset-0" />}
+        {project.wip && (
+          <p className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 rounded-full border border-[#f5b942]/40 bg-bg/90 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#f5b942]">
+            <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-current motion-reduce:animate-none" />
+            {labels.wip}
+          </p>
+        )}
+      </div>
       <div className="flex flex-1 flex-col p-4 transition-opacity duration-500 group-data-back/slide:opacity-0 motion-reduce:transition-none sm:p-5">
         {project.kicker && (
           <p className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-(--project-accent,var(--color-muted))">{project.kicker}</p>
         )}
         <h3 className="font-mono text-lg font-semibold">
-          <SmartLink href={main} className="hover:underline hover:underline-offset-4">
-            {project.name}
-          </SmartLink>
+          {main ? (
+            <SmartLink href={main} className="hover:underline hover:underline-offset-4">
+              {project.name}
+            </SmartLink>
+          ) : (
+            project.name
+          )}
         </h3>
         <div className="mt-2 flex-1">
           <p className="line-clamp-3 text-sm leading-relaxed text-soft">{project.description}</p>
@@ -264,9 +276,11 @@ function ProjectCard({
               {labels.details} →
             </SmartLink>
           )}
-          <a href={project.demoUrl} target="_blank" rel="noreferrer" className={page ? "text-muted hover:text-fg" : "text-fg underline-offset-4 hover:underline"}>
-            {project.demoLabel ?? labels.demo} ↗
-          </a>
+          {project.demoUrl && (
+            <a href={project.demoUrl} target="_blank" rel="noreferrer" className={page ? "text-muted hover:text-fg" : "text-fg underline-offset-4 hover:underline"}>
+              {project.demoLabel ?? labels.demo} ↗
+            </a>
+          )}
           {project.codeUrl && (
             <a href={project.codeUrl} target="_blank" rel="noreferrer" className="text-muted hover:text-fg">
               {labels.code} ↗

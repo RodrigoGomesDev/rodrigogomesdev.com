@@ -57,7 +57,8 @@ export type Project = {
   slug: string;
   description: string;
   stack: string[];
-  demoUrl: string;
+  /** Left out while there is nothing to open yet. */
+  demoUrl?: string;
   /** Replaces the default "Open demo" label, e.g. when the link is the project's own site. */
   demoLabel?: string;
   /** Other places the project lives, e.g. a mod's store page. */
@@ -70,6 +71,8 @@ export type Project = {
   accent?: string;
   /** Drawn as a wide card spanning the whole Projects grid. */
   featured?: boolean;
+  /** Still being built: the card says so. */
+  wip?: boolean;
   /** Made for fun: listed on /[lang]/hobby instead of the home page. */
   hobby?: boolean;
   /** Describes the lead picture on the hobby page. */
@@ -99,6 +102,8 @@ export type Content = {
     demo: string;
     code: string;
     details: string;
+    /** The mark on a project that is not finished. */
+    wip: string;
     /** Carousel controls. */
     carousel: { label: string; prev: string; next: string; show: string };
     /** The page for projects made for fun, and the quiet link to it under the carousel. */

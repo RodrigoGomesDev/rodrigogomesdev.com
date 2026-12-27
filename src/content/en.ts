@@ -118,10 +118,11 @@ export const en: Content = {
   projects: {
     title: "Projects",
     intro:
-      "Personal projects. The main one is Kov, the IDE I use every day. I built the others from scratch to understand how the tools I use work inside, and each one has a live demo.",
+      "Personal projects. The main one is Kov, the IDE I use every day. I build the others from scratch to understand how the tools I use work inside; the finished ones have a live demo.",
     demo: "Live demo",
     code: "Code",
     details: "Details",
+    wip: "In development",
     carousel: { label: "Projects", prev: "Previous project", next: "Next project", show: "Show" },
     hobby: {
       link: "off the clock",
@@ -137,6 +138,29 @@ export const en: Content = {
       walls: { label: "App theme", dia: "Day", noite: "Night", rosa: "Pink" },
     },
     items: [
+      {
+        name: "Koklo",
+        slug: "koklo",
+        kicker: "Mac browser",
+        accent: "#5FB7C9",
+        featured: true,
+        wip: true,
+        description:
+          "A Mac browser built from scratch that remembers what you read and shows the way back to it. Tabs in a sidebar, spaces, split view and search across what you have read, all kept on the computer. Written in Swift on the WebKit that ships with macOS, with no third-party dependencies.",
+        stack: ["Swift", "SwiftUI", "AppKit", "WebKit", "SQLite"],
+        codeUrl: "https://github.com/RodrigoGomesDev/koklo",
+      },
+      {
+        name: "KIEV",
+        slug: "kiev",
+        kicker: "My own language model",
+        accent: "#6E9BFF",
+        featured: true,
+        wip: true,
+        description:
+          "A language model written from scratch, with no weights from any other model: tokenizer, transformer and training. It has 97.5 million parameters, learned Portuguese from public-domain books on a MacBook Air and on free Kaggle GPUs, and is now learning to hold a conversation.",
+        stack: ["Python", "MLX", "PyTorch", "Transformer", "BPE"],
+      },
       {
         name: "workbench",
         slug: "workbench",

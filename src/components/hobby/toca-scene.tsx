@@ -63,7 +63,7 @@ export function TocaScene({ project, labels }: SceneProps) {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm font-medium">
-            <SmartLink href={project.demoUrl} className="toca-drop rounded-full px-5 py-3 font-semibold">
+            <SmartLink href={project.demoUrl!} className="toca-drop rounded-full px-5 py-3 font-semibold">
               {project.demoLabel ?? labels.demo}
             </SmartLink>
             {(project.moreLinks ?? []).map((l) => (

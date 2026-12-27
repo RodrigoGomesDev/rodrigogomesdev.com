@@ -118,10 +118,11 @@ export const pt: Content = {
   projects: {
     title: "Projetos",
     intro:
-      "Projetos pessoais. O principal é o Kov, a IDE que uso todos os dias. Os outros eu fiz do zero para entender como funcionam por dentro as ferramentas que uso, e cada um tem uma demo ao vivo.",
+      "Projetos pessoais. O principal é o Kov, a IDE que uso todos os dias. Os outros eu faço do zero para entender como funcionam por dentro as ferramentas que uso; os prontos têm uma demo ao vivo.",
     demo: "Abrir demo",
     code: "Código",
     details: "Detalhes",
+    wip: "Em desenvolvimento",
     carousel: { label: "Projetos", prev: "Projeto anterior", next: "Próximo projeto", show: "Mostrar" },
     hobby: {
       link: "fora do expediente",
@@ -137,6 +138,29 @@ export const pt: Content = {
       walls: { label: "Tema do app", dia: "Dia", noite: "Noite", rosa: "Rosa" },
     },
     items: [
+      {
+        name: "Koklo",
+        slug: "koklo",
+        kicker: "Navegador para Mac",
+        accent: "#5FB7C9",
+        featured: true,
+        wip: true,
+        description:
+          "Um navegador para Mac feito do zero que lembra o que você leu e mostra o caminho de volta. Abas em uma barra lateral, espaços, tela dividida e busca no que já foi lido, tudo guardado só no computador. Escrito em Swift sobre o WebKit do macOS, sem dependências de terceiros.",
+        stack: ["Swift", "SwiftUI", "AppKit", "WebKit", "SQLite"],
+        codeUrl: "https://github.com/RodrigoGomesDev/koklo",
+      },
+      {
+        name: "KIEV",
+        slug: "kiev",
+        kicker: "Modelo de linguagem próprio",
+        accent: "#6E9BFF",
+        featured: true,
+        wip: true,
+        description:
+          "Um modelo de linguagem escrito do zero, sem usar pesos de outro modelo: tokenizador, transformer e treino. Tem 97,5 milhões de parâmetros, aprendeu português lendo livros em domínio público, num MacBook Air e em GPUs gratuitas do Kaggle, e agora está aprendendo a conversar.",
+        stack: ["Python", "MLX", "PyTorch", "Transformer", "BPE"],
+      },
       {
         name: "workbench",
         slug: "workbench",

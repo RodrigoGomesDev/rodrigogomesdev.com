@@ -98,7 +98,7 @@ export function PonyScene({ project, labels }: SceneProps) {
             </h1>
             <p className="mt-5 text-lg leading-snug">{project.page?.lead}</p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 font-[family-name:var(--font-fredoka)] font-medium">
-              <SmartLink href={project.demoUrl} className="rounded-full bg-[#c2257a] px-8 py-3 text-lg text-white shadow-[0_4px_0_#8a1455] transition-transform hover:-translate-y-0.5 active:translate-y-0.5">
+              <SmartLink href={project.demoUrl!} className="rounded-full bg-[#c2257a] px-8 py-3 text-lg text-white shadow-[0_4px_0_#8a1455] transition-transform hover:-translate-y-0.5 active:translate-y-0.5">
                 {project.demoLabel ?? labels.demo}
               </SmartLink>
             </div>
