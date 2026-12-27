@@ -177,15 +177,15 @@ export const en: Content = {
           ],
           gallery: [
             {
-              src: "/projects/koklo/new-tab.jpg",
-              caption: "The new tab: most opened sites, today's way, what to pick up from yesterday and what was left for later. The interface is in Portuguese.",
+              src: "/projects/koklo/en/new-tab.jpg",
+              caption: "The new tab: most opened sites, today's way, what to pick up from yesterday and what was left for later.",
             },
             {
-              src: "/projects/koklo/memory.jpg",
+              src: "/projects/koklo/en/memory.jpg",
               caption: "Memory finds a sentence you have read and says why that page came first.",
             },
             {
-              src: "/projects/koklo/field.jpg",
+              src: "/projects/koklo/en/field.jpg",
               caption: "One field for addresses, search, what you have read and commands.",
             },
           ],
@@ -268,6 +268,7 @@ export const en: Content = {
       {
         name: "KIEV",
         slug: "kiev",
+        image: "/projects/kiev-en.jpg",
         kicker: "My own language model",
         accent: "#E3BD8E",
         featured: true,
