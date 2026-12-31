@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import { Document, Font, Link, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
-import { getContent, links, projectHref, siteUrl, type Locale } from "@/content";
+import { getContent, links, siteUrl, type Locale } from "@/content";
 
 const fontDir = join(process.cwd(), "src/assets/fonts");
 Font.register({
@@ -73,13 +73,6 @@ function Cv({ lang }: { lang: Locale }) {
   const email = links.email.replace(/^mailto:/, "");
   const portfolio = `${siteUrl}/${lang}`;
   const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-  // The personal projects that say the most about the AI work, strongest first.
-  const bySlug = (slug: string) => c.projects.items.find((p) => p.slug === slug)!;
-  const projects = [
-    { ...bySlug("kiev"), href: `${siteUrl}${projectHref(lang, "kiev")}` },
-    { name: c.kov.title, kicker: c.kov.kicker, description: c.kov.description, href: `${portfolio}/kov` },
-    { ...bySlug("koklo"), href: `${siteUrl}${projectHref(lang, "koklo")}` },
-  ];
 
   return (
     <Document title={`Rodrigo Gomes · ${c.hero.role}`} author="Rodrigo Gomes" subject={c.meta.description} language={lang === "pt" ? "pt-BR" : "en"}>
@@ -137,32 +130,8 @@ function Cv({ lang }: { lang: Locale }) {
                   <Text style={s.bulletText}>{h}</Text>
                 </View>
               ))}
-              {job.stack.length > 0 && <Text style={s.stack}>{job.stack.join(" · ")}</Text>}
+              {job.stack.length > 0 && <Text style={s.stack}>{lang === "pt" ? "Tecnologias: " : "Technologies: "}{job.stack.join(" · ")}</Text>}
             </View>
-          ))}
-        </Section>
-
-        <Section title={c.projects.title}>
-          {projects.map((p) => (
-            <View key={p.name} style={s.project} wrap={false}>
-              <Text>
-                <Link style={s.projectName} src={p.href}>
-                  {p.name}
-                </Link>
-                <Text style={s.sep}> · </Text>
-                <Text style={s.period}>{p.kicker}</Text>
-              </Text>
-              <Text style={s.paragraph}>{p.description}</Text>
-            </View>
-          ))}
-        </Section>
-
-        <Section title={c.cv.skills}>
-          {c.skills.groups.map((g) => (
-            <Text key={g.name} style={s.row}>
-              <Text style={s.rowLabel}>{g.name}: </Text>
-              {g.items.join(" · ")}
-            </Text>
           ))}
         </Section>
 

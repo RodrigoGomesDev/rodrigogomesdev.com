@@ -2,9 +2,9 @@ import type { Content } from "./types";
 
 export const pt: Content = {
   meta: {
-    title: "Rodrigo Gomes · Engenheiro de IA · Dados",
+    title: "Rodrigo Gomes · Desenvolvedor Full Stack e Engenheiro de Dados",
     description:
-      "Engenheiro de IA em São Paulo: LLMs em pipelines de dados de produção, um modelo de linguagem treinado do zero e base em engenharia de dados e full stack.",
+      "Desenvolvedor full stack e engenheiro de dados em São Paulo: TypeScript, Node.js, React, Python e PostgreSQL, com produtos completos do banco à interface.",
   },
   nav: {
     experience: "Experiência",
@@ -15,21 +15,16 @@ export const pt: Content = {
   },
   switchLanguage: { label: "English", href: "/en" },
   hero: {
-    role: "Engenheiro de IA · Dados",
+    role: "Desenvolvedor Full Stack e Engenheiro de Dados",
     location: "São Paulo, Brasil",
     summary: [
-      "Aplico IA a dados: extração estruturada de fontes heterogêneas, consulta a bancos de dados em linguagem natural e avaliação de qualidade e custo de pipelines com LLMs. Base full stack em TypeScript, Python, Node.js, React e PostgreSQL.",
-      "Como Engenheiro de Dados, elevei de 47% para 80% a identificação de marca para CNPJ com LLMs e busca na web. Em projeto próprio, treinei do zero um modelo de linguagem de 97,5 milhões de parâmetros.",
+      "Desenvolvedor full stack e engenheiro de dados. Trabalho com TypeScript, Node.js, React, Python e PostgreSQL e construo produtos completos, da modelagem do banco à API e à interface.",
+      "No lado de dados, desenho pipelines que coletam, limpam e cruzam informação de fontes diferentes, e uso IA quando ela melhora o resultado. Gosto de projetos em que preciso entender o problema inteiro, e não só uma camada dele.",
     ],
     cta: { email: "E-mail", linkedin: "LinkedIn", github: "GitHub" },
   },
   experience: {
     title: "Experiência",
-    engagement: {
-      role: "Engenheiro de Software e Dados · PJ",
-      period: "mai 2023 – atual",
-      text: "Desde 2023 trabalho como PJ.",
-    },
     jobs: [
       {
         company: "Nsights",
@@ -53,7 +48,7 @@ export const pt: Content = {
         logo: "/logos/permaneo.svg",
         about: "Grupo de educação, marketing e tecnologia.",
         role: "Desenvolvedor de Software Pleno",
-        period: "abr 2025 – atual",
+        period: "abr 2025 – mai 2026",
         highlights: [
           "Desenvolvi e mantive a esteira de pagamentos integrada à Hotmart, incluindo Single Sign-On entre várias plataformas.",
           "Estruturei a infraestrutura com Docker e AWS App Runner, usando ECR, S3, Cognito, Lambda, API Gateway e SQS.",
@@ -81,7 +76,7 @@ export const pt: Content = {
         logo: "/logos/groundzero.webp",
         about: "Engenharia de decisão para empresários e executivos.",
         role: "Desenvolvedor Full Stack Pleno",
-        period: "set 2023 – atual",
+        period: "jan 2023 – dez 2024",
         highlights: [
           "Liderei o desenvolvimento de uma plataforma SaaS multi-tenant com autenticação OAuth 2.0 e JWT.",
           "Integrei Stripe e Mercado Pago com gestão automática de assinaturas.",

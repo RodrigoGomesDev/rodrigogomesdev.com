@@ -2,9 +2,9 @@ import type { Content } from "./types";
 
 export const en: Content = {
   meta: {
-    title: "Rodrigo Gomes · AI Engineer · Data",
+    title: "Rodrigo Gomes · Full Stack Developer and Data Engineer",
     description:
-      "AI Engineer in São Paulo: LLMs in production data pipelines, a language model trained from scratch, and a background in data engineering and full stack.",
+      "Full stack developer and data engineer in São Paulo: TypeScript, Node.js, React, Python and PostgreSQL, building complete products from database to interface.",
   },
   nav: {
     experience: "Experience",
@@ -15,21 +15,16 @@ export const en: Content = {
   },
   switchLanguage: { label: "Português", href: "/pt" },
   hero: {
-    role: "AI Engineer · Data",
+    role: "Full Stack Developer and Data Engineer",
     location: "São Paulo, Brazil",
     summary: [
-      "I apply AI to data: structured extraction from heterogeneous sources, natural-language querying of databases, and quality and cost evaluation of LLM pipelines. Full-stack background in TypeScript, Python, Node.js, React and PostgreSQL.",
-      "As a Data Engineer, I used LLMs and web search to raise brand-to-company matching from 47% to 80%. In a personal project, I trained a 97.5M-parameter language model from scratch.",
+      "Full stack developer and data engineer. I work with TypeScript, Node.js, React, Python and PostgreSQL and build complete products, from database modeling to the API and the interface.",
+      "On the data side, I design pipelines that collect, clean and cross-reference information from different sources, and I use AI when it improves the result. I like projects where I need to understand the whole problem, not just one layer of it.",
     ],
     cta: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
   },
   experience: {
     title: "Experience",
-    engagement: {
-      role: "Software and Data Engineer · Contractor",
-      period: "May 2023 – Present",
-      text: "Since 2023 I have worked as an independent contractor.",
-    },
     jobs: [
       {
         company: "Nsights",
@@ -53,7 +48,7 @@ export const en: Content = {
         logo: "/logos/permaneo.svg",
         about: "Education, marketing and technology group.",
         role: "Software Developer",
-        period: "Apr 2025 – Present",
+        period: "Apr 2025 – May 2026",
         highlights: [
           "Built and maintained the payment pipeline integrated with Hotmart, including Single Sign-On across several platforms.",
           "Set up the infrastructure on Docker and AWS App Runner, using ECR, S3, Cognito, Lambda, API Gateway and SQS.",
@@ -81,7 +76,7 @@ export const en: Content = {
         logo: "/logos/groundzero.webp",
         about: "Decision engineering for business owners and executives.",
         role: "Full Stack Developer",
-        period: "Sep 2023 – Present",
+        period: "Jan 2023 – Dec 2024",
         highlights: [
           "Led the development of a multi-tenant SaaS platform with OAuth 2.0 and JWT authentication.",
           "Integrated Stripe and Mercado Pago with automated subscription management.",
